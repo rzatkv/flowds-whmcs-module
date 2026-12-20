@@ -44,7 +44,7 @@
     function fmtGbParts(value) {
         var gib = Number(value);
         if (value === null || value === undefined || value === '' || !isFinite(gib)) { return null; }
-        if (Math.abs(gib) >= 1) { return { n: gib, unit: 'GiB' }; }
+        if (Math.abs(gib) >= 1) { return { n: gib, unit: isFa ? 'گیگابایت' : 'GiB' }; }
         var mib = gib * 1024;
         if (Math.abs(mib) >= 1) { return { n: mib, unit: isFa ? 'مگابایت' : 'MiB' }; }
         return { n: Math.round(gib * 1073741824), unit: isFa ? 'بایت' : 'B' };
