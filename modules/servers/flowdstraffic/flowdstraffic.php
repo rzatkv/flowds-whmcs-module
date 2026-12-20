@@ -31,19 +31,35 @@ if (!defined('WHMCS')) {
     die('This file cannot be accessed directly');
 }
 
-require_once __DIR__ . '/lib/autoload.php';
-
-use WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService;
-use WHMCS\Module\Server\FlowdsTraffic\Support\Config;
+// Discovery (MetaData/ConfigOptions) is intentionally dependency-free:
+// WHMCS lists provisioning modules by loading this file, so nothing here
+// may touch the autoloader, language files or the database. The lib/
+// autoloader is loaded lazily inside the lifecycle functions below.
+function flowdstraffic_load_lib()
+{
+    require_once __DIR__ . '/lib/autoload.php';
+}
 
 function flowdstraffic_MetaData()
 {
-    return Config::metadata();
+    return array(
+        'DisplayName' => 'FlowDS Traffic Addon',
+        'APIVersion' => '1.1',
+        'RequiresServer' => false,
+    );
 }
 
 function flowdstraffic_ConfigOptions()
 {
-    return Config::configOptions();
+    return array(
+        'traffic_amount' => array(
+            'FriendlyName' => 'مقدار ترافیک (گیگابایت)',
+            'Type' => 'text',
+            'Size' => '10',
+            'Default' => '',
+            'Description' => 'یک عدد مثبت وارد کنید (عدد اعشاری هم مجاز است، مثلاً 500 یا 1.5). هر خرید این افزودنی چقدر ترافیک اضافه می‌کند، بر حسب گیگابایت؛ تعداد خرید در آن ضرب می‌شود. نوع قیمت‌گذاری افزودنی را یک‌باره و فعال‌سازی را خودکار پس از پرداخت بگذارید. ترافیک فقط برای سرویس فعال قابل خرید است.',
+        ),
+    );
 }
 
 /**
@@ -54,7 +70,8 @@ function flowdstraffic_ConfigOptions()
  */
 function flowdstraffic_CreateAccount(array $params)
 {
-    return TrafficAddonService::create($params);
+    flowdstraffic_load_lib();
+    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::create($params);
 }
 
 /**
@@ -65,7 +82,8 @@ function flowdstraffic_CreateAccount(array $params)
  */
 function flowdstraffic_TerminateAccount(array $params)
 {
-    return TrafficAddonService::terminate($params);
+    flowdstraffic_load_lib();
+    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::terminate($params);
 }
 
 /**
@@ -75,5 +93,6 @@ function flowdstraffic_TerminateAccount(array $params)
  */
 function flowdstraffic_ClientArea(array $params)
 {
-    return TrafficAddonService::clientArea($params);
+    flowdstraffic_load_lib();
+    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::clientArea($params);
 }

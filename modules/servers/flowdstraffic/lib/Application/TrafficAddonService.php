@@ -425,6 +425,16 @@ final class TrafficAddonService
         }
         if (!empty($resolved['addon_id'])) {
             try {
+                if (Capsule::schema()->hasTable('tblmodule_configuration')) {
+                    $stored = Capsule::table('tblmodule_configuration')
+                        ->where('entity_id', (int) $resolved['addon_id'])
+                        ->whereIn('setting_name', ['traffic_amount', 'configoption1'])
+                        ->value('value');
+                    $amount = NumberParser::parse($stored);
+                    if ($amount !== null && $amount > 0) {
+                        return $amount;
+                    }
+                }
                 if (Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
                     $stored = Capsule::table('tbladdons')
                         ->where('id', (int) $resolved['addon_id'])
