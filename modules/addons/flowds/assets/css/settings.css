@@ -16,17 +16,36 @@
 .flowds-admin .fd-product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .flowds-admin .fd-module-notice { color: #b45309; font-size: 12px; margin-top: 6px; max-width: 420px; }
 
-/* ---------- help ---------- */
-.flowds-admin .fd-help ol { margin: 0; padding-inline-start: 22px; }
-.flowds-admin .fd-help li { margin-bottom: 12px; font-size: 14px; }
-.flowds-admin .fd-help li strong { display: block; margin-bottom: 2px; }
-.flowds-admin .fd-help li span { color: var(--fd-muted); font-size: 13px; }
-.flowds-admin .fd-help code {
-    direction: ltr; unicode-bidi: embed; background: var(--fd-panel-soft);
-    border: 1px solid var(--fd-border); border-radius: 6px; padding: 1px 7px;
-    font-size: 12px; font-family: Consolas, "Courier New", monospace;
-    overflow-wrap: anywhere;
-}
+/* ---------- help (visual guide, panel-style) ---------- */
+.flowds-admin .fd-help-head{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.flowds-admin .fd-help-head-icon{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 10px 22px rgba(37,99,235,.28)}
+.flowds-admin .fd-help-head-icon svg{width:27px;height:27px}
+.flowds-admin .fd-help-head h3{margin:0;font-size:20px;font-weight:800}
+.flowds-admin .fd-help-head p{margin:2px 0 0;color:var(--fd-muted);font-size:13px}
+.flowds-admin .fd-help-toc{display:flex;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--fd-border);border-radius:16px;padding:12px;margin-bottom:16px;box-shadow:var(--fd-shadow)}
+.flowds-admin .fd-help-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--fd-border);background:linear-gradient(180deg,#fff,var(--fd-panel-soft));color:var(--fd-text);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.flowds-admin .fd-help-chip:hover{border-color:var(--fd-border-strong);box-shadow:var(--fd-shadow)}
+.flowds-admin .fd-help-chip-num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;background:linear-gradient(135deg,#0ea5e9,#2563eb);flex:none}
+.flowds-admin .fd-help-card{background:#fff;border:1px solid var(--fd-border);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:var(--fd-shadow);scroll-margin-top:16px}
+.flowds-admin .fd-help-card h4{margin:0 0 14px;font-size:16.5px;font-weight:800;display:flex;gap:11px;align-items:center}
+.flowds-admin .fd-help-icon{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 8px 18px rgba(37,99,235,.25)}
+.flowds-admin .fd-help-icon svg{width:21px;height:21px}
+.flowds-admin .fd-help-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.flowds-admin .fd-help-step{margin:0 0 10px;line-height:2;font-size:13.5px;color:var(--fd-text)}
+.flowds-admin .fd-help-mock{border:1px solid var(--fd-border);border-radius:18px;padding:16px;background:linear-gradient(160deg,#f8fbff,#eef4fb);min-width:0}
+.flowds-admin .fd-help-mock svg{width:100%;height:auto;display:block}
+.flowds-admin .fd-mock-term{background:#0f2233;color:#bfe3ff;border-radius:12px;padding:14px;font-family:Consolas,monospace;font-size:12px;line-height:1.9;display:grid}
+.flowds-admin .fd-mock-rows{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.flowds-admin .fd-mock-rows i{height:14px;border-radius:7px;background:#dbeafe;border:1px solid var(--fd-border)}
+.flowds-admin .fd-mock-check{width:64px;height:64px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#12b5a5,#12805c);box-shadow:0 10px 22px rgba(18,128,92,.3)}
+.flowds-admin .fd-mock-check svg{width:32px;height:32px}
+.flowds-admin .fd-mock-toggles{display:grid;gap:12px;margin-bottom:14px}
+.flowds-admin .fd-mock-toggles span{width:44px;height:24px;border-radius:999px;background:linear-gradient(135deg,#0ea5e9,#2563eb);position:relative}
+.flowds-admin .fd-mock-toggles span::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.flowds-admin .fd-mock-bars{display:grid;gap:9px}
+.flowds-admin .fd-mock-bars i{height:11px;border-radius:6px;background:#dbeafe;border:1px solid var(--fd-border)}
+@media (max-width:820px){.flowds-admin .fd-help-grid{grid-template-columns:1fr}.flowds-admin .fd-help-card{padding:16px}}
+.flowds-admin .fd-help code{direction:ltr;unicode-bidi:embed;background:var(--fd-panel-soft);border:1px solid var(--fd-border);border-radius:6px;padding:1px 7px;font-size:12px;font-family:Consolas,"Courier New",monospace;overflow-wrap:anywhere}
 
 /* ---------- loading ---------- */
 .flowds-admin .fd-loading { position: relative; min-height: 90px; }

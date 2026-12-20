@@ -434,36 +434,50 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
 
-        var padL = 52, padR = 12, padT = 14, padB = 34;
+        // Pick ONE display unit for the whole axis (same rule as the
+        // cards): >= 1 GiB in GiB, below that MiB, below 1 MiB bytes.
+        var units = flowdsChartData.units || [flowdsChartData.unit || 'GiB', 'MiB', 'B'];
+        var rawMax = Math.max.apply(null, values.concat([0]));
+        var axisScale = 1, axisUnit = units[0];
+        if (rawMax > 0 && rawMax < 1 / 1024) { axisScale = 1073741824; axisUnit = units[2]; }
+        else if (rawMax < 1) { axisScale = 1024; axisUnit = units[1]; }
+        // Nice ticks in display units: step of 1/2/2.5/5 x 10^n so the
+        // labels read 0, 100, 200 ... instead of 102.4, 204.8, 409.6.
+        var dispMax = rawMax * axisScale;
+        var roughStep = (dispMax > 0 ? dispMax : 1) / 4;
+        var mag = Math.pow(10, Math.floor(Math.log10(roughStep)));
+        var norm = roughStep / mag;
+        var niceStep = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+        var tickCount = Math.max(2, Math.ceil(dispMax / niceStep));
+        var axisMaxDisp = niceStep * tickCount;
+        var max = axisMaxDisp / axisScale;
+        function fmtTick(v) {
+            var t = Math.round(v * 100) / 100;
+            return (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit;
+        }
+        ctx.font = '11.5px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
+        var padL = Math.ceil(ctx.measureText(fmtTick(axisMaxDisp)).width) + 16;
+        padL = Math.max(64, Math.min(padL, Math.floor(width * 0.32)));
+        var padR = 14, padT = 16, padB = 34;
         var plotW = width - padL - padR;
         var plotH = height - padT - padB;
-        var max = Math.max.apply(null, values.concat([0]));
-        if (max <= 0) { max = 1; }
-        // Round the axis ceiling up to a clean step.
-        var step = Math.pow(10, Math.floor(Math.log10(max)));
-        max = Math.ceil(max / step) * step;
 
         // Fixed light palette, matching the card above.
         var gridColor = 'rgba(100,116,139,0.18)';
         var textColor = '#64748b';
-        ctx.font = '11.5px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
         ctx.fillStyle = textColor;
         ctx.strokeStyle = gridColor;
         ctx.lineWidth = 1;
 
-        var lines = 4;
-        for (var i = 0; i <= lines; i++) {
-            var y = padT + plotH - (plotH * i / lines);
+        for (var i = 0; i <= tickCount; i++) {
+            var y = padT + plotH - (plotH * i / tickCount);
             ctx.beginPath();
             ctx.moveTo(padL, y);
             ctx.lineTo(padL + plotW, y);
             ctx.stroke();
-            var label = (max * i / lines);
-            if (max < 1) { label = label * 1024; }
-            label = (Math.round(label * 100) / 100).toString();
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            ctx.fillText(label, padL - 7, y);
+            ctx.fillText(fmtTick(niceStep * i), padL - 7, y);
         }
 
         // Grafana-style smooth area/line chart (no bars).
@@ -478,6 +492,13 @@
         bars = points;
         function traceSmooth() {
             ctx.beginPath();
+            if (points.length === 1) {
+                // One day of usage: a full-width line at that value with
+                // the gradient area under it, not a lone floating dot.
+                ctx.moveTo(padL, points[0].y);
+                ctx.lineTo(padL + plotW, points[0].y);
+                return;
+            }
             ctx.moveTo(points[0].x, points[0].y);
             for (var p = 0; p < points.length - 1; p++) {
                 var p0 = points[Math.max(0, p - 1)];
@@ -496,8 +517,8 @@
         areaGrad.addColorStop(0.55, 'rgba(37,99,235,0.18)');
         areaGrad.addColorStop(1, 'rgba(37,99,235,0.02)');
         traceSmooth();
-        ctx.lineTo(points[points.length - 1].x, padT + plotH);
-        ctx.lineTo(points[0].x, padT + plotH);
+        ctx.lineTo(points.length === 1 ? padL + plotW : points[points.length - 1].x, padT + plotH);
+        ctx.lineTo(points.length === 1 ? padL : points[0].x, padT + plotH);
         ctx.closePath();
         ctx.fillStyle = areaGrad;
         ctx.fill();
@@ -509,13 +530,20 @@
         ctx.stroke();
         points.forEach(function (point) {
             ctx.beginPath();
-            ctx.arc(point.x, point.y, 3.2, 0, Math.PI * 2);
+            ctx.arc(point.x, point.y, points.length === 1 ? 5 : 3.2, 0, Math.PI * 2);
             ctx.fillStyle = '#ffffff';
             ctx.fill();
             ctx.strokeStyle = '#0284c7';
             ctx.lineWidth = 2;
             ctx.stroke();
         });
+        if (points.length === 1) {
+            ctx.fillStyle = '#0369a1';
+            ctx.font = '700 13px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(fmtTraffic(points[0].value), points[0].x, Math.max(padT + 14, points[0].y - 12));
+        }
         var labelEvery = Math.ceil(values.length / Math.max(4, Math.floor(plotW / 74)));
         points.forEach(function (point, idx) {
             if (idx % labelEvery === 0 || idx === values.length - 1) {
@@ -543,6 +571,7 @@
             if (nearest !== null && nearest > 42) { hit = null; }
             if (hit) {
                 tooltip.style.display = 'block';
+                tooltip.dir = root.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr';
                 tooltip.textContent = hit.label + ': ' + fmtTraffic(hit.value);
                 tooltip.style.left = Math.min(mx + 12, rect.width - tooltip.offsetWidth - 4) + 'px';
                 tooltip.style.top = Math.max(my - 34, 0) + 'px';
