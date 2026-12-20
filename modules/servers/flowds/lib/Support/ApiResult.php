@@ -92,6 +92,26 @@ final class ApiResult
         return $formatted === '-0' ? '0' : $formatted;
     }
 
+
+    /**
+     * Traffic display from a GiB value: >=1 GiB in GiB, below that MiB,
+     * below 1 MiB exact bytes. $units = [gib, mib, bytes] labels.
+     */
+    public static function formatTraffic($gib, array $units)
+    {        if ($gib === null || !is_numeric($gib)) {
+            return '—';
+        }
+        $gib = (float) $gib;
+        if (abs($gib) >= 1) {
+            return self::formatNumber($gib) . ' ' . $units[0];
+        }
+        $mib = $gib * 1024;
+        if (abs($mib) >= 1) {
+            return self::formatNumber($mib) . ' ' . $units[1];
+        }
+        return number_format(round($gib * 1073741824), 0, '.', ',') . ' ' . $units[2];
+    }
+
     /** Extract a plain list from the shapes list endpoints return. */
     public static function listItems($data)
     {        if (!is_array($data)) {

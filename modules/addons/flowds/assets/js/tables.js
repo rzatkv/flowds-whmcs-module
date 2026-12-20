@@ -43,7 +43,8 @@
         var rows = cache.customers.filter(function (r) {
             return matches(r, q, ['customer_code', 'name', 'email', 'phone']);
         });
-        $('#fd-customers-body').innerHTML = rows.length ? rows.map(function (r) {
+        var pageRows = paginate('customers', rows);
+        $('#fd-customers-body').innerHTML = pageRows.length ? pageRows.map(function (r) {
             var link = r.whmcs_url
                 ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_client', 'View client')) + '</a>'
                 : '<span class="fd-muted">—</span>';
@@ -70,7 +71,8 @@
         var rows = cache.services.filter(function (r) {
             return matches(r, q, ['service_code', 'customer_code', 'name', 'device', 'monitor', 'status']);
         });
-        $('#fd-services-body').innerHTML = rows.length ? rows.map(function (r) {
+        var pageRows = paginate('services', rows);
+        $('#fd-services-body').innerHTML = pageRows.length ? pageRows.map(function (r) {
             var link = r.whmcs_url
                 ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_service', 'View service')) + '</a>'
                 : '<span class="fd-muted">—</span>';
@@ -99,7 +101,8 @@
     /* ---------------- purchases ---------------- */
     function renderPurchases() {
         var rows = cache.purchases;
-        $('#fd-purchases-body').innerHTML = rows.length ? rows.map(function (r) {
+        var pageRows = paginate('purchases', rows);
+        $('#fd-purchases-body').innerHTML = pageRows.length ? pageRows.map(function (r) {
             var state = r.applied ? 'applied' : (r.status || 'pending');
             var err = r.error ? '<div class="fd-muted">' + esc(r.error) + '</div>' : '';
             return '<tr>' +
@@ -122,3 +125,7 @@
         });
     }
 
+
+    pageRenderers.customers = renderCustomers;
+    pageRenderers.services = renderServices;
+    pageRenderers.purchases = renderPurchases;

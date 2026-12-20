@@ -1,5 +1,5 @@
 # FlowDS WHMCS Module
-Version: 1.0.6
+Version: 1.0.7
 
 WHMCS integration for FlowDS dedicated-server traffic management. The module connects WHMCS to the FlowDS web service (`/api/v1/`) and covers the full service lifecycle: manual provisioning, traffic usage in the client area, one-time traffic addons with a managed queue, and a live admin dashboard.
 
@@ -81,7 +81,7 @@ For each dedicated-server product: 1) Edit the product and open its Module Setti
 
 ### Step 10 — Client area and daily use
 
-In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, the Customers tab lists only customers present in both WHMCS and FlowDS, the Services tab likewise lists only services present in both WHMCS and FlowDS and shows usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2.
+In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart, usage detail and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, the Customers tab lists only customers present in both WHMCS and FlowDS, the Services tab likewise lists only services present in both WHMCS and FlowDS and shows usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2. Client usage detail and chart offer daily/weekly/monthly/yearly ranges and never show future dates; every admin and client table is paginated with a rows-per-page selector.
 
 ### Troubleshooting
 

@@ -84,6 +84,11 @@ final class Translator
             'blocked' => $L('status_blocked', 'Blocked', 'مسدود'),
             'limited' => $L('status_limited', 'Limited', 'محدودشده'),
             'unknown' => $L('status_unknown', 'Unknown', 'نامشخص'),
+            'pager_prev' => $L('pager_prev', 'Previous', 'قبلی'),
+            'pager_next' => $L('pager_next', 'Next', 'بعدی'),
+            'pager_per_page' => $L('pager_per_page', 'Rows per page', 'تعداد در صفحه'),
+            'pager_all' => $L('pager_all', 'All', 'همه'),
+            'pager_showing' => $L('pager_showing', 'Showing {from}–{to} of {total}', 'نمایش {from} تا {to} از {total}'),
             'total_rows' => $L('total_rows', 'Total: {n}', 'مجموع: {n}'),
             'api_connected' => $L('settings_connected', 'Connected', 'متصل'),
             'api_disconnected' => $L('settings_not_connected', 'Not Connected', 'قطع'),
@@ -151,7 +156,7 @@ final class Translator
             ],
             [
                 $L('help_client_title', 'Step 10 — Client area and daily use', 'گام ۱۰ — ناحیه مشتری و کار روزانه'),
-                $L('help_client_body', 'In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, the Customers tab lists only customers present in both WHMCS and FlowDS, the Services tab likewise lists only services present in both WHMCS and FlowDS and shows usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2.', 'مشتری در ناحیه کاربری، ترافیک خریداری‌شده، مصرف‌شده و باقی‌مانده سرویس خود، نمودار مصرف و خریدهای ترافیکش را می‌بیند و می‌تواند برای همان سرویس افزودنی ترافیک بخرد (فقط برای سرویس فعال). در ماژول ادمین، پیشخوان آمار کلی و نمودار ترافیک را نشان می‌دهد، تب مشتریان فقط مشتریانی را نشان می‌دهد که هم در WHMCS و هم در FlowDS هستند و تب سرویس‌ها هم فقط سرویس‌هایی را نشان می‌دهد که هم در WHMCS و هم در FlowDS هستند و مصرف و باقی‌مانده هر سرویس را نشان می‌دهد و تب خریدها هر خرید ترافیک و وضعیت اعمال آن را دنبال می‌کند. تب‌های ادمین با فاصله‌ای که در گام ۲ تعیین کردید خودکار به‌روز می‌شوند.'),
+                $L('help_client_body', 'In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, the Customers tab lists only customers present in both WHMCS and FlowDS, the Services tab likewise lists only services present in both WHMCS and FlowDS and shows usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2. Client usage detail and chart offer daily/weekly/monthly/yearly ranges and never show future dates; every admin and client table is paginated with a rows-per-page selector.', 'مشتری در ناحیه کاربری، ترافیک خریداری‌شده، مصرف‌شده و باقی‌مانده سرویس خود، نمودار مصرف و خریدهای ترافیکش را می‌بیند و می‌تواند برای همان سرویس افزودنی ترافیک بخرد (فقط برای سرویس فعال). در ماژول ادمین، پیشخوان آمار کلی و نمودار ترافیک را نشان می‌دهد، تب مشتریان فقط مشتریانی را نشان می‌دهد که هم در WHMCS و هم در FlowDS هستند و تب سرویس‌ها هم فقط سرویس‌هایی را نشان می‌دهد که هم در WHMCS و هم در FlowDS هستند و مصرف و باقی‌مانده هر سرویس را نشان می‌دهد و تب خریدها هر خرید ترافیک و وضعیت اعمال آن را دنبال می‌کند. تب‌های ادمین با فاصله‌ای که در گام ۲ تعیین کردید خودکار به‌روز می‌شوند. ریز مصرف و نمودار سمت مشتری بازه روزانه/هفتگی/ماهانه/سالانه دارند و تاریخ آینده نمایش داده نمی‌شود؛ همه جدول‌های ادمین و مشتری صفحه‌بندی با انتخاب تعداد در صفحه دارند.'),
             ],
             [
                 $L('help_troubleshooting_title', 'Troubleshooting', 'رفع اشکال'),

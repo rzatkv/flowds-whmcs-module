@@ -99,6 +99,20 @@
 .flowds-client .flowds-meta th{width:auto}
 .flowds-client .flowds-stat-value{font-size:17px;white-space:nowrap}
 }
+
+.flowds-client .flowds-range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.flowds-client .flowds-range-label{font-size:13.5px;font-weight:700;color:var(--fdc-muted)}
+.flowds-client .flowds-range-btns{display:inline-flex;gap:5px;flex-wrap:wrap;background:var(--fdc-soft);border:1px solid var(--fdc-border);border-radius:11px;padding:4px}
+.flowds-client .flowds-range-btn{appearance:none;border:1px solid transparent;background:transparent;color:#475569;font:inherit;font-size:13.5px;font-weight:700;padding:6px 15px;cursor:pointer;border-radius:8px}
+.flowds-client .flowds-range-btn.flowds-active{color:var(--fdc-blue);background:#ffffff;border-color:var(--fdc-border);box-shadow:0 2px 8px rgba(22,35,58,.09)}
+.flowds-client .flowds-pager{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.flowds-client .flowds-pager-size{display:inline-flex;align-items:center;gap:8px;color:var(--fdc-muted);font-size:12.5px;font-weight:600}
+.flowds-client .flowds-pager-info{color:var(--fdc-muted);font-size:12.5px}
+.flowds-client .flowds-pager-btns{display:inline-flex;gap:5px;flex-wrap:wrap;margin-inline-start:auto}
+.flowds-client .flowds-pager-btn{appearance:none;border:1px solid var(--fdc-border);background:#ffffff;color:var(--fdc-text);font:inherit;font-size:13px;font-weight:700;padding:6px 12px;cursor:pointer;border-radius:9px}
+.flowds-client .flowds-pager-btn.flowds-active{background:var(--fdc-blue);border-color:var(--fdc-blue);color:#ffffff}
+.flowds-client .flowds-pager-btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:560px){.flowds-client .flowds-pager-btns{margin-inline-start:0}}
 @media (prefers-reduced-motion:reduce){
 .flowds-client .flowds-tab-btn,.flowds-client .flowds-stat{transition:none}
 .flowds-client .flowds-stat:hover{transform:none}
@@ -182,6 +196,13 @@
   {* ---------- Chart ---------- *}
   <div class="flowds-panel" data-flowds-panel="chart">
     <h4 class="flowds-chart-title">{$flowds_lang.chart_title|escape}</h4>
+    <div class="flowds-range"><span class="flowds-range-label">{$flowds_lang.range_label|escape}</span><span class="flowds-range-btns">
+      <button type="button" class="flowds-range-btn flowds-active" data-flowds-range="daily">{$flowds_lang.range_daily|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="weekly">{$flowds_lang.range_weekly|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="monthly">{$flowds_lang.range_monthly|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="yearly">{$flowds_lang.range_yearly|escape}</button>
+    </span></div>
+
     {if $flowds_chart_empty}
       <div class="flowds-empty">{$flowds_lang.chart_empty|escape}</div>
     {else}
@@ -204,7 +225,7 @@
               <th>{$flowds_lang.col_status|escape}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="flowds-purchases-body">
             {foreach $flowds_purchases as $purchase}
               <tr>
                 <td class="flowds-num">{$purchase.date|escape}</td>
@@ -219,6 +240,7 @@
           </tbody>
         </table>
       </div>
+      <div class="flowds-pager" data-flowds-pager="purchases"></div>
     {else}
       <div class="flowds-empty">{$flowds_lang.purchases_empty|escape}</div>
     {/if}
@@ -226,6 +248,12 @@
 
   {* ---------- Daily detail ---------- *}
   <div class="flowds-panel" data-flowds-panel="detail">
+    <div class="flowds-range"><span class="flowds-range-label">{$flowds_lang.range_label|escape}</span><span class="flowds-range-btns">
+      <button type="button" class="flowds-range-btn flowds-active" data-flowds-range="daily">{$flowds_lang.range_daily|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="weekly">{$flowds_lang.range_weekly|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="monthly">{$flowds_lang.range_monthly|escape}</button>
+      <button type="button" class="flowds-range-btn" data-flowds-range="yearly">{$flowds_lang.range_yearly|escape}</button>
+    </span></div>
     {if $flowds_detail_rows}
       <div class="flowds-table-wrap">
         <table class="flowds-table">
@@ -235,7 +263,7 @@
               <th>{$flowds_lang.col_usage|escape}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="flowds-detail-body">
             {foreach $flowds_detail_rows as $row}
               <tr>
                 <td class="flowds-num">{$row.label|escape}</td>
@@ -245,6 +273,7 @@
           </tbody>
         </table>
       </div>
+      <div class="flowds-pager" data-flowds-pager="detail"></div>
     {else}
       <div class="flowds-empty">{$flowds_lang.detail_empty|escape}</div>
     {/if}
@@ -254,6 +283,15 @@
 <script>
 (function () {
     var flowdsChartData = {$flowds_chart_json nofilter};
+    /* ----- usage range (daily/weekly/monthly/yearly) + pagination ----- */
+    var pagerText = {
+        prev: '{$flowds_lang.pager_prev|escape:'javascript'}',
+        next: '{$flowds_lang.pager_next|escape:'javascript'}',
+        perPage: '{$flowds_lang.pager_per_page|escape:'javascript'}',
+        all: '{$flowds_lang.pager_all|escape:'javascript'}',
+        showing: '{$flowds_lang.pager_showing|escape:'javascript'}'
+    };
+
 {literal}
     var root = document.querySelector('.flowds-client');
     if (!root || root.getAttribute('data-flowds-ready')) { return; }
@@ -273,6 +311,119 @@
         });
     });
 
+
+    /* ----- range selector + table pagination (local, no Ajax) ----- */
+    var pageState = { detail: { page: 1, size: 10 }, purchases: { page: 1, size: 10 } };
+    function escHtml(s) {
+        return String(s === null || s === undefined ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+    function renderPager(key, total) {
+        var el = root.querySelector('[data-flowds-pager="' + key + '"]');
+        if (!el) { return; }
+        var st = pageState[key];
+        var size = st.size > 0 ? st.size : Math.max(total, 1);
+        var pages = Math.max(1, Math.ceil(total / size));
+        if (st.page > pages) { st.page = pages; }
+        var start = (st.page - 1) * size;
+        var from = total === 0 ? 0 : start + 1;
+        var to = Math.min(total, start + size);
+        var lo = Math.max(1, Math.min(st.page - 2, pages - 4));
+        var hi = Math.min(pages, lo + 4);
+        var html = '<label class="flowds-pager-size">' + escHtml(pagerText.perPage) +
+            ' <select data-flowds-pager-size="' + key + '">' +
+            [5, 10, 20, 50, 0].map(function (n) {
+                return '<option value="' + n + '"' + (st.size === n ? ' selected' : '') + '>' +
+                    escHtml(n === 0 ? pagerText.all : String(n)) + '</option>';
+            }).join('') + '</select></label>' +
+            '<span class="flowds-pager-info">' + escHtml(pagerText.showing
+                .replace('{from}', from).replace('{to}', to).replace('{total}', total)) + '</span>' +
+            '<span class="flowds-pager-btns">' +
+            '<button type="button" class="flowds-pager-btn" data-flowds-page="' + key + ':' + (st.page - 1) + '"' +
+            (st.page <= 1 ? ' disabled' : '') + '>' + escHtml(pagerText.prev) + '</button>';
+        for (var i = lo; i <= hi; i++) {
+            html += '<button type="button" class="flowds-pager-btn' + (i === st.page ? ' flowds-active' : '') +
+                '" data-flowds-page="' + key + ':' + i + '">' + i + '</button>';
+        }
+        html += '<button type="button" class="flowds-pager-btn" data-flowds-page="' + key + ':' + (st.page + 1) + '"' +
+            (st.page >= pages ? ' disabled' : '') + '>' + escHtml(pagerText.next) + '</button></span>';
+        el.innerHTML = html;
+    }
+    function pageSlice(key, rows) {
+        var st = pageState[key];
+        var size = st.size > 0 ? st.size : Math.max(rows.length, 1);
+        var pages = Math.max(1, Math.ceil(rows.length / size));
+        if (st.page > pages) { st.page = pages; }
+        renderPager(key, rows.length);
+        return rows.slice((st.page - 1) * size, st.page * size);
+    }
+    var currentRange = 'daily';
+    function renderDetail() {
+        var body = root.querySelector('#flowds-detail-body');
+        if (!body || !flowdsChartData.modes) { return; }
+        var rows = (flowdsChartData.modes[currentRange] || {}).rows || [];
+        body.innerHTML = pageSlice('detail', rows).map(function (r) {
+            return '<tr><td class="flowds-num">' + escHtml(r.label) + '</td>' +
+                '<td class="flowds-num">' + escHtml(r.data_display) + '</td></tr>';
+        }).join('');
+    }
+    function renderPurchases() {
+        var body = root.querySelector('#flowds-purchases-body');
+        if (!body) { return; }
+        var rows = Array.prototype.slice.call(body.querySelectorAll('tr'));
+        var st = pageState.purchases;
+        var size = st.size > 0 ? st.size : Math.max(rows.length, 1);
+        var pages = Math.max(1, Math.ceil(rows.length / size));
+        if (st.page > pages) { st.page = pages; }
+        renderPager('purchases', rows.length);
+        rows.forEach(function (row, idx) {
+            row.style.display = (idx >= (st.page - 1) * size && idx < st.page * size) ? '' : 'none';
+        });
+    }
+    root.querySelectorAll('[data-flowds-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            currentRange = btn.getAttribute('data-flowds-range');
+            root.querySelectorAll('[data-flowds-range]').forEach(function (b) {
+                b.classList.toggle('flowds-active', b.getAttribute('data-flowds-range') === currentRange);
+            });
+            var mode = flowdsChartData.modes && flowdsChartData.modes[currentRange];
+            if (mode) {
+                flowdsChartData.labels = mode.labels;
+                flowdsChartData.values = mode.values;
+            }
+            pageState.detail.page = 1;
+            renderDetail();
+            drawChart();
+        });
+    });
+    root.addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('[data-flowds-page]') : null;
+        if (!btn || btn.disabled) { return; }
+        var parts = btn.getAttribute('data-flowds-page').split(':');
+        pageState[parts[0]].page = parseInt(parts[1], 10) || 1;
+        if (parts[0] === 'detail') { renderDetail(); } else { renderPurchases(); }
+    });
+    root.addEventListener('change', function (ev) {
+        var sel = ev.target.closest ? ev.target.closest('[data-flowds-pager-size]') : null;
+        if (!sel) { return; }
+        var key = sel.getAttribute('data-flowds-pager-size');
+        pageState[key].size = parseInt(sel.value, 10) || 0;
+        pageState[key].page = 1;
+        if (key === 'detail') { renderDetail(); } else { renderPurchases(); }
+    });
+    renderDetail();
+    renderPurchases();
+
+
+    function fmtTraffic(gib) {
+        var units = flowdsChartData.units || [flowdsChartData.unit || 'GiB', 'MiB', 'B'];
+        var v = Number(gib) || 0;
+        if (Math.abs(v) >= 1) { return (Math.round(v * 100) / 100) + ' ' + units[0]; }
+        var mib = v * 1024;
+        if (Math.abs(mib) >= 1) { return (Math.round(mib * 100) / 100) + ' ' + units[1]; }
+        return Math.round(v * 1073741824).toLocaleString('en-US') + ' ' + units[2];
+    }
     var canvas = root.querySelector('#flowds-chart-canvas');
     var tooltip = root.querySelector('#flowds-chart-tooltip');
     var bars = [];
@@ -316,6 +467,7 @@
             ctx.lineTo(padL + plotW, y);
             ctx.stroke();
             var label = (max * i / lines);
+            if (max < 1) { label = label * 1024; }
             label = (Math.round(label * 100) / 100).toString();
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
@@ -367,7 +519,7 @@
             });
             if (hit) {
                 tooltip.style.display = 'block';
-                tooltip.textContent = hit.label + ': ' + (Math.round(hit.value * 100) / 100) + ' ' + (flowdsChartData.unit || 'GB');
+                tooltip.textContent = hit.label + ': ' + fmtTraffic(hit.value);
                 tooltip.style.left = Math.min(mx + 12, rect.width - tooltip.offsetWidth - 4) + 'px';
                 tooltip.style.top = Math.max(my - 34, 0) + 'px';
             } else {

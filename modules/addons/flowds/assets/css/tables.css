@@ -74,3 +74,12 @@
     border-color: #f3c6c1; border-inline-start-color: var(--fd-bad);
 }
 
+
+.flowds-admin .fd-pager{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.flowds-admin .fd-pager-size{display:inline-flex;align-items:center;gap:8px;color:var(--fd-muted);font-size:12.5px;font-weight:600}
+.flowds-admin .fd-pager-select{padding:6px 30px 6px 10px;min-width:76px}
+.flowds-admin[dir="rtl"] .fd-pager-select{padding:6px 10px 6px 30px}
+.flowds-admin .fd-pager-info{color:var(--fd-muted);font-size:12.5px}
+.flowds-admin .fd-pager-btns{display:inline-flex;gap:5px;flex-wrap:wrap;margin-inline-start:auto}
+.flowds-admin .fd-pager-btns .fd-btn:disabled{opacity:.45;cursor:not-allowed}
+@media (max-width:640px){.flowds-admin .fd-pager-btns{margin-inline-start:0}}

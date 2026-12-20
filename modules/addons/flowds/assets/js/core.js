@@ -152,6 +152,71 @@
     var cache = { customers: [], services: [], purchases: [], products: [], chart: [] };
     var lastLoadAt = 0;
 
+
+    /* ---------------- pagination (all admin tables) ---------------- */
+    var pageState = {};
+    var pageRenderers = {};
+    function pagerState(key) {
+        if (!pageState[key]) { pageState[key] = { page: 1, size: 10 }; }
+        return pageState[key];
+    }
+    function resetPage(key) { pagerState(key).page = 1; }
+    function paginate(key, rows) {
+        var st = pagerState(key);
+        var total = rows.length;
+        var size = st.size > 0 ? st.size : Math.max(total, 1);
+        var pages = Math.max(1, Math.ceil(total / size));
+        if (st.page > pages) { st.page = pages; }
+        if (st.page < 1) { st.page = 1; }
+        var start = (st.page - 1) * size;
+        renderPager(key, total, pages, start);
+        return rows.slice(start, start + size);
+    }
+    function renderPager(key, total, pages, start) {
+        var el = $('#fd-' + key + '-pager');
+        if (!el) { return; }
+        var st = pagerState(key);
+        var size = st.size > 0 ? st.size : Math.max(total, 1);
+        var from = total === 0 ? 0 : start + 1;
+        var to = Math.min(total, start + size);
+        var nums = [];
+        var lo = Math.max(1, Math.min(st.page - 2, pages - 4));
+        var hi = Math.min(pages, lo + 4);
+        for (var i = lo; i <= hi; i++) { nums.push(i); }
+        var opts = [5, 10, 20, 50, 0].map(function (n) {
+            var label = n === 0 ? t('pager_all', 'All') : String(n);
+            return '<option value="' + n + '"' + (st.size === n ? ' selected' : '') + '>' + esc(label) + '</option>';
+        }).join('');
+        el.innerHTML =
+            '<label class="fd-pager-size">' + esc(t('pager_per_page', 'Rows per page')) +
+            ' <select class="fd-select fd-pager-select" data-fd-pager-size="' + key + '">' + opts + '</select></label>' +
+            '<span class="fd-pager-info">' + esc(t('pager_showing', 'Showing {from}–{to} of {total}')
+                .replace('{from}', fmtNum(from)).replace('{to}', fmtNum(to)).replace('{total}', fmtNum(total))) + '</span>' +
+            '<span class="fd-pager-btns">' +
+            '<button type="button" class="fd-btn fd-btn-sm" data-fd-pager="' + key + '" data-page="' + (st.page - 1) + '"' + (st.page <= 1 ? ' disabled' : '') + '>' + esc(t('pager_prev', 'Previous')) + '</button>' +
+            nums.map(function (n) {
+                return '<button type="button" class="fd-btn fd-btn-sm' + (n === st.page ? ' fd-btn-primary' : '') +
+                    '" data-fd-pager="' + key + '" data-page="' + n + '">' + fmtNum(n) + '</button>';
+            }).join('') +
+            '<button type="button" class="fd-btn fd-btn-sm" data-fd-pager="' + key + '" data-page="' + (st.page + 1) + '"' + (st.page >= pages ? ' disabled' : '') + '>' + esc(t('pager_next', 'Next')) + '</button>' +
+            '</span>';
+    }
+    root.addEventListener('click', function (ev) {
+        var btn = ev.target.closest ? ev.target.closest('[data-fd-pager]') : null;
+        if (!btn || btn.disabled) { return; }
+        var key = btn.getAttribute('data-fd-pager');
+        pagerState(key).page = parseInt(btn.getAttribute('data-page'), 10) || 1;
+        if (pageRenderers[key]) { pageRenderers[key](); }
+    });
+    root.addEventListener('change', function (ev) {
+        var sel = ev.target.closest ? ev.target.closest('[data-fd-pager-size]') : null;
+        if (!sel) { return; }
+        var key = sel.getAttribute('data-fd-pager-size');
+        pagerState(key).size = parseInt(sel.value, 10) || 0;
+        pagerState(key).page = 1;
+        if (pageRenderers[key]) { pageRenderers[key](); }
+    });
+
     var tabs = $all('.fd-tab');
     var panels = $all('.fd-panel');
 

@@ -136,5 +136,10 @@ $_ADDONLANG = array(
     'last_refresh' => 'Last Refresh',
     'refresh_every' => 'Automatically refreshes every',
     'minutes' => 'minutes',
+    'pager_prev' => 'Previous',
+    'pager_next' => 'Next',
+    'pager_per_page' => 'Rows per page',
+    'pager_all' => 'All',
+    'pager_showing' => 'Showing {from}–{to} of {total}',
     'total' => 'Total',
 );

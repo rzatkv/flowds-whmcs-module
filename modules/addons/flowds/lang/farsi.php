@@ -136,5 +136,10 @@ $_ADDONLANG = array(
     'last_refresh' => 'آخرین به‌روزرسانی',
     'refresh_every' => 'به‌روزرسانی خودکار هر',
     'minutes' => 'دقیقه',
+    'pager_prev' => 'قبلی',
+    'pager_next' => 'بعدی',
+    'pager_per_page' => 'تعداد در صفحه',
+    'pager_all' => 'همه',
+    'pager_showing' => 'نمایش {from} تا {to} از {total}',
     'total' => 'مجموع',
 );

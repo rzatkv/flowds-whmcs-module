@@ -75,7 +75,8 @@
 
     function renderProducts() {
         var rows = cache.products;
-        $('#fd-products-body').innerHTML = rows.length ? rows.map(function (p) {
+        var pageRows = paginate('products', rows);
+        $('#fd-products-body').innerHTML = pageRows.length ? pageRows.map(function (p) {
             var fields = (p.fields_count !== null && p.fields_count !== undefined)
                 ? '<span class="fd-badge ' + (Number(p.fields_count) > 0 ? 'fd-badge-ok' : 'fd-badge-warn') + '">' +
                   esc(Number(p.fields_count) > 0 ? t('fields_exist', 'Fields added') : t('fields_missing', 'No fields yet')) +
@@ -131,14 +132,14 @@
 
     /* ---------------- events ---------------- */
     var custSearch = $('#fd-customers-search');
-    if (custSearch) { custSearch.addEventListener('input', renderCustomers); }
+    if (custSearch) { custSearch.addEventListener('input', function () { resetPage('customers'); renderCustomers(); }); }
     var svcSearch = $('#fd-services-search');
-    if (svcSearch) { svcSearch.addEventListener('input', renderServices); }
+    if (svcSearch) { svcSearch.addEventListener('input', function () { resetPage('services'); renderServices(); }); }
 
     var purchFilter = $('#fd-purchases-filter');
-    if (purchFilter) { purchFilter.addEventListener('change', function () { loadTab('purchases', true); }); }
+    if (purchFilter) { purchFilter.addEventListener('change', function () { resetPage('purchases'); loadTab('purchases', true); }); }
     var purchSort = $('#fd-purchases-sort');
-    if (purchSort) { purchSort.addEventListener('change', function () { loadTab('purchases', true); }); }
+    if (purchSort) { purchSort.addEventListener('change', function () { resetPage('purchases'); loadTab('purchases', true); }); }
 
     var phoneFieldSelect = $('#fd-phone-field-select');
     if (phoneFieldSelect) {
@@ -152,7 +153,7 @@
     }
 
     var groupSelect = $('#fd-group-select');
-    if (groupSelect) { groupSelect.addEventListener('change', loadProducts); }
+    if (groupSelect) { groupSelect.addEventListener('change', function () { resetPage('products'); loadProducts(); }); }
 
     var productsBody = $('#fd-products-body');
     if (productsBody) {
@@ -195,6 +196,8 @@
             loadTab(currentTab, true).then(function () { refreshBtn.disabled = false; });
         });
     }
+
+    pageRenderers.products = renderProducts;
 
     /* ---------------- auto-refresh (paused while hidden) ---------------- */
     if (refreshMinutes > 0) {

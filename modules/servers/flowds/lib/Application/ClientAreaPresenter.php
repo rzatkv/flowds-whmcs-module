@@ -91,10 +91,14 @@ final class ClientAreaPresenter
                 $vars['flowds_used_gib'] = $usage['used_gib'] !== null ? $usage['used_gib'] : 0;
                 $vars['flowds_remaining_gib'] = $usage['remaining_gib'] !== null ? $usage['remaining_gib'] : 0;
                 $vars['flowds_total_gib'] = $usage['total_gib'] !== null ? $usage['total_gib'] : 0;
-                $unit = isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB';
-                $vars['flowds_used_display'] = ApiResult::formatNumber($usage['used_gib']) . ' ' . $unit;
-                $vars['flowds_remaining_display'] = ApiResult::formatNumber($usage['remaining_gib']) . ' ' . $unit;
-                $vars['flowds_total_display'] = ApiResult::formatNumber($usage['total_gib']) . ' ' . $unit;
+                $units = array(
+                    isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB',
+                    isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
+                    isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B',
+                );
+                $vars['flowds_used_display'] = ApiResult::formatTraffic($usage['used_gib'], $units);
+                $vars['flowds_remaining_display'] = ApiResult::formatTraffic($usage['remaining_gib'], $units);
+                $vars['flowds_total_display'] = ApiResult::formatTraffic($usage['total_gib'], $units);
                 $vars['flowds_gauge_dasharray'] = number_format($filled, 2, '.', '') . ' ' . $circumference;
                 $vars['flowds_gauge_color'] = $percent >= 90 ? '#ef4444' : ($percent >= 70 ? '#f59e0b' : '#22c55e');
 
@@ -131,18 +135,39 @@ final class ClientAreaPresenter
 
                 if (is_array($chartData) && isset($chartData['labels']) && is_array($chartData['labels'])) {
                     $labels = array_values($chartData['labels']);
+                    // API series: data = bytes, data_gb = GiB. Prefer
+                    // data_gb; raw data must be converted from bytes,
+                    // never labelled GB as-is.
                     $series = array();
-                    if (!empty($chartData['datasets'][0]['data']) && is_array($chartData['datasets'][0]['data'])) {
-                        $series = $chartData['datasets'][0]['data'];
-                    } elseif (!empty($chartData['series'][0]['data']) && is_array($chartData['series'][0]['data'])) {
-                        $series = $chartData['series'][0]['data'];
-                    } elseif (!empty($chartData['data']) && is_array($chartData['data'])) {
+                    $seriesIsBytes = false;
+                    foreach (array('datasets', 'series') as $wrap) {
+                        if (!empty($chartData[$wrap][0]) && is_array($chartData[$wrap][0])) {
+                            if (!empty($chartData[$wrap][0]['data_gb']) && is_array($chartData[$wrap][0]['data_gb'])) {
+                                $series = $chartData[$wrap][0]['data_gb'];
+                            } elseif (!empty($chartData[$wrap][0]['data']) && is_array($chartData[$wrap][0]['data'])) {
+                                $series = $chartData[$wrap][0]['data'];
+                                $seriesIsBytes = true;
+                            }
+                            break;
+                        }
+                    }
+                    if (!$series && !empty($chartData['data_gb']) && is_array($chartData['data_gb'])) {
+                        $series = $chartData['data_gb'];
+                    } elseif (!$series && !empty($chartData['data']) && is_array($chartData['data'])) {
                         $series = $chartData['data'];
+                        $seriesIsBytes = true;
                     }
                     foreach (array_values($series) as $point) {
-                        $values[] = is_array($point)
-                            ? (float) ApiResult::number($point, array('gb', 'data_gb', 'value', 'usage_gb', 'total_gb', 'y'))
-                            : (float) $point;
+                        if (is_array($point)) {
+                            $gb = ApiResult::number($point, array('data_gb', 'gb', 'usage_gb', 'total_gb'));
+                            if ($gb === null) {
+                                $bytes = ApiResult::number($point, array('data', 'bytes', 'value', 'y'));
+                                $gb = $bytes !== null ? $bytes / 1073741824 : 0.0;
+                            }
+                            $values[] = (float) $gb;
+                        } else {
+                            $values[] = $seriesIsBytes ? (float) $point / 1073741824 : (float) $point;
+                        }
                     }
                 } else {
                     foreach (ApiResult::listItems($chartData) as $point) {
@@ -156,7 +181,11 @@ final class ClientAreaPresenter
                                 break;
                             }
                         }
-                        $value = ApiResult::number($point, array('gb', 'data_gb', 'value', 'usage_gb', 'total_gb', 'y'));
+                        $value = ApiResult::number($point, array('data_gb', 'gb', 'usage_gb', 'total_gb'));
+                        if ($value === null) {
+                            $bytes = ApiResult::number($point, array('data', 'bytes', 'value', 'y'));
+                            $value = $bytes !== null ? $bytes / 1073741824 : null;
+                        }
                         $labels[] = $label;
                         $values[] = $value !== null ? $value : 0.0;
                     }
@@ -166,29 +195,108 @@ final class ClientAreaPresenter
                 $labels = array_slice($labels, 0, $count);
                 $values = array_slice($values, 0, $count);
 
-                $displayLabels = array();
-                $detailRows = array();
+                // Never show future dates: drop anything after today in
+                // Asia/Tehran (the API may include tomorrow depending on
+                // server timezone).
+                $todayTehran = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Tehran')))->format('Y-m-d');
+                $points = array();
                 foreach ($labels as $i => $label) {
-                    $display = (string) $label;
-                    if ($isRtl && strtotime($display) !== false) {
-                        $display = SharedLibrary::jalali($display);
+                    $raw = trim((string) $label);
+                    $day = null;
+                    if (preg_match('/^(\d{4}-\d{2}-\d{2})/', $raw, $m)) {
+                        $day = $m[1];
+                    } elseif (strtotime($raw) !== false) {
+                        $day = (new \DateTimeImmutable($raw))
+                            ->setTimezone(new \DateTimeZone('Asia/Tehran'))->format('Y-m-d');
                     }
-                    $displayLabels[] = $display;
-                    $detailRows[] = array(
-                        'label'        => $display,
-                        'data_gb'      => $values[$i],
-                        'data_display' => ApiResult::formatNumber($values[$i]) . ' '
-                            . (isset($lang['unit_gb']) ? $lang['unit_gb'] : 'GB'),
+                    if ($day === null || $day > $todayTehran) {
+                        continue;
+                    }
+                    $points[] = array('day' => $day, 'value' => (float) $values[$i]);
+                }
+                usort($points, function ($a, $b) { return strcmp($a['day'], $b['day']); });
+
+                $unit = isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB';
+                $units = array($unit,
+                    isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
+                    isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B');
+                $displayDay = function ($day) use ($isRtl) {
+                    return $isRtl ? SharedLibrary::jalali($day) : $day;
+                };
+                // Aggregate the daily points into daily/weekly/monthly/yearly.
+                $modes = array();
+                foreach (array('daily', 'weekly', 'monthly', 'yearly') as $mode) {
+                    $buckets = array();
+                    $order = array();
+                    foreach ($points as $point) {
+                        $dt = new \DateTimeImmutable($point['day'] . ' 00:00:00', new \DateTimeZone('Asia/Tehran'));
+                        if ($mode === 'daily') {
+                            $key = $point['day'];
+                            $label = $displayDay($point['day']);
+                        } elseif ($mode === 'weekly') {
+                            // Week starts Saturday (fa) / Monday (en).
+                            $dow = (int) $dt->format('w'); // 0 Sun .. 6 Sat
+                            $back = $isRtl ? (($dow + 1) % 7) : (($dow + 6) % 7);
+                            $start = $dt->modify('-' . $back . ' days');
+                            $end = $start->modify('+6 days');
+                            if ($end->format('Y-m-d') > $todayTehran) {
+                                $end = new \DateTimeImmutable($todayTehran . ' 00:00:00', new \DateTimeZone('Asia/Tehran'));
+                            }
+                            $key = $start->format('Y-m-d');
+                            $label = $displayDay($start->format('Y-m-d')) . ' – ' . $displayDay($end->format('Y-m-d'));
+                        } elseif ($mode === 'monthly') {
+                            if ($isRtl) {
+                                $j = explode('/', SharedLibrary::jalali($point['day']));
+                                $key = $j[0] . '/' . $j[1];
+                                $label = $key;
+                            } else {
+                                $key = $dt->format('Y-m');
+                                $label = $key;
+                            }
+                        } else {
+                            if ($isRtl) {
+                                $j = explode('/', SharedLibrary::jalali($point['day']));
+                                $key = $j[0];
+                                $label = $key;
+                            } else {
+                                $key = $dt->format('Y');
+                                $label = $key;
+                            }
+                        }
+                        if (!isset($buckets[$key])) {
+                            $buckets[$key] = array('label' => $label, 'value' => 0.0);
+                            $order[] = $key;
+                        }
+                        $buckets[$key]['value'] += $point['value'];
+                    }
+                    $modeLabels = array();
+                    $modeValues = array();
+                    $modeRows = array();
+                    foreach ($order as $key) {
+                        $modeLabels[] = $buckets[$key]['label'];
+                        $modeValues[] = $buckets[$key]['value'];
+                        $modeRows[] = array(
+                            'label' => $buckets[$key]['label'],
+                            'data_gb' => $buckets[$key]['value'],
+                            'data_display' => ApiResult::formatTraffic($buckets[$key]['value'], $units),
+                        );
+                    }
+                    $modes[$mode] = array(
+                        'labels' => $modeLabels,
+                        'values' => $modeValues,
+                        'rows' => array_reverse($modeRows),
                     );
                 }
 
-                $vars['flowds_chart_empty'] = ($count === 0);
-                $vars['flowds_detail_rows'] = array_reverse($detailRows);
+                $vars['flowds_chart_empty'] = empty($points);
+                $vars['flowds_detail_rows'] = $modes['daily']['rows'];
                 $json = json_encode(
                     array(
-                        'labels' => $displayLabels,
-                        'values' => $values,
-                        'unit'   => isset($lang['unit_gb']) ? $lang['unit_gb'] : 'GB',
+                        'labels' => $modes['daily']['labels'],
+                        'values' => $modes['daily']['values'],
+                        'modes' => $modes,
+                        'unit' => $unit,
+                        'units' => $units,
                     ),
                     JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
                 );
@@ -237,8 +345,11 @@ final class ClientAreaPresenter
                             ? SharedLibrary::jalali($date)
                             : (strtotime($date) !== false ? date('Y-m-d H:i', strtotime($date)) : $date)),
                         'gb'             => $gb !== null ? $gb : 0,
-                        'amount_display' => ApiResult::formatNumber($gb) . ' '
-                            . (isset($lang['unit_gb']) ? $lang['unit_gb'] : 'GB'),
+                        'amount_display' => ApiResult::formatTraffic($gb, array(
+                            isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB',
+                            isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
+                            isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B',
+                        )),
                         'applied'        => $applied,
                         'status_label'   => $applied === null ? '' : ($applied
                             ? (isset($lang['purchase_applied']) ? $lang['purchase_applied'] : 'Applied')

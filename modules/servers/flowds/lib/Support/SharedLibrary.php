@@ -84,8 +84,41 @@ final class SharedLibrary
                 // Fall through.
             }
         }
+        // Local conversion fallback: Persian UI must never show Gregorian.
+        if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', trim((string) $date), $m)
+            && checkdate((int) $m[2], (int) $m[3], (int) $m[1])) {
+            list($jy, $jm, $jd) = self::gregorianToJalali((int) $m[1], (int) $m[2], (int) $m[3]);
+            return sprintf('%04d/%02d/%02d', $jy, $jm, $jd);
+        }
         $ts = strtotime((string) $date);
-        return $ts === false ? (string) $date : date('Y-m-d', $ts);
+        if ($ts === false) {
+            return (string) $date;
+        }
+        list($jy, $jm, $jd) = self::gregorianToJalali(
+            (int) date('Y', $ts), (int) date('m', $ts), (int) date('d', $ts)
+        );
+        return sprintf('%04d/%02d/%02d', $jy, $jm, $jd);
+    }
+
+    /** Gregorian -> Jalali (arithmetic, verified 2026-12-20 = 1405/09/29). */
+    private static function gregorianToJalali(int $gy, int $gm, int $gd): array
+    {        $gdm = array(0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334);
+        $jy = $gy <= 1600 ? 0 : 979;
+        $gy -= $gy <= 1600 ? 621 : 1600;
+        $gy2 = $gm > 2 ? $gy + 1 : $gy;
+        $days = 365 * $gy + intdiv($gy2 + 3, 4) - intdiv($gy2 + 99, 100)
+            + intdiv($gy2 + 399, 400) - 80 + $gd + $gdm[$gm - 1];
+        $jy += 33 * intdiv($days, 12053);
+        $days %= 12053;
+        $jy += 4 * intdiv($days, 1461);
+        $days %= 1461;
+        if ($days > 365) {
+            $jy += intdiv($days - 1, 365);
+            $days = ($days - 1) % 365;
+        }
+        $jm = $days < 186 ? 1 + intdiv($days, 31) : 7 + intdiv($days - 186, 30);
+        $jd = 1 + ($days < 186 ? $days % 31 : ($days - 186) % 30);
+        return array($jy, $jm, $jd);
     }
 
     /** Parse a Device/Monitor custom-field value ("12" or "12 - Name") to an id. */
