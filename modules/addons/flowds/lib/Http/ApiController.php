@@ -216,17 +216,26 @@ final class ApiController
         return self::gb(
             $row,
             ['used_gb', 'usage_gb', 'traffic_used_gb', 'used', 'usage'],
-            ['used_bytes', 'usage_bytes', 'total_bytes']
+            ['used_bytes', 'usage_bytes']
         );
     }
 
     private static function serviceTotalGb($row): ?float
     {
-        return self::gb(
-            $row,
-            ['total_gb', 'traffic_gb', 'monthly_traffic_gb', 'quota_gb', 'limit_gb', 'allocated_gb', 'purchased_gb'],
-            ['total_bytes', 'quota_bytes', 'limit_bytes']
-        );
+        // Total = monthly + purchased (extra). The API list carries
+        // monthly_traffic_gb AND total_bytes (= monthly + extra); picking
+        // the monthly GB field first hid purchased traffic (5 instead of
+        // 5+10=15). Prefer explicit total, else sum monthly + extra.
+        $total = self::gb($row, ['total_gb'], ['total_bytes']);
+        if ($total !== null) {
+            return $total;
+        }
+        $monthly = self::gb($row, ['monthly_traffic_gb', 'traffic_gb', 'quota_gb', 'limit_gb', 'allocated_gb'], ['monthly_traffic_bytes', 'quota_bytes', 'limit_bytes']);
+        $extra = self::gb($row, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes']);
+        if ($monthly !== null) {
+            return $monthly + ($extra ?? 0.0);
+        }
+        return $extra;
     }
 
     /** Normalise a chart payload into [{name, points:[{t:ms, v:GiB}]}]. */

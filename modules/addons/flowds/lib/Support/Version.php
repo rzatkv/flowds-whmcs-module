@@ -13,5 +13,5 @@ if (!defined('WHMCS')) {
 
 final class Version
 {
-    public const CURRENT = '1.0.12';
+    public const CURRENT = '1.0.13';
 }

@@ -46,7 +46,21 @@ final class UsageParser
             : ApiResult::number($data, array('remaining_gb', 'traffic_remaining_gb', 'remaining'));
         $usage['total_gib'] = $totalBytes !== null
             ? $totalBytes / $gib
-            : ApiResult::number($data, array('total_gb', 'monthly_traffic_gb', 'quota_gb', 'limit_gb', 'allowance_gb', 'total'));
+            : ApiResult::number($data, array('total_gb'));
+        if ($usage['total_gib'] === null) {
+            // Total = monthly + purchased (extra) traffic.
+            $monthlyBytes = ApiResult::number($data, array('monthly_traffic_bytes'));
+            $monthlyGib = $monthlyBytes !== null ? $monthlyBytes / $gib
+                : ApiResult::number($data, array('monthly_traffic_gb', 'quota_gb', 'limit_gb', 'allowance_gb', 'total'));
+            $extraBytes = ApiResult::number($data, array('extra_traffic_bytes'));
+            $extraGib = $extraBytes !== null ? $extraBytes / $gib
+                : ApiResult::number($data, array('extra_traffic_gb', 'purchased_gb'));
+            if ($monthlyGib !== null) {
+                $usage['total_gib'] = $monthlyGib + ($extraGib !== null ? $extraGib : 0);
+            } elseif ($extraGib !== null) {
+                $usage['total_gib'] = $extraGib;
+            }
+        }
 
         if ($usage['total_gib'] === null && $usage['used_gib'] !== null && $usage['remaining_gib'] !== null) {
             $usage['total_gib'] = $usage['used_gib'] + $usage['remaining_gib'];
