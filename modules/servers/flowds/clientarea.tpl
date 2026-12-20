@@ -74,6 +74,7 @@
 .flowds-client .flowds-chart-wrap{position:relative;width:100%;background:#ffffff;border:1px solid var(--fdc-border);border-radius:14px;padding:14px 10px 8px;box-shadow:0 3px 10px rgba(22,35,58,.05)}
 .flowds-client .flowds-chart-title{font-size:15.5px;font-weight:800;margin:0 0 12px;color:var(--fdc-text)}
 .flowds-client canvas.flowds-chart{display:block;width:100%;height:300px}
+.flowds-client .flowds-chart-legend{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--fdc-muted);margin:0 4px 8px}.flowds-client .flowds-chart-legend::before{content:"";width:22px;height:3px;border-radius:99px;background:#0284c7;box-shadow:0 5px 0 rgba(56,189,248,.35)}
 .flowds-client .flowds-tooltip{position:absolute;pointer-events:none;background:#ffffff;color:var(--fdc-text);border:1px solid var(--fdc-border);box-shadow:0 8px 22px rgba(22,35,58,.16);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:9px;white-space:nowrap;display:none;z-index:5;direction:ltr}
 .flowds-client .flowds-table-wrap{overflow-x:auto;border:1px solid var(--fdc-border);border-radius:14px;background:#ffffff;-webkit-overflow-scrolling:touch}
 .flowds-client table.flowds-table{width:100%;border-collapse:collapse;font-size:14px;background:#ffffff}
@@ -197,6 +198,7 @@
       <div class="flowds-empty">{$flowds_lang.chart_empty|escape}</div>
     {else}
       <div class="flowds-chart-wrap">
+        <div class="flowds-chart-legend">{$flowds_lang.chart_title|escape}</div>
         <canvas class="flowds-chart" id="flowds-chart-canvas"></canvas>
         <div class="flowds-tooltip" id="flowds-chart-tooltip"></div>
       </div>
@@ -464,34 +466,65 @@
             ctx.fillText(label, padL - 7, y);
         }
 
-        var slot = plotW / values.length;
-        var barW = Math.max(2, Math.min(30, slot * 0.62));
-        var labelEvery = Math.ceil(values.length / Math.max(4, Math.floor(plotW / 74)));
-        bars = [];
-        values.forEach(function (value, idx) {
-            var x = padL + slot * idx + (slot - barW) / 2;
-            var h = (value / max) * plotH;
-            var y = padT + plotH - h;
-            var grad = ctx.createLinearGradient(0, y, 0, padT + plotH);
-            grad.addColorStop(0, '#38bdf8');
-            grad.addColorStop(1, '#2563eb');
-            ctx.fillStyle = grad;
-            var r = Math.min(4, barW / 2, h);
+        // Grafana-style smooth area/line chart (no bars).
+        var points = values.map(function (value, idx) {
+            return {
+                x: values.length === 1 ? padL + plotW / 2 : padL + (plotW * idx / (values.length - 1)),
+                y: padT + plotH - ((Number(value) || 0) / max) * plotH,
+                label: labels[idx] || '',
+                value: Number(value) || 0
+            };
+        });
+        bars = points;
+        function traceSmooth() {
             ctx.beginPath();
-            if (h > 0 && ctx.roundRect) {
-                ctx.roundRect(x, y, barW, h, [r, r, 0, 0]);
-            } else {
-                ctx.rect(x, y, barW, Math.max(h, 0));
+            ctx.moveTo(points[0].x, points[0].y);
+            for (var p = 0; p < points.length - 1; p++) {
+                var p0 = points[Math.max(0, p - 1)];
+                var p1 = points[p];
+                var p2 = points[p + 1];
+                var p3 = points[Math.min(points.length - 1, p + 2)];
+                ctx.bezierCurveTo(
+                    p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6,
+                    p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6,
+                    p2.x, p2.y
+                );
             }
+        }
+        var areaGrad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        areaGrad.addColorStop(0, 'rgba(56,189,248,0.42)');
+        areaGrad.addColorStop(0.55, 'rgba(37,99,235,0.18)');
+        areaGrad.addColorStop(1, 'rgba(37,99,235,0.02)');
+        traceSmooth();
+        ctx.lineTo(points[points.length - 1].x, padT + plotH);
+        ctx.lineTo(points[0].x, padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+        traceSmooth();
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        points.forEach(function (point) {
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
             ctx.fill();
-            bars.push({ x: x, y: y, w: barW, h: h, label: labels[idx] || '', value: value });
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+        var labelEvery = Math.ceil(values.length / Math.max(4, Math.floor(plotW / 74)));
+        points.forEach(function (point, idx) {
             if (idx % labelEvery === 0 || idx === values.length - 1) {
                 ctx.fillStyle = textColor;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'top';
-                var text = String(labels[idx] || '');
-                if (text.length > 12) { text = text.slice(0, 12); }
-                ctx.fillText(text, padL + slot * idx + slot / 2, padT + plotH + 8);
+                var text = String(point.label || '');
+                if (text.length > 14) { text = text.slice(0, 14); }
+                ctx.fillText(text, Math.max(padL + 18, Math.min(padL + plotW - 18, point.x)), padT + plotH + 8);
             }
         });
     }
@@ -502,11 +535,12 @@
             var mx = event.clientX - rect.left;
             var my = event.clientY - rect.top;
             var hit = null;
-            bars.forEach(function (bar) {
-                if (mx >= bar.x - 2 && mx <= bar.x + bar.w + 2 && my >= Math.min(bar.y, rect.height - 34) - 4) {
-                    hit = bar;
-                }
+            var nearest = null;
+            bars.forEach(function (point) {
+                var dist = Math.abs(mx - point.x);
+                if (nearest === null || dist < nearest) { nearest = dist; hit = point; }
             });
+            if (nearest !== null && nearest > 42) { hit = null; }
             if (hit) {
                 tooltip.style.display = 'block';
                 tooltip.textContent = hit.label + ': ' + fmtTraffic(hit.value);
