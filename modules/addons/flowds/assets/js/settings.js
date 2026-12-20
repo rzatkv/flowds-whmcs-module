@@ -89,13 +89,15 @@
                 '<div class="fd-module-notice">' +
                 esc(t('module_not_selected', 'The FlowDS module is not selected for this product yet; an admin must first select the FlowDS module in the product Module Settings.')) +
                 '</div>';
+            var addBtn = p.fields_added
+                ? '<span class="fd-badge fd-badge-ok">' + esc(t('fields_exist', 'Fields added')) + '</span>'
+                : '<button type="button" class="fd-btn fd-btn-sm fd-btn-primary" data-fd-action="add_fields" data-product-id="' + esc(p.id) + '"' + disabled + '>' +
+                    esc(t('add_fields', 'Add fields')) + '</button>';
             return '<tr>' +
                 '<td class="fd-num">' + esc(p.id) + '</td>' +
                 '<td>' + esc(p.name || '—') + '</td>' +
                 '<td>' + fields + '</td>' +
-                '<td><div class="fd-product-actions">' +
-                '<button type="button" class="fd-btn fd-btn-sm fd-btn-primary" data-fd-action="add_fields" data-product-id="' + esc(p.id) + '"' + disabled + '>' +
-                    esc(t('add_fields', 'Add fields')) + '</button>' +
+                '<td><div class="fd-product-actions">' + addBtn +
                 '<button type="button" class="fd-btn fd-btn-sm" data-fd-action="refresh_options" data-product-id="' + esc(p.id) + '"' + disabled + '>' +
                     esc(t('refresh_options', 'Refresh devices/monitors')) + '</button>' +
                 '</div>' + notice + '</td></tr>';

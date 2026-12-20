@@ -398,23 +398,32 @@ final class ApiController
                 'module_selected' => isset($row->servertype)
                     && strcasecmp(trim((string) $row->servertype), 'flowds') === 0,
                 'fields_count' => null,
+                'fields_added' => false,
             ];
             $ids[] = (int) $row->id;
         }
         if ($ids) {
             try {
-                $counts = \WHMCS\Database\Capsule::table('tblcustomfields')
-                    ->select('relid', \WHMCS\Database\Capsule::raw('COUNT(*) as total'))
+                $fieldRows = \WHMCS\Database\Capsule::table('tblcustomfields')
+                    ->select('relid', 'fieldname')
                     ->where('type', 'product')
                     ->whereIn('relid', $ids)
-                    ->groupBy('relid')
                     ->get();
+                $required = [];
+                foreach (FieldService::definitions() as $definition) {
+                    $required[] = $definition['name'];
+                }
                 $byId = [];
-                foreach ($counts as $count) {
-                    $byId[(int) $count->relid] = (int) $count->total;
+                $namesById = [];
+                foreach ($fieldRows as $fieldRow) {
+                    $relid = (int) $fieldRow->relid;
+                    $byId[$relid] = isset($byId[$relid]) ? $byId[$relid] + 1 : 1;
+                    $namesById[$relid][] = trim(explode('|', (string) $fieldRow->fieldname)[0]);
                 }
                 foreach ($products as $i => $product) {
                     $products[$i]['fields_count'] = isset($byId[$product['id']]) ? $byId[$product['id']] : 0;
+                    $present = isset($namesById[$product['id']]) ? $namesById[$product['id']] : [];
+                    $products[$i]['fields_added'] = count(array_intersect($required, $present)) === count($required);
                 }
             } catch (\Throwable $e) {
                 // fields_count stays null; the buttons still work.
@@ -1027,6 +1036,34 @@ final class ApiController
         );
     }
 
+
+    /** True when all nine FlowDS custom fields already exist on a product. */
+    private static function fieldsAlreadyAdded($productId): bool
+    {
+        if (!self::capsuleAvailable()) {
+            return false;
+        }
+        try {
+            $rows = \WHMCS\Database\Capsule::table('tblcustomfields')
+                ->select('fieldname')
+                ->where('type', 'product')
+                ->where('relid', (int) $productId)
+                ->get();
+        } catch (\Throwable $e) {
+            return false;
+        }
+        $present = [];
+        foreach ($rows as $row) {
+            $present[] = trim(explode('|', (string) $row->fieldname)[0]);
+        }
+        foreach (FieldService::definitions() as $definition) {
+            if (!in_array($definition['name'], $present, true)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private function dataAddFields(): array
     {
         $productId = isset($_POST['product_id']) ? (int) $_POST['product_id'] : 0;
@@ -1037,6 +1074,22 @@ final class ApiController
         }
         if (!self::productModuleSelected($productId)) {
             throw new \InvalidArgumentException($this->moduleNotSelectedMessage());
+        }
+        if (self::fieldsAlreadyAdded($productId)) {
+            // Duplicate guard: never re-create fields on repeated clicks.
+            $summary = [
+                'product_id' => $productId,
+                'fields' => [],
+                'created' => 0,
+                'updated' => 0,
+                'exists' => count(FieldService::definitions()),
+                'detail' => '',
+                'fields_added' => true,
+            ];
+            $summary['message'] = $this->translator->get(
+                'fields_exist', 'Fields added', 'فیلدها اضافه شده‌اند'
+            );
+            return $summary;
         }
         list($devices, $monitors, $error) = $this->deviceMonitorOptions($this->api());
         if ($error !== null) {
