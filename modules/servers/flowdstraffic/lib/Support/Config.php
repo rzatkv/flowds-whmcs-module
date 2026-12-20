@@ -15,18 +15,22 @@ final class Config
         ];
     }
 
-    /** Per-addon-product options shown in the WHMCS addon settings. */
+    /**
+     * The one field on the addon product's Module Settings tab
+     * (Configuration -> Product Addons -> edit addon -> Module Settings):
+     * how much traffic one purchase of this addon adds, in gigabytes.
+     * WHMCS stores it as configoption1 on the addon product
+     * (tbladdons.configoption1); that is the only source of the amount.
+     * The addon has no custom field. Pricing must be One Time in WHMCS so
+     * the addon can never renew.
+     */
     public static function configOptions()
-    {        // Minimal on purpose: the traffic amount normally comes from the
-        // "Traffic GB" addon custom field. This single optional value is
-        // only a per-addon-product fallback. Pricing must be One Time in
-        // WHMCS so the addon can never renew (see file header).
-        return [
-            'Traffic GB (fallback)' => [
+    {        return [
+            Translator::translate([], 'config_traffic_amount') => [
                 'Type' => 'text',
                 'Size' => '10',
                 'Default' => '',
-                'Description' => Translator::translate([], 'config_traffic_gb_description'),
+                'Description' => Translator::translate([], 'config_traffic_amount_description'),
             ],
         ];
     }

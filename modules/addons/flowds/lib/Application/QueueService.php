@@ -299,75 +299,28 @@ final class QueueService
     }
 
     /**
-     * Traffic amount (GB) for a purchased addon instance, from the addon
-     * custom field named "Traffic GB" («مقدار ترافیک (گیگابایت)»):
-     * stored values first (instance, then addon definition), then a numeric
-     * fieldoptions value, then the addon product's module config option.
-     * Mirrors flowdstraffic_traffic_amount() in the traffic server module.
+     * Traffic amount (GB) for a purchased addon instance. The only
+     * source is the addon product's Module Settings field "Traffic
+     * Amount (GB)", stored by WHMCS as tbladdons.configoption1. The
+     * addon has no custom field and the amount is not set anywhere else.
      */
     private static function trafficAmount($hostingAddonId, $addonId): ?float
     {
-        // Amount defined on the module settings tab wins.
-        if (!empty($addonId)) {
-            $fromSettings = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::trafficAddonAmount((int) $addonId);
-            if ($fromSettings !== null && $fromSettings > 0) {
-                return $fromSettings;
-            }
+        if (empty($addonId)) {
+            return null;
         }
         try {
-            $query = Capsule::table('tblcustomfields')
-                ->where('type', 'addon')
-                ->where(function ($q) {
-                    $q->where('fieldname', 'Traffic GB')
-                        ->orWhere('fieldname', 'like', 'Traffic GB|%')
-                        ->orWhere('fieldname', 'like', '%مقدار ترافیک%');
-                });
-            if (!empty($addonId)) {
-                $query->orderByRaw('CASE WHEN relid = ? THEN 0 ELSE 1 END', [(int) $addonId]);
+            if (!Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
+                return null;
             }
-            $definitions = $query->get();
-
-            foreach ($definitions as $definition) {
-                foreach ([$hostingAddonId, $addonId] as $relId) {
-                    if (empty($relId)) {
-                        continue;
-                    }
-                    $stored = Capsule::table('tblcustomfieldsvalues')
-                        ->where('fieldid', $definition->id)
-                        ->where('relid', (int) $relId)
-                        ->value('value');
-                    $amount = self::number($stored);
-                    if ($amount !== null && $amount > 0) {
-                        return $amount;
-                    }
-                }
-            }
-            foreach ($definitions as $definition) {
-                $amount = self::number(isset($definition->fieldoptions) ? $definition->fieldoptions : null);
-                if ($amount !== null && $amount > 0) {
-                    return $amount;
-                }
-            }
+            $stored = Capsule::table('tbladdons')
+                ->where('id', (int) $addonId)
+                ->value('configoption1');
         } catch (\Throwable $e) {
-            // Fall through to the config option below.
+            return null;
         }
-
-        // Module config option fallback stored on the addon product.
-        try {
-            if (!empty($addonId) && Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
-                $configValue = Capsule::table('tbladdons')
-                    ->where('id', (int) $addonId)
-                    ->value('configoption1');
-                $amount = self::number($configValue);
-                if ($amount !== null && $amount > 0) {
-                    return $amount;
-                }
-            }
-        } catch (\Throwable $e) {
-            // No fallback available.
-        }
-
-        return null;
+        $amount = self::number($stored);
+        return ($amount !== null && $amount > 0) ? $amount : null;
     }
 
     /**
@@ -411,7 +364,7 @@ final class QueueService
             isset($hostingAddon->addonid) ? (int) $hostingAddon->addonid : null
         );
         if ($amount === null || $amount <= 0) {
-            self::log('traffic addon #' . (int) $hostingAddon->id . ' skipped: "Traffic GB" amount missing or invalid');
+            self::log('traffic addon #' . (int) $hostingAddon->id . ' skipped: traffic amount is not set on the addon product Module Settings tab (Traffic Amount GB)');
             return false;
         }
 

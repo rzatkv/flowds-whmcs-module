@@ -373,7 +373,7 @@ final class ApiController
             return [];
         }
         $rows = \WHMCS\Database\Capsule::table('tblproducts')
-            ->select('id', 'gid', 'name')
+            ->select('id', 'gid', 'name', 'servertype')
             ->where('gid', (int) $groupId)
             ->orderBy('order')
             ->orderBy('name')
@@ -385,6 +385,9 @@ final class ApiController
                 'id' => (int) $row->id,
                 'gid' => (int) $row->gid,
                 'name' => (string) $row->name,
+                'servertype' => isset($row->servertype) ? (string) $row->servertype : '',
+                'module_selected' => isset($row->servertype)
+                    && strcasecmp(trim((string) $row->servertype), 'flowds') === 0,
                 'fields_count' => null,
             ];
             $ids[] = (int) $row->id;
@@ -805,7 +808,6 @@ final class ApiController
             'groups' => $groups,
             'groups_error' => $groupsError,
             'phone_field' => $this->phoneFieldPayload(),
-            'traffic_addons' => SettingsRepository::trafficAddons(),
         ];
     }
 
@@ -905,6 +907,31 @@ final class ApiController
         return $parts ? $base . ' (' . implode(', ', $parts) . ')' : $base;
     }
 
+    /** True only when the product's Module Settings module is FlowDS. */
+    private static function productModuleSelected($productId): bool
+    {
+        if (!self::capsuleAvailable()) {
+            return false;
+        }
+        try {
+            $servertype = \WHMCS\Database\Capsule::table('tblproducts')
+                ->where('id', (int) $productId)
+                ->value('servertype');
+        } catch (\Throwable $e) {
+            return false;
+        }
+        return strcasecmp(trim((string) $servertype), 'flowds') === 0;
+    }
+
+    private function moduleNotSelectedMessage(): string
+    {
+        return $this->translator->get(
+            'msg_module_not_selected',
+            'The FlowDS module is not selected for this product yet; an admin must first select the FlowDS module in the product Module Settings.',
+            'برای این محصول هنوز ماژول FlowDS انتخاب نشده است؛ ادمین باید ابتدا در تنظیمات ماژول محصول، ماژول FlowDS را انتخاب کند.'
+        );
+    }
+
     private function dataAddFields(): array
     {
         $productId = isset($_POST['product_id']) ? (int) $_POST['product_id'] : 0;
@@ -912,6 +939,9 @@ final class ApiController
             throw new \InvalidArgumentException(
                 $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
             );
+        }
+        if (!self::productModuleSelected($productId)) {
+            throw new \InvalidArgumentException($this->moduleNotSelectedMessage());
         }
         list($devices, $monitors, $error) = $this->deviceMonitorOptions($this->api());
         if ($error !== null) {
@@ -936,15 +966,24 @@ final class ApiController
                     $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
                 );
             }
+            if (!self::productModuleSelected($productId)) {
+                throw new \InvalidArgumentException($this->moduleNotSelectedMessage());
+            }
             $productIds = [$productId];
         } elseif ($groupId > 0) {
-            foreach (self::products($groupId) as $product) {
-                $productIds[] = $product['id'];
+            $groupProducts = self::products($groupId);
+            foreach ($groupProducts as $product) {
+                if (!empty($product['module_selected'])) {
+                    $productIds[] = $product['id'];
+                }
             }
-            if (!$productIds) {
+            if (!$groupProducts) {
                 throw new \InvalidArgumentException(
                     $this->translator->get('msg_no_products', 'No products were found for this group.', 'محصولی برای این گروه یافت نشد.')
                 );
+            }
+            if (!$productIds) {
+                throw new \InvalidArgumentException($this->moduleNotSelectedMessage());
             }
         } else {
             throw new \InvalidArgumentException(
@@ -1072,34 +1111,6 @@ final class ApiController
         ];
     }
 
-    /** Save one traffic addon's GB amount from the settings tab. */
-    private function dataSaveTrafficAmount(): array
-    {
-        $addonId = isset($_POST['addon_id']) ? (int) $_POST['addon_id'] : 0;
-        $amountRaw = isset($_POST['amount_gb']) ? trim((string) $_POST['amount_gb']) : '';
-        $amountRaw = strtr($amountRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٫'=>'.',','=>'']);
-        if ($addonId <= 0 || !is_numeric($amountRaw) || (float) $amountRaw <= 0) {
-            throw new \InvalidArgumentException(
-                $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
-            );
-        }
-        try {
-            SettingsRepository::setTrafficAddonAmount($addonId, (float) $amountRaw);
-        } catch (\InvalidArgumentException $e) {
-            throw new \InvalidArgumentException(
-                $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
-            );
-        }
-        return [
-            'traffic_addons' => SettingsRepository::trafficAddons(),
-            'message' => $this->translator->get(
-                'msg_traffic_amount_saved',
-                'The traffic amount was saved. Purchases activate automatically on payment.',
-                'مقدار ترافیک ذخیره شد. خریدها با پرداخت به‌صورت خودکار فعال می‌شوند.'
-            ),
-        ];
-    }
-
     public function handle(): void
     {
         if (function_exists('ini_set')) {
@@ -1124,7 +1135,7 @@ final class ApiController
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
         $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases', 'queue_stats', 'phone_fields'];
-        $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field', 'save_traffic_amount'];
+        $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
             JsonResponse::send(false, null, 'Unknown action.', 400, $secret);
         }
@@ -1172,9 +1183,6 @@ final class ApiController
                     break;
                 case 'save_phone_field':
                     $data = $this->dataSavePhoneField();
-                    break;
-                case 'save_traffic_amount':
-                    $data = $this->dataSaveTrafficAmount();
                     break;
                 default:
                     $data = null;

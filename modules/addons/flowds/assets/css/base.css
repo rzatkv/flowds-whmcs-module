@@ -119,7 +119,7 @@
     box-shadow: 0 4px 14px rgba(14, 127, 214, .14);
 }
 .flowds-admin .fd-btn:active { transform: translateY(1px); box-shadow: none; }
-.flowds-admin .fd-btn[disabled] { opacity: .55; cursor: wait; box-shadow: none; }
+.flowds-admin .fd-btn[disabled] { opacity: .55; cursor: not-allowed; box-shadow: none; }
 .flowds-admin .fd-btn-primary {
     background: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-2));
     border-color: transparent; color: #fff;

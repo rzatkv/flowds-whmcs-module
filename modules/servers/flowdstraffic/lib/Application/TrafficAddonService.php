@@ -13,9 +13,9 @@ use WHMCS\Module\Server\FlowdsTraffic\Support\Translator;
  *
  * Create does NOT call the FlowDS add-traffic API directly. It validates
  * that the parent service is Active, reads the traffic amount from the
- * addon custom field named "Traffic GB"
- * (label «مقدار ترافیک (گیگابایت)», admin-set), multiplies it by the
- * purchased quantity, and enqueues the grant in the shared FlowDS queue
+ * addon product's Module Settings tab (the "Traffic Amount (GB)" config
+ * option, configoption1), multiplies it by the purchased quantity,
+ * and enqueues the grant in the shared FlowDS queue
  * (QueueRepository::enqueueTraffic, idempotent per hosting addon
  * instance). The FlowDS addon module's AfterCronJob hook processes the
  * queue one-by-one and performs the actual API call. The
@@ -407,109 +407,38 @@ final class TrafficAddonService
     }
 
     /**
-     * Read the traffic amount (GB) for this addon purchase.
-     *
-     * Source order:
-     *  1. $params['customfields']['Traffic GB'] as WHMCS passes it.
-     *  2. tblcustomfields (type='addon', field "Traffic GB") values in
-     *     tblcustomfieldsvalues for this hosting-addon instance, then for
-     *     the addon definition.
-     *  3. A numeric fieldoptions value on the field definition (admin-set
-     *     per addon product).
-     *  4. The optional module config option fallback.
+     * Read the traffic amount (GB) for this addon purchase. The only
+     * source is the addon product's Module Settings field "Traffic
+     * Amount (GB)" (configoption1): first as WHMCS passes it in $params,
+     * then from tbladdons.configoption1 for this addon product. The
+     * addon has no custom field and the amount is not set anywhere else.
      *
      * @return float|null Positive amount, or null when unset/invalid.
      */
     private static function trafficAmount(array $params, array $resolved)
     {
-        // 0. Amount defined on the module settings tab wins.
+        $amount = NumberParser::parse(
+            isset($params['configoption1']) ? $params['configoption1'] : null
+        );
+        if ($amount !== null && $amount > 0) {
+            return $amount;
+        }
         if (!empty($resolved['addon_id'])) {
             try {
-                $fromSettings = Capsule::table('mod_flowds_settings')
-                    ->where('setting', 'traffic_gb:' . (int) $resolved['addon_id'])
-                    ->value('value');
-                $amount = NumberParser::parse($fromSettings);
-                if ($amount !== null && $amount > 0) {
-                    return $amount;
-                }
-            } catch (\Throwable $e) {
-                // Fall through to the custom field sources.
-            }
-        }
-        // 1. Custom fields passed by WHMCS.
-        if (!empty($params['customfields']) && is_array($params['customfields'])) {
-            foreach ($params['customfields'] as $name => $value) {
-                $fieldName = trim(explode('|', (string) $name)[0]);
-                if (strcasecmp($fieldName, 'Traffic GB') !== 0
-                    && $fieldName !== 'مقدار ترافیک (گیگابایت)') {
-                    continue;
-                }
-                if (is_array($value)) {
-                    $value = isset($value['value']) ? $value['value'] : null;
-                }
-                $amount = NumberParser::parse($value);
-                if ($amount !== null && $amount > 0) {
-                    return $amount;
-                }
-            }
-        }
-
-        // 2 + 3. Custom field definition and stored values.
-        try {
-            $query = Capsule::table('tblcustomfields')
-                ->where('type', 'addon')
-                ->where(function ($q) {
-                    $q->where('fieldname', 'Traffic GB')
-                        ->orWhere('fieldname', 'like', 'Traffic GB|%')
-                        ->orWhere('fieldname', 'like', '%مقدار ترافیک%');
-                });
-            if (!empty($resolved['addon_id'])) {
-                // Definitions for this addon product first, others after.
-                $query->orderByRaw('CASE WHEN relid = ? THEN 0 ELSE 1 END', [(int) $resolved['addon_id']]);
-            }
-            $definitions = $query->get();
-
-            foreach ($definitions as $definition) {
-                foreach ([$resolved['hostingaddon_id'], $resolved['addon_id']] as $relId) {
-                    if (empty($relId)) {
-                        continue;
-                    }
-                    $stored = Capsule::table('tblcustomfieldsvalues')
-                        ->where('fieldid', $definition->id)
-                        ->where('relid', (int) $relId)
-                        ->value('value');
+                if (Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
+                    $stored = Capsule::table('tbladdons')
+                        ->where('id', (int) $resolved['addon_id'])
+                        ->value('configoption1');
                     $amount = NumberParser::parse($stored);
                     if ($amount !== null && $amount > 0) {
                         return $amount;
                     }
                 }
-            }
-            foreach ($definitions as $definition) {
-                $amount = NumberParser::parse(isset($definition->fieldoptions) ? $definition->fieldoptions : null);
-                if ($amount !== null && $amount > 0) {
-                    return $amount;
-                }
-            }
-        } catch (\Throwable $e) {
-            // Fall through to the config option; CreateAccount reports a
-            // clear error if no source yields a valid amount.
-        }
-
-        // 4. Module config option fallback (admin-set per addon product).
-        $configValue = null;
-        if (!empty($params['configoptions']) && is_array($params['configoptions'])) {
-            foreach ($params['configoptions'] as $name => $value) {
-                if (stripos((string) $name, 'Traffic GB') !== false) {
-                    $configValue = $value;
-                    break;
-                }
+            } catch (\Throwable $e) {
+                return null;
             }
         }
-        if ($configValue === null && isset($params['configoption1'])) {
-            $configValue = $params['configoption1'];
-        }
-        $amount = NumberParser::parse($configValue);
-        return ($amount !== null && $amount > 0) ? $amount : null;
+        return null;
     }
 
     /** First existing column of mod_flowds_queue among the candidates. */

@@ -14,6 +14,7 @@
 .flowds-admin .fd-kv-item .fd-kv-value.fd-ltr { direction: ltr; unicode-bidi: embed; text-align: start; }
 .flowds-admin .fd-note { color: var(--fd-muted); font-size: 12.5px; margin-top: 10px; }
 .flowds-admin .fd-product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.flowds-admin .fd-module-notice { color: #b45309; font-size: 12px; margin-top: 6px; max-width: 420px; }
 
 /* ---------- help ---------- */
 .flowds-admin .fd-help ol { margin: 0; padding-inline-start: 22px; }

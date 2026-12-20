@@ -14,14 +14,14 @@ $_FLOWDSTRAFFICLANG = [
     'display_name' => 'FlowDS Traffic Addon',
     'description' => 'One-time traffic purchase for an active FlowDS service. The purchased traffic is queued and applied by the FlowDS cron queue; it is never applied directly at checkout.',
 
-    'config_traffic_gb' => 'Traffic GB (fallback)',
-    'config_traffic_gb_description' => 'Optional fallback amount in gigabytes for this addon product, used only when the "Traffic GB" addon custom field has no value. The custom field always takes precedence. Set this addon\'s pricing type to One Time in WHMCS: a one-time addon is not renewable, has no next due date, and this module never renews it.',
+    'config_traffic_amount' => 'Traffic Amount (GB)',
+    'config_traffic_amount_description' => 'How much traffic one purchase of this addon adds, in gigabytes; the purchased quantity multiplies it. Set this addon\'s pricing type to One Time and its activation to automatic after payment: a one-time addon is not renewable, has no next due date, and this module never renews it. Traffic can only be bought for an Active service.',
 
     'error_addon_not_found' => 'FlowDS traffic addon instance could not be found.',
     'error_parent_not_found' => 'The parent service for this traffic addon could not be found.',
     'error_parent_not_active' => 'Traffic can only be purchased for an active service. The parent service is not active.',
     'error_user_not_found' => 'The owner of this traffic addon could not be determined.',
-    'error_invalid_traffic_amount' => 'The "Traffic GB" amount is missing or is not a positive number. Set it on the addon custom field (admin only) and try again.',
+    'error_invalid_traffic_amount' => 'The traffic amount for this addon is not set. Open the addon product, go to its Module Settings tab, enter the Traffic Amount (GB), save, and try again.',
     'error_invalid_quantity' => 'The quantity of this traffic addon is not a positive number.',
     'error_enqueue_failed' => 'The traffic purchase could not be queued. Please check the FlowDS addon module settings and try again.',
     'error_generic' => 'The traffic purchase could not be processed.',
