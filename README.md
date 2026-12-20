@@ -37,7 +37,11 @@ WHMCS integration for FlowDS dedicated-server traffic management. The module con
 
 ## Installation
 
-1. Upload the `modules/` folder into your WHMCS root, keeping the structure.
+1. Extract the release zip at your WHMCS root, keeping the structure.
+   This installs all three modules (`modules/`) plus the hooks file
+   (`includes/hooks/flowds.php`) — hooks live there because some WHMCS
+   installs ignore hooks inside a module folder. Upgrading from an older
+   copy: delete `modules/addons/flowds/hooks.php` if it still exists.
 2. In WHMCS admin go to Configuration → System Settings → Addon Modules,
    activate **FlowDS**, then Configure: enter the API base URL
    (for example `https://panel.example.com/api/v1/`), the API key, the admin
