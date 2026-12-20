@@ -237,7 +237,7 @@ final class ServiceProvisioner
             $payload = array(
                 'service_code'       => $serviceCode,
                 'server_name'        => $serverName,
-                'ip_addresses'       => implode("\n", $ips),
+                'ip_addresses'       => implode(', ', $ips),
                 'interface_type'     => $interfaceType,
                 'interface_name'     => $interfaceName,
                 'bandwidth_mbps'     => $bandwidth,

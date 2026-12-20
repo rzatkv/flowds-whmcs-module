@@ -1,5 +1,5 @@
 # FlowDS WHMCS Module
-Version: 1.0.2
+Version: 1.0.3
 
 WHMCS integration for FlowDS dedicated-server traffic management. The module connects WHMCS to the FlowDS web service (`/api/v1/`) and covers the full service lifecycle: manual provisioning, traffic usage in the client area, one-time traffic addons with a managed queue, and a live admin dashboard.
 
