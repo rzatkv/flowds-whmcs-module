@@ -25,8 +25,13 @@ final class Config
      * the addon can never renew.
      */
     public static function configOptions()
-    {        return [
-            Translator::translate([], 'config_traffic_amount') => [
+    {        // Standard WHMCS shape: a plain ASCII option key with a
+        // FriendlyName label. A translated label as the array key can
+        // make WHMCS drop the module from the addon Module Settings
+        // selector.
+        return [
+            'traffic_amount' => [
+                'FriendlyName' => Translator::translate([], 'config_traffic_amount'),
                 'Type' => 'text',
                 'Size' => '10',
                 'Default' => '',
