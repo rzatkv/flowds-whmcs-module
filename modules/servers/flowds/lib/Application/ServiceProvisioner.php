@@ -456,8 +456,15 @@ final class ServiceProvisioner
                 'FlowDS Usage'     => $esc(ApiResult::formatNumber($usage['percent']) . '%'),
             );
             if ($periodStart || $periodEnd) {
-                $fields['FlowDS Period (Jalali)'] = $esc(
-                    SharedLibrary::jalali($periodStart) . ' — ' . SharedLibrary::jalali($periodEnd)
+                $fa = SharedLibrary::language() === 'farsi';
+                $fmt = function ($d) use ($fa) {
+                    if (!$d) { return ''; }
+                    if ($fa) { return SharedLibrary::jalali($d); }
+                    $ts = strtotime((string) $d);
+                    return $ts === false ? (string) $d : date('Y-m-d', $ts);
+                };
+                $fields[$fa ? 'دوره FlowDS (شمسی)' : 'FlowDS Period'] = $esc(
+                    $fmt($periodStart) . ' — ' . $fmt($periodEnd)
                 );
             }
             return $fields;

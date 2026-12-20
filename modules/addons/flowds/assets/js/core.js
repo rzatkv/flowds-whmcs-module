@@ -80,7 +80,7 @@
         var el = $('#fd-updated');
         if (!el) { return; }
         var now = new Date();
-        var time = now.toLocaleTimeString(isFa ? 'fa-IR' : 'en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        var time = now.toLocaleString(isFa ? 'fa-IR' : 'en-GB', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
         el.innerHTML = '<span class="fd-live-dot" id="fd-live-dot"></span>' +
             esc(t('last_updated', 'Last updated')) + ': ' + esc(time);
     }
