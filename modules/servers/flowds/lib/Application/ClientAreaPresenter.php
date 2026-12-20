@@ -43,8 +43,6 @@ final class ClientAreaPresenter
             'flowds_gauge_color'       => '#22c55e',
             'flowds_period_start'      => '',
             'flowds_period_end'        => '',
-            'flowds_server_name'       => '',
-            'flowds_ip_addresses'      => '',
             'flowds_chart_json'        => '{"labels":[],"values":[]}',
             'flowds_chart_empty'       => true,
             'flowds_detail_rows'       => array(),
@@ -52,11 +50,7 @@ final class ClientAreaPresenter
         );
 
         try {
-            $fields = (isset($params['customfields']) && is_array($params['customfields']))
-                ? $params['customfields'] : array();
-            $vars['flowds_server_name'] = isset($fields['Server Name']) ? trim((string) $fields['Server Name']) : '';
-            $vars['flowds_ip_addresses'] = isset($fields['IP Addresses']) ? trim((string) $fields['IP Addresses']) : '';
-
+            // Admin-only custom fields are never read or exposed here.
             $api = SharedLibrary::api();
             if ($api === null) {
                 $vars['flowds_error'] = isset($lang['error_unavailable']) ? $lang['error_unavailable'] : '';

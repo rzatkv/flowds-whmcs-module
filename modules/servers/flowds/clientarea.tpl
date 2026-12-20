@@ -70,8 +70,7 @@
 .flowds-client .flowds-meta tr:last-child th,.flowds-client .flowds-meta tr:last-child td{border-bottom:0}
 .flowds-client .flowds-meta th{font-weight:600;color:var(--fdc-muted);width:38%}
 .flowds-client .flowds-meta td{color:var(--fdc-text);font-weight:600;overflow-wrap:anywhere}
-.flowds-client .flowds-ips{white-space:pre-line;direction:ltr;text-align:start;unicode-bidi:plaintext}
-.flowds-client[dir="rtl"] .flowds-meta td.flowds-num,.flowds-client[dir="rtl"] table.flowds-table td.flowds-num,.flowds-client[dir="rtl"] .flowds-ips{text-align:right}
+.flowds-client[dir="rtl"] .flowds-meta td.flowds-num,.flowds-client[dir="rtl"] table.flowds-table td.flowds-num{text-align:right}
 .flowds-client .flowds-chart-wrap{position:relative;width:100%;background:#ffffff;border:1px solid var(--fdc-border);border-radius:14px;padding:14px 10px 8px;box-shadow:0 3px 10px rgba(22,35,58,.05)}
 .flowds-client .flowds-chart-title{font-size:15.5px;font-weight:800;margin:0 0 12px;color:var(--fdc-text)}
 .flowds-client canvas.flowds-chart{display:block;width:100%;height:300px}
@@ -169,12 +168,6 @@
         </div>
 
         <table class="flowds-meta">
-          {if $flowds_server_name}
-            <tr><th>{$flowds_lang.server_name|escape}</th><td>{$flowds_server_name|escape}</td></tr>
-          {/if}
-          {if $flowds_ip_addresses}
-            <tr><th>{$flowds_lang.ip_addresses|escape}</th><td class="flowds-ips">{$flowds_ip_addresses|escape}</td></tr>
-          {/if}
           {if $flowds_period_start || $flowds_period_end}
             <tr>
               <th>{$flowds_lang.period|escape}</th>
