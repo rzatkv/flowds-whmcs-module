@@ -1100,6 +1100,16 @@ final class ApiController
             throw new \RuntimeException(implode(' | ', $errors));
         }
         $message = $this->fieldsMessage($totals, true);
+        $message .= $this->settings['language'] === 'farsi'
+            ? ' — دستگاه‌ها: ' . count($devices) . '، پایشگرها: ' . count($monitors)
+            : ' — devices: ' . count($devices) . ', monitors: ' . count($monitors);
+        if (!$devices || !$monitors) {
+            $message .= ' | ' . $this->translator->get(
+                'msg_options_empty',
+                'Warning: the API returned no devices or no monitors, so that dropdown stays empty. Check the API key permissions (devices/monitors read) and that devices/monitors exist in FlowDS.',
+                'هشدار: API هیچ دستگاه یا هیچ پایشگری برنگرداند، پس آن فهرست خالی می‌ماند. دسترسی کلید API (خواندن دستگاه‌ها و پایشگرها) و وجود دستگاه و پایشگر در FlowDS را بررسی کنید.'
+            );
+        }
         if (count($productIds) > 1) {
             $message .= $this->settings['language'] === 'farsi'
                 ? ' — محصولات: ' . count($results) . '/' . count($productIds)
@@ -1213,9 +1223,13 @@ final class ApiController
         // actions are POST + token too, so the endpoint is never usable
         // cross-site; mutating actions additionally sit behind the same check.
         if (function_exists('check_token')) {
-            $valid = check_token('WHMCS.admin.default');
+            $valid = check_token('WHMCS.admin.default', isset($_POST['token']) ? (string) $_POST['token'] : '');
             if ($valid === false) {
-                JsonResponse::send(false, null, 'Invalid security token.', 403, $secret);
+                JsonResponse::send(false, null, $this->translator->get(
+                    'msg_invalid_token',
+                    'Invalid security token. Reload the module page and try again.',
+                    'توکن امنیتی نامعتبر است. صفحه ماژول را دوباره بارگذاری کنید و دوباره تلاش کنید.'
+                ), 403, $secret);
             }
         }
 

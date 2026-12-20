@@ -15,6 +15,7 @@ if (!defined('WHMCS')) {
 }
 
 use WHMCS\Module\Addon\Flowds\Repository\QueueRepository;
+use WHMCS\Module\Addon\Flowds\Support\Version;
 
 final class Base
 {
@@ -24,7 +25,7 @@ final class Base
             'name' => 'FlowDS',
             'description' => 'FlowDS traffic management integration for WHMCS: live dashboard, '
                 . 'customers, services, purchase queue and product field setup.',
-            'version' => '1.0.0',
+            'version' => Version::CURRENT,
             'author' => 'Reza Karimi',
             'language' => 'farsi',
             'fields' => [

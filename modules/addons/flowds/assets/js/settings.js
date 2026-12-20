@@ -68,6 +68,8 @@
                 if (current) { select.value = current; }
             }
             showAlert('');
+            var gid = ($('#fd-group-select') || {}).value || '';
+            if (gid) { return loadProducts(); }
         });
     }
 
@@ -113,7 +115,8 @@
     }
 
     function mutate(btn, action, params, okKey, okText, after) {
-        if (btn) { btn.disabled = true; }
+        var originalText = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = t('loading', 'Loading…'); }
         return ajax(action, params).then(function (data) {
             toast(resultMessage(data, okKey, okText), false);
             showAlert('');
@@ -122,7 +125,7 @@
             toast(err.message, true);
             showAlert(err.message);
         }).then(function () {
-            if (btn) { btn.disabled = false; }
+            if (btn) { btn.disabled = false; btn.textContent = originalText; }
         });
     }
 

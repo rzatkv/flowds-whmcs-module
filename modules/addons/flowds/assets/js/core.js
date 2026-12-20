@@ -96,9 +96,20 @@
         }).then(function (res) {
             return res.text().then(function (text) {
                 var json = null;
-                try { json = JSON.parse(text); } catch (e) { /* not JSON */ }
+                try { json = JSON.parse(text); } catch (e) { /* not pure JSON */ }
                 if (!json) {
-                    throw new Error(t('load_error', 'Failed to load data') + ' (HTTP ' + res.status + ')');
+                    /* WHMCS may wrap the answer in the admin template:
+                       recover the JSON envelope if it is embedded. */
+                    var start = text.indexOf('{"ok"');
+                    var end = text.lastIndexOf('}');
+                    if (start !== -1 && end > start) {
+                        try { json = JSON.parse(text.slice(start, end + 1)); } catch (e2) { json = null; }
+                    }
+                }
+                if (!json) {
+                    var snippet = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
+                    throw new Error(t('load_error', 'Failed to load data') + ' (HTTP ' + res.status + ')' +
+                        (snippet ? ': ' + snippet : ''));
                 }
                 if (!json.ok) {
                     throw new Error(json.error || t('load_error', 'Failed to load data'));

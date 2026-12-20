@@ -20,6 +20,7 @@ use WHMCS\Module\Addon\Flowds\Support\Assets;
 use WHMCS\Module\Addon\Flowds\Support\Config;
 use WHMCS\Module\Addon\Flowds\Support\Redactor;
 use WHMCS\Module\Addon\Flowds\Support\Translator;
+use WHMCS\Module\Addon\Flowds\Support\Version;
 use WHMCS\Module\Addon\Flowds\View\View;
 
 final class PageController
@@ -48,8 +49,8 @@ final class PageController
         $moduleLink = isset($this->vars['modulelink']) && $this->vars['modulelink'] !== ''
             ? (string) $this->vars['modulelink']
             : 'addonmodules.php?module=flowds';
-        $version = isset($this->vars['version']) ? (string) $this->vars['version'] : '1.0.0';
-        $token = function_exists('generate_token') ? (string) generate_token('plain') : '';
+        $version = Version::CURRENT; // code version, not the stale installed-version var
+        $token = function_exists('generate_token') ? (string) generate_token('plain', 'WHMCS.admin.default') : '';
         $initialTab = isset($_GET['tab']) ? (string) $_GET['tab'] : 'dashboard';
         if (!in_array($initialTab, ['dashboard', 'customers', 'services', 'settings', 'purchases', 'help'], true)) {
             $initialTab = 'dashboard';
