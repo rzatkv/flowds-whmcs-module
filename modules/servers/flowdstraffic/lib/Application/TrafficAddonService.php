@@ -125,6 +125,15 @@ final class TrafficAddonService
                 return Translator::translate($params, 'error_enqueue_failed');
             }
 
+            // Immediate apply: customer must not wait for WHMCS cron.
+            // Queue + dedicated cron remain only as retry fallback.
+            try {
+                if (class_exists('WHMCS\Module\Addon\Flowds\Repository\QueueRepository')) {
+                    \WHMCS\Module\Addon\Flowds\Repository\QueueRepository::processOne((int) $resolved['hostingaddon_id']);
+                }
+            } catch (\Throwable $e) {
+                self::log('immediate apply deferred to queue: ' . $e->getMessage());
+            }
             return 'success';
         } catch (\Throwable $e) {
             self::log('CreateAccount error: ' . $e->getMessage());

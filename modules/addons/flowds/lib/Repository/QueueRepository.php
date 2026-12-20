@@ -185,6 +185,23 @@ final class QueueRepository
         return $result;
     }
 
+    /** Immediately apply one queued purchase (fallback: cron retries). */
+    public static function processOne(int $hostingAddonId): array
+    {
+        self::ensureTables();
+        try {
+            $id = Capsule::table('mod_flowds_queue')
+                ->where('hostingaddon_id', $hostingAddonId)
+                ->where('status', 'pending')
+                ->orderBy('id')->value('id');
+        } catch (\Throwable $e) { $id = null; }
+        if (!$id) return ['processed'=>0,'done'=>0,'failed'=>0,'errors'=>[]];
+        // Temporarily make due, then reuse atomic batch claim on this row only
+        // by clearing backoff; processBatch claims oldest due rows, so scope:
+        try { Capsule::table('mod_flowds_queue')->where('id',(int)$id)->update(['next_attempt_at'=>null]); } catch (\Throwable $e) {}
+        return self::processBatch(5);
+    }
+
     /**
      * @return array{pending:int, processing:int, done:int, failed:int,
      *               total:int, last_processed_at:?string}

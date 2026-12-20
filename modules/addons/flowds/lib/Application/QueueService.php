@@ -169,7 +169,7 @@ final class QueueService
                 return;
             }
 
-            self::enqueueTraffic($row);
+            if (self::enqueueTraffic($row)) { self::processNow((int) $row->id); }
         } catch (\Throwable $e) {
             self::log('AddonActivation backup enqueue error: ' . $e->getMessage());
         }
@@ -264,6 +264,13 @@ final class QueueService
         }
     }
 
+    /** Apply one purchase immediately; queue/cron is only retry fallback. */
+    public static function processNow(int $hostingAddonId): void
+    {
+        try { QueueRepository::processOne($hostingAddonId); }
+        catch (\Throwable $e) { self::log('immediate traffic apply error: ' . $e->getMessage()); }
+    }
+
     /** Log without secrets; never let logging break a hook. */
     private static function log(string $message): void
     {
@@ -310,12 +317,19 @@ final class QueueService
             return null;
         }
         try {
-            if (!Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
-                return null;
+            $stored = null;
+            if (Capsule::schema()->hasTable('tblmodule_configuration')) {
+                $stored = Capsule::table('tblmodule_configuration')
+                    ->where('entity_id', (int) $addonId)
+                    ->whereIn('setting_name', ['traffic_amount', 'configoption1'])
+                    ->value('value');
             }
-            $stored = Capsule::table('tbladdons')
-                ->where('id', (int) $addonId)
-                ->value('configoption1');
+            if (($stored === null || $stored === '')
+                && Capsule::schema()->hasColumn('tbladdons', 'configoption1')) {
+                $stored = Capsule::table('tbladdons')
+                    ->where('id', (int) $addonId)
+                    ->value('configoption1');
+            }
         } catch (\Throwable $e) {
             return null;
         }
