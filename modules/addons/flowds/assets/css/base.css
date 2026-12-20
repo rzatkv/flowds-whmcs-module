@@ -175,3 +175,65 @@
 .flowds-admin .fd-panel.fd-active { display: block; animation: flowds-fade .18s ease; }
 @keyframes flowds-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
+
+/* ---------- forced module font (scoped, never leaks to WHMCS) ---------- */
+.flowds-admin[lang="fa"], .flowds-admin[lang="fa"] *,
+.flowds-admin[lang="fa"] input, .flowds-admin[lang="fa"] select,
+.flowds-admin[lang="fa"] button, .flowds-admin[lang="fa"] textarea,
+.flowds-admin[lang="fa"] table, .flowds-admin[lang="fa"] code {
+    font-family: Vazirmatn, Tahoma, Arial, sans-serif !important;
+}
+.flowds-admin[lang="en"], .flowds-admin[lang="en"] *,
+.flowds-admin[lang="en"] input, .flowds-admin[lang="en"] select,
+.flowds-admin[lang="en"] button, .flowds-admin[lang="en"] textarea,
+.flowds-admin[lang="en"] table, .flowds-admin[lang="en"] code {
+    font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+}
+
+/* ---------- beautified dropdowns (every select in the module) ---------- */
+.flowds-admin select, .flowds-admin .fd-select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    border: 1px solid var(--fd-border-strong);
+    background-color: #ffffff;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%230b5fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #ffffff 0%, #eef4fc 100%);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 13px center, 0 0;
+    background-size: 12px 8px, 100% 100%;
+    color: var(--fd-text);
+    border-radius: 11px;
+    padding: 9px 38px 9px 14px;
+    font-size: 13.5px; font-weight: 600; line-height: 1.45;
+    min-height: 40px; min-width: 180px; max-width: 100%;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(16, 42, 80, .06), inset 0 1px 0 #ffffff;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+    text-overflow: ellipsis; white-space: nowrap; overflow: hidden;
+}
+.flowds-admin[dir="rtl"] select, .flowds-admin[dir="rtl"] .fd-select {
+    background-position: left 13px center, 0 0;
+    padding: 9px 14px 9px 38px;
+}
+.flowds-admin select:hover, .flowds-admin .fd-select:hover {
+    border-color: var(--fd-accent);
+    box-shadow: 0 4px 14px rgba(14, 127, 214, .14), inset 0 1px 0 #ffffff;
+}
+.flowds-admin select:focus, .flowds-admin .fd-select:focus,
+.flowds-admin select:focus-visible, .flowds-admin .fd-select:focus-visible {
+    outline: none; border-color: var(--fd-accent);
+    box-shadow: var(--fd-ring), 0 4px 14px rgba(14, 127, 214, .14);
+}
+.flowds-admin select:active, .flowds-admin .fd-select:active { border-color: var(--fd-accent-deep); }
+.flowds-admin select:disabled, .flowds-admin .fd-select:disabled {
+    opacity: .55; cursor: not-allowed; box-shadow: none;
+}
+.flowds-admin select option, .flowds-admin .fd-select option {
+    background: #ffffff; color: var(--fd-text); font-weight: 500; padding: 8px 12px;
+}
+.flowds-admin select option:checked, .flowds-admin .fd-select option:checked {
+    background: #e1f0fd; color: var(--fd-accent-deep); font-weight: 700;
+}
+@media (max-width: 640px) {
+    .flowds-admin select, .flowds-admin .fd-select { min-width: 0; width: 100%; }
+}

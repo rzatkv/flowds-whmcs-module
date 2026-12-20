@@ -94,7 +94,7 @@
         var sc = chartScales(w, h);
         if (!sc) { return; }
 
-        ctx.font = '500 ' + (w < 480 ? 10 : 11) + 'px Vazirmatn, Tahoma, Arial, sans-serif';
+        ctx.font = '500 ' + (w < 480 ? 10 : 11) + 'px ' + (lang === 'english' ? 'Inter, Arial, sans-serif' : 'Vazirmatn, Tahoma, Arial, sans-serif');
         /* GiB axis labels are numbers: always LTR, even in the fa panel. */
         ctx.direction = 'ltr';
         /* horizontal grid + GiB axis (light theme) */
