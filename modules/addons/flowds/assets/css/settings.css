@@ -1,0 +1,69 @@
+/* ---------- settings ---------- */
+.flowds-admin .fd-kv {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px;
+}
+.flowds-admin .fd-kv-item {
+    background: linear-gradient(160deg, #ffffff, var(--fd-panel-soft));
+    border: 1px solid var(--fd-border);
+    border-radius: 12px; padding: 12px 15px; min-width: 0;
+    transition: border-color .15s, box-shadow .15s;
+}
+.flowds-admin .fd-kv-item:hover { border-color: var(--fd-border-strong); box-shadow: var(--fd-shadow); }
+.flowds-admin .fd-kv-item .fd-kv-label { color: var(--fd-muted); font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.flowds-admin .fd-kv-item .fd-kv-value { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.flowds-admin .fd-kv-item .fd-kv-value.fd-ltr { direction: ltr; unicode-bidi: embed; text-align: start; }
+.flowds-admin .fd-note { color: var(--fd-muted); font-size: 12.5px; margin-top: 10px; }
+.flowds-admin .fd-product-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- help ---------- */
+.flowds-admin .fd-help ol { margin: 0; padding-inline-start: 22px; }
+.flowds-admin .fd-help li { margin-bottom: 12px; font-size: 14px; }
+.flowds-admin .fd-help li strong { display: block; margin-bottom: 2px; }
+.flowds-admin .fd-help li span { color: var(--fd-muted); font-size: 13px; }
+.flowds-admin .fd-help code {
+    direction: ltr; unicode-bidi: embed; background: var(--fd-panel-soft);
+    border: 1px solid var(--fd-border); border-radius: 6px; padding: 1px 7px;
+    font-size: 12px; font-family: Consolas, "Courier New", monospace;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- loading ---------- */
+.flowds-admin .fd-loading { position: relative; min-height: 90px; }
+.flowds-admin .fd-spinner {
+    width: 34px; height: 34px; margin: 26px auto; border-radius: 50%;
+    border: 3px solid var(--fd-border); border-top-color: var(--fd-accent);
+    animation: flowds-spin .8s linear infinite;
+}
+@keyframes flowds-spin { to { transform: rotate(360deg); } }
+.flowds-admin .fd-skeleton { color: var(--fd-muted); text-align: center; padding: 26px 10px; font-size: 13px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+    .flowds-admin .fd-chart-wrap { height: 260px; }
+}
+@media (max-width: 640px) {
+    .flowds-admin { padding: 14px; border-radius: 14px; }
+    .flowds-admin .fd-logo { width: 48px; height: 48px; border-radius: 13px; padding: 6px; }
+    .flowds-admin .fd-title h2 { font-size: 20px; }
+    .flowds-admin .fd-tab { padding: 8px 10px; font-size: 13px; flex-basis: 30%; }
+    .flowds-admin .fd-card { padding: 15px 16px; }
+    .flowds-admin .fd-card-value { font-size: 24px; }
+    .flowds-admin .fd-box, .flowds-admin .fd-chart-box { padding: 14px; }
+    .flowds-admin .fd-chart-wrap { height: 220px; }
+    .flowds-admin .fd-search { flex-basis: 100%; }
+    .flowds-admin .fd-toolbar .fd-input, .flowds-admin .fd-toolbar .fd-select { flex: 1 1 100%; }
+    .flowds-admin .fd-head-actions { width: 100%; }
+    .flowds-admin table.fd-table { min-width: 560px; }
+    .flowds-admin .fd-toast {
+        bottom: 14px; inset-inline: 14px; max-width: none;
+    }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .flowds-admin *, .flowds-admin *::before, .flowds-admin *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .flowds-admin .fd-card:hover, .flowds-admin .fd-btn:active { transform: none; }
+}

@@ -1,0 +1,177 @@
+/* FlowDS WHMCS addon — admin styles (light theme only).
+   Everything is scoped under .flowds-admin so WHMCS admin themes
+   (any template) are never disturbed and this panel
+   always renders as a self-contained light surface. */
+
+.flowds-admin {
+    color-scheme: light;
+    --fd-bg: #eef4fb;
+    --fd-panel: #ffffff;
+    --fd-panel-soft: #f4f7fb;
+    --fd-panel-tint: #f8fbff;
+    --fd-border: #dbe4f0;
+    --fd-border-strong: #c3d4ea;
+    --fd-text: #16233a;
+    --fd-muted: #5b6b84;
+    --fd-faint: #8595ad;
+    --fd-accent: #0e7fd6;
+    --fd-accent-deep: #0b5fa5;
+    --fd-accent-2: #12b5a5;
+    --fd-accent-3: #7c5cff;
+    --fd-ok: #12805c;
+    --fd-ok-bg: #e3f6ee;
+    --fd-warn: #9a6700;
+    --fd-warn-bg: #fdf3d7;
+    --fd-bad: #b42318;
+    --fd-bad-bg: #fdecea;
+    --fd-info-bg: #e1f0fd;
+    --fd-radius: 14px;
+    --fd-shadow: 0 1px 2px rgba(16, 42, 80, .05), 0 8px 24px rgba(16, 42, 80, .07);
+    --fd-shadow-hover: 0 2px 4px rgba(16, 42, 80, .06), 0 14px 34px rgba(16, 42, 80, .12);
+    --fd-ring: 0 0 0 3px rgba(14, 127, 214, .18);
+    font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 14px; letter-spacing: normal; text-transform: none;
+    color: var(--fd-text);
+    background:
+        radial-gradient(720px 260px at 88% -80px, rgba(18, 181, 165, .10), rgba(18, 181, 165, 0) 62%),
+        radial-gradient(760px 300px at 4% -90px, rgba(14, 127, 214, .12), rgba(14, 127, 214, 0) 62%),
+        linear-gradient(180deg, #eef4fb 0, #f8fafd 240px);
+    border: 1px solid var(--fd-border);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 0 0 24px;
+    box-sizing: border-box;
+    line-height: 1.55;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.flowds-admin *, .flowds-admin *::before, .flowds-admin *::after { box-sizing: border-box; }
+.flowds-admin[dir="rtl"] { text-align: right; }
+.flowds-admin[dir="ltr"] { text-align: left; }
+.flowds-admin img, .flowds-admin svg, .flowds-admin canvas { max-width: 100%; }
+/* Template-proofing: WHMCS themes often restyle bare elements. */
+.flowds-admin h2, .flowds-admin h3, .flowds-admin p, .flowds-admin button,
+.flowds-admin input, .flowds-admin select, .flowds-admin table {
+    font-family: inherit; letter-spacing: normal; text-transform: none;
+}
+.flowds-admin ::selection { background: rgba(14, 127, 214, .22); }
+.flowds-admin :focus-visible {
+    outline: 2px solid rgba(14, 127, 214, .65);
+    outline-offset: 2px;
+}
+
+/* ---------- header ---------- */
+.flowds-admin .fd-head {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 18px; min-width: 0;
+}
+.flowds-admin .fd-logo {
+    width: 58px; height: 58px; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    /* Light tile; `color` drives the logo's currentColor strokes. */
+    color: #1c3d66;
+    background: linear-gradient(145deg, #ffffff 0%, #e9f4fe 55%, #e2f6f2 100%);
+    border: 1px solid var(--fd-border-strong);
+    border-radius: 16px; padding: 8px;
+    box-shadow: var(--fd-shadow), inset 0 1px 0 rgba(255, 255, 255, .9);
+    overflow: hidden;
+}
+.flowds-admin .fd-logo svg, .flowds-admin .fd-logo img { width: 100%; height: 100%; display: block; }
+.flowds-admin .fd-logo-fallback {
+    color: var(--fd-accent-deep); font-weight: 800; font-size: 15px; letter-spacing: .4px;
+}
+.flowds-admin .fd-title { flex: 1 1 220px; min-width: 0; }
+.flowds-admin .fd-title h2 {
+    margin: 0; font-size: 24px; font-weight: 800; line-height: 1.3;
+    color: var(--fd-text); overflow-wrap: anywhere;
+}
+.flowds-admin .fd-title p { margin: 2px 0 0; color: var(--fd-muted); font-size: 13px; }
+.flowds-admin .fd-head-actions {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0;
+}
+.flowds-admin .fd-updated { color: var(--fd-muted); font-size: 12px; white-space: nowrap; }
+.flowds-admin .fd-live-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--fd-accent-2); margin-inline-end: 5px; vertical-align: 1px;
+    box-shadow: 0 0 0 0 rgba(18, 181, 165, .45);
+    animation: flowds-pulse 2.4s ease-out infinite;
+}
+.flowds-admin .fd-live-dot.fd-paused { background: #c3cedd; box-shadow: none; animation: none; }
+@keyframes flowds-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(18, 181, 165, .45); }
+    70% { box-shadow: 0 0 0 6px rgba(18, 181, 165, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(18, 181, 165, 0); }
+}
+
+/* ---------- buttons / inputs ---------- */
+.flowds-admin .fd-btn {
+    appearance: none; border: 1px solid var(--fd-border);
+    background: linear-gradient(180deg, #ffffff, var(--fd-panel-tint));
+    color: var(--fd-text); border-radius: 10px; padding: 8px 16px;
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .05s;
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    white-space: nowrap; max-width: 100%;
+}
+.flowds-admin .fd-btn:hover {
+    border-color: var(--fd-accent); color: var(--fd-accent-deep);
+    box-shadow: 0 4px 14px rgba(14, 127, 214, .14);
+}
+.flowds-admin .fd-btn:active { transform: translateY(1px); box-shadow: none; }
+.flowds-admin .fd-btn[disabled] { opacity: .55; cursor: wait; box-shadow: none; }
+.flowds-admin .fd-btn-primary {
+    background: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-2));
+    border-color: transparent; color: #fff;
+    box-shadow: 0 6px 16px rgba(14, 127, 214, .28);
+}
+.flowds-admin .fd-btn-primary:hover {
+    color: #fff; filter: brightness(1.06);
+    box-shadow: 0 8px 20px rgba(14, 127, 214, .34);
+}
+.flowds-admin .fd-btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 8px; }
+.flowds-admin .fd-input, .flowds-admin .fd-select {
+    appearance: none; border: 1px solid var(--fd-border); background: var(--fd-panel);
+    color: var(--fd-text); border-radius: 10px; padding: 8px 12px;
+    font: inherit; font-size: 13px; min-height: 38px; max-width: 100%; min-width: 0;
+    transition: border-color .15s, box-shadow .15s;
+}
+.flowds-admin .fd-input::placeholder { color: var(--fd-faint); }
+.flowds-admin .fd-input:hover, .flowds-admin .fd-select:hover { border-color: var(--fd-border-strong); }
+.flowds-admin .fd-select {
+    padding-inline-end: 30px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b6b84' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+}
+.flowds-admin[dir="rtl"] .fd-select { background-position: left 11px center; }
+.flowds-admin .fd-input:focus, .flowds-admin .fd-select:focus {
+    outline: none; border-color: var(--fd-accent); box-shadow: var(--fd-ring);
+}
+
+/* ---------- tabs ---------- */
+.flowds-admin .fd-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    background: linear-gradient(180deg, #ffffff, var(--fd-panel-tint));
+    border: 1px solid var(--fd-border);
+    border-radius: 14px; padding: 6px; margin-bottom: 18px; box-shadow: var(--fd-shadow);
+    max-width: 100%;
+}
+.flowds-admin .fd-tab {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--fd-muted);
+    padding: 9px 18px; border-radius: 10px;
+    transition: background .15s, color .15s, box-shadow .15s;
+    flex: 1 1 auto; min-width: 0; text-align: center; white-space: nowrap;
+}
+.flowds-admin .fd-tab:hover { color: var(--fd-text); background: #eaf2fb; }
+.flowds-admin .fd-tab.fd-active {
+    color: #fff;
+    background: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-3));
+    box-shadow: 0 6px 16px rgba(14, 127, 214, .32);
+}
+.flowds-admin .fd-tab.fd-active:hover { color: #fff; }
+.flowds-admin .fd-panel { display: none; min-width: 0; }
+.flowds-admin .fd-panel.fd-active { display: block; animation: flowds-fade .18s ease; }
+@keyframes flowds-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
