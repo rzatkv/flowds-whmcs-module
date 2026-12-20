@@ -15,7 +15,7 @@ $_FLOWDSTRAFFICLANG = [
     'description' => 'One-time traffic purchase for an active FlowDS service. The purchased traffic is queued and applied by the FlowDS cron queue; it is never applied directly at checkout.',
 
     'config_traffic_amount' => 'Traffic Amount (GB)',
-    'config_traffic_amount_description' => 'How much traffic one purchase of this addon adds, in gigabytes; the purchased quantity multiplies it. Set this addon\'s pricing type to One Time and its activation to automatic after payment: a one-time addon is not renewable, has no next due date, and this module never renews it. Traffic can only be bought for an Active service.',
+    'config_traffic_amount_description' => 'Enter a positive number (decimals allowed, for example 500 or 1.5). How much traffic one purchase of this addon adds, in gigabytes; the purchased quantity multiplies it. Set this addon\'s pricing type to One Time and its activation to automatic after payment: a one-time addon is not renewable, has no next due date, and this module never renews it. Traffic can only be bought for an Active service.',
 
     'error_addon_not_found' => 'FlowDS traffic addon instance could not be found.',
     'error_parent_not_found' => 'The parent service for this traffic addon could not be found.',
