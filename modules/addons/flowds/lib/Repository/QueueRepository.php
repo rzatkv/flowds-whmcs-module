@@ -146,7 +146,11 @@ final class QueueRepository
                 'WHMCS addon #' . (int) $row->hostingaddon_id
             );
 
-            if (!empty($response['ok'])) {
+            $verified = !empty($response['ok'])
+                && isset($response['data']['bytes'], $response['data']['service_code'])
+                && (string) $response['data']['service_code'] === (string) $row->serviceid
+                && abs(((float) $response['data']['bytes']) - ((float) $row->gb * 1073741824)) < 1;
+            if ($verified) {
                 Capsule::table('mod_flowds_queue')
                     ->where('id', $id)
                     ->update([
@@ -160,7 +164,9 @@ final class QueueRepository
             }
 
             $attempts = (int) $row->attempts + 1;
-            $error = (string) ($response['error'] ?? 'Unknown API error');
+            $error = !empty($response['ok'])
+                ? 'Add-traffic response did not verify for service ' . $row->serviceid
+                : (string) ($response['error'] ?? 'Unknown API error');
             $update = [
                 'attempts' => $attempts,
                 'last_error' => $error,
