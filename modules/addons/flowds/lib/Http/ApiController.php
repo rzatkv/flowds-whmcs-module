@@ -502,14 +502,25 @@ final class ApiController
                 }
             }
         }
+        // Purchased = extra traffic actually on services (extra_traffic_bytes);
+        // purchases list is fallback only (its permission may be absent).
         $purchasedGb = null;
-        if ($purchasesError === null) {
+        if ($servicesError === null) {
+            $purchasedGb = 0.0;
+            foreach ($services as $service) {
+                if (is_array($service)) {
+                    $extra = self::gb($service, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes', 'purchased_bytes']);
+                    if ($extra !== null) { $purchasedGb += $extra; }
+                }
+            }
+        }
+        if ($purchasedGb === null && $purchasesError === null) {
             $purchasedGb = 0.0;
             foreach ($purchases as $purchase) {
                 if (!is_array($purchase)) {
                     continue;
                 }
-                $gb = self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb'], ['bytes', 'amount_bytes']);
+                $gb = self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'], ['bytes', 'amount_bytes', 'extra_traffic_bytes']);
                 if ($gb !== null) {
                     $purchasedGb += $gb;
                 }
@@ -803,7 +814,7 @@ final class ApiController
                         ? self::label($v) : null,
                     'customer_code' => ($v = self::pick($purchase, ['customer_code', 'customer'])) !== null
                         ? self::label($v) : null,
-                    'gb' => self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb'], ['bytes', 'amount_bytes']),
+                    'gb' => self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'], ['bytes', 'amount_bytes', 'extra_traffic_bytes']),
                     'applied' => true,
                     'status' => 'applied',
                     'error' => null,

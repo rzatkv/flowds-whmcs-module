@@ -311,9 +311,9 @@ final class ClientAreaPresenter
                     if (!is_array($purchase)) {
                         continue;
                     }
-                    $gb = ApiResult::number($purchase, array('gb', 'amount_gb', 'traffic_gb', 'quantity_gb'));
+                    $gb = ApiResult::number($purchase, array('gb', 'amount_gb', 'traffic_gb', 'quantity_gb', 'extra_traffic_gb', 'purchased_gb'));
                     if ($gb === null) {
-                        $bytes = ApiResult::number($purchase, array('bytes', 'amount_bytes'));
+                        $bytes = ApiResult::number($purchase, array('bytes', 'amount_bytes', 'extra_traffic_bytes'));
                         $gb = $bytes !== null ? $bytes / 1073741824 : null;
                     }
                     $date = '';
