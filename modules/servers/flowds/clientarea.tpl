@@ -175,9 +175,6 @@
           {if $flowds_ip_addresses}
             <tr><th>{$flowds_lang.ip_addresses|escape}</th><td class="flowds-ips">{$flowds_ip_addresses|escape}</td></tr>
           {/if}
-          {if $flowds_bandwidth_display}
-            <tr><th>{$flowds_lang.bandwidth|escape}</th><td class="flowds-num">{$flowds_bandwidth_display|escape}</td></tr>
-          {/if}
           {if $flowds_period_start || $flowds_period_end}
             <tr>
               <th>{$flowds_lang.period|escape}</th>

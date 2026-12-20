@@ -45,7 +45,6 @@ final class ClientAreaPresenter
             'flowds_period_end'        => '',
             'flowds_server_name'       => '',
             'flowds_ip_addresses'      => '',
-            'flowds_bandwidth_display' => '',
             'flowds_chart_json'        => '{"labels":[],"values":[]}',
             'flowds_chart_empty'       => true,
             'flowds_detail_rows'       => array(),
@@ -57,10 +56,6 @@ final class ClientAreaPresenter
                 ? $params['customfields'] : array();
             $vars['flowds_server_name'] = isset($fields['Server Name']) ? trim((string) $fields['Server Name']) : '';
             $vars['flowds_ip_addresses'] = isset($fields['IP Addresses']) ? trim((string) $fields['IP Addresses']) : '';
-            if (!empty($fields['Bandwidth Mbps']) && is_numeric($fields['Bandwidth Mbps'])) {
-                $vars['flowds_bandwidth_display'] = ApiResult::formatNumber((float) $fields['Bandwidth Mbps'])
-                    . ' ' . (isset($lang['unit_mbps']) ? $lang['unit_mbps'] : 'Mbps');
-            }
 
             $api = SharedLibrary::api();
             if ($api === null) {
