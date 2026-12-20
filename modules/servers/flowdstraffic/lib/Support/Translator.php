@@ -3,36 +3,13 @@ declare(strict_types=1);
 
 namespace WHMCS\Module\Server\FlowdsTraffic\Support;
 
-/** Language strings for this module (farsi / english, fallback english). */
+/** Language strings in the configured module language. */
 final class Translator
 {
-    /**
-     * Resolve the display language: admin session first, then the client's
-     * language, then the WHMCS default. Only farsi/english exist; anything
-     * else falls back to english.
-     */
+    /** Module language setting governs every UI string (farsi/english). */
     public static function language(array $params = [])
-    {        $candidates = [];
-        if (!empty($_SESSION['adminlang'])) {
-            $candidates[] = $_SESSION['adminlang'];
-        }
-        if (!empty($params['clientsdetails']['language'])) {
-            $candidates[] = $params['clientsdetails']['language'];
-        }
-        if (!empty($GLOBALS['CONFIG']['Language'])) {
-            $candidates[] = $GLOBALS['CONFIG']['Language'];
-        }
-
-        foreach ($candidates as $candidate) {
-            $candidate = strtolower(trim((string) $candidate));
-            if (in_array($candidate, ['farsi', 'persian', 'fa', 'fa_ir', 'fa-ir'], true)) {
-                return 'farsi';
-            }
-            if ($candidate !== '') {
-                return 'english';
-            }
-        }
-        return 'english';
+    {
+        return SharedLibrary::language();
     }
 
     /**

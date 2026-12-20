@@ -115,4 +115,21 @@ final class SharedLibrary
             \WHMCS\Module\Addon\Flowds\Repository\QueueRepository::ensureTables();
         }
     }
+
+    /** Module language from addon settings (farsi/english); governs all UI. */
+    public static function language(): string
+    {
+        self::load();
+        if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Support\\Config')) {
+            try {
+                $settings = \WHMCS\Module\Addon\Flowds\Support\Config::settings(null);
+                if (!empty($settings['language'])) {
+                    return strtolower(trim((string) $settings['language'])) === 'english'
+                        ? 'english' : 'farsi';
+                }
+            } catch (\Throwable $e) {
+            }
+        }
+        return 'farsi';
+    }
 }

@@ -55,7 +55,7 @@ final class Base
                     'Type' => 'dropdown',
                     'Options' => 'farsi,english',
                     'Default' => 'farsi',
-                    'Description' => 'Language of the FlowDS admin panel.',
+                    'Description' => 'Language of the FlowDS admin panel and client area.',
                 ],
             ],
         ];

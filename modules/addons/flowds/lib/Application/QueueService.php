@@ -467,15 +467,7 @@ final class QueueService
     /** Localized cart error, reusing the traffic module's language files. */
     private static function cartError(): string
     {
-        $language = '';
-        if (!empty($_SESSION['Language'])) {
-            $language = strtolower((string) $_SESSION['Language']);
-        } elseif (!empty($GLOBALS['CONFIG']['Language'])) {
-            $language = strtolower((string) $GLOBALS['CONFIG']['Language']);
-        }
-        $name = in_array($language, ['farsi', 'persian', 'fa', 'fa_ir', 'fa-ir'], true)
-            ? 'farsi'
-            : 'english';
+        $name = Config::settings(null)['language'] === 'english' ? 'english' : 'farsi';
 
         $file = Config::basePath() . '/../../servers/flowdstraffic/lang/' . $name . '.php';
         if (is_file($file)) {
