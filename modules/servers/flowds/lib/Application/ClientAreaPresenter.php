@@ -190,9 +190,9 @@ final class ClientAreaPresenter
                 $labels = array_slice($labels, 0, $count);
                 $values = array_slice($values, 0, $count);
 
-                // Never show future dates: drop anything after today in
-                // Asia/Tehran (the API may include tomorrow depending on
-                // server timezone).
+                // Never show future or zero-usage days: drop anything
+                // after today in Asia/Tehran and any day with no usage,
+                // so chart and detail only list actual usage.
                 $todayTehran = (new \DateTimeImmutable('now', new \DateTimeZone('Asia/Tehran')))->format('Y-m-d');
                 $points = array();
                 foreach ($labels as $i => $label) {
@@ -204,7 +204,7 @@ final class ClientAreaPresenter
                         $day = (new \DateTimeImmutable($raw))
                             ->setTimezone(new \DateTimeZone('Asia/Tehran'))->format('Y-m-d');
                     }
-                    if ($day === null || $day > $todayTehran) {
+                    if ($day === null || $day > $todayTehran || (float) $values[$i] <= 0) {
                         continue;
                     }
                     $points[] = array('day' => $day, 'value' => (float) $values[$i]);
