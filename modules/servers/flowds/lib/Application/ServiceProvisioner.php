@@ -139,6 +139,10 @@ final class ServiceProvisioner
             // --- Idempotent: service already exists in FlowDS -----------------
             $existing = $api->usage($serviceCode);
             if (ApiResult::ok($existing)) {
+                $companyError = self::syncCompany($api, $params, $userid, $customerCode);
+                if ($companyError !== null) {
+                    return $companyError;
+                }
                 self::recordLink($params, null, 'synced');
                 return 'success';
             }
@@ -185,6 +189,13 @@ final class ServiceProvisioner
                 }
             }
 
+            if ($customerId !== null && $customerId > 0) {
+                $companyError = self::syncCompany($api, $params, $userid, $customerCode);
+                if ($companyError !== null) {
+                    return $companyError;
+                }
+            }
+
             if ($customerId === null || $customerId <= 0) {
                 $details = (isset($params['clientsdetails']) && is_array($params['clientsdetails']))
                     ? $params['clientsdetails'] : array();
@@ -207,6 +218,7 @@ final class ServiceProvisioner
                 $createCustomer = $api->createCustomer(array(
                     'customer_code' => $customerCode,
                     'full_name'     => $fullName !== '' ? $fullName : ('WHMCS User ' . $customerCode),
+                    'company_name'  => self::companyName($params, $userid),
                     'email'         => isset($details['email']) ? (string) $details['email'] : '',
                     'phone'         => $phone,
                 ));
@@ -452,6 +464,39 @@ final class ServiceProvisioner
         } catch (\Throwable $e) {
             return array('FlowDS' => htmlspecialchars('FlowDS: ' . $e->getMessage(), ENT_QUOTES, 'UTF-8'));
         }
+    }
+
+    /** WHMCS company name for this client ('' when none). */
+    private static function companyName(array $params, $userid)
+    {
+        $details = (isset($params['clientsdetails']) && is_array($params['clientsdetails']))
+            ? $params['clientsdetails'] : array();
+        foreach (array('companyname', 'company_name', 'company') as $key) {
+            if (!empty($details[$key])) {
+                return trim((string) $details[$key]);
+            }
+        }
+        try {
+            $row = Capsule::table('tblclients')->where('id', (int) $userid)->first();
+            if ($row && !empty($row->companyname)) {
+                return trim((string) $row->companyname);
+            }
+        } catch (\Throwable $e) {
+        }
+        return '';
+    }
+
+    /** Push the WHMCS company name to an existing FlowDS customer. */
+    private static function syncCompany($api, array $params, $userid, $customerCode)
+    {
+        $company = self::companyName($params, $userid);
+        if ($company === '' || !method_exists($api, 'updateCustomer')) {
+            return null;
+        }
+        $result = $api->updateCustomer($customerCode, array('company_name' => $company));
+        return ApiResult::ok($result) ? null
+            : 'FlowDS: could not update customer company ' . $customerCode . ' — '
+                . ApiResult::error($result);
     }
 
     /**

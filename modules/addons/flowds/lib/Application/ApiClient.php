@@ -74,6 +74,11 @@ final class ApiClient
         return $this->request('POST', 'customers/', [], $d);
     }
 
+    public function updateCustomer(string $code, array $d): array
+    {
+        return $this->request('PATCH', 'customers/' . rawurlencode($code) . '/', [], $d);
+    }
+
     public function services(array $q = []): array
     {
         return $this->request('GET', 'services/', $q);
