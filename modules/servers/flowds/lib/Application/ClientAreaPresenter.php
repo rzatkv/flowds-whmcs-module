@@ -237,10 +237,12 @@ final class ClientAreaPresenter
                             if ($isRtl) {
                                 $j = explode('/', SharedLibrary::jalali($point['day']));
                                 $key = $j[0] . '/' . $j[1];
-                                $label = $key;
+                                $monthNames = array('فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند');
+                                $monthIndex = max(1, min(12, (int) $j[1])) - 1;
+                                $label = $monthNames[$monthIndex] . ' ' . $j[0];
                             } else {
                                 $key = $dt->format('Y-m');
-                                $label = $key;
+                                $label = $dt->format('M Y');
                             }
                         } else {
                             if ($isRtl) {
