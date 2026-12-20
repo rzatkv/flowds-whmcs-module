@@ -307,6 +307,13 @@ final class QueueService
      */
     private static function trafficAmount($hostingAddonId, $addonId): ?float
     {
+        // Amount defined on the module settings tab wins.
+        if (!empty($addonId)) {
+            $fromSettings = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::trafficAddonAmount((int) $addonId);
+            if ($fromSettings !== null && $fromSettings > 0) {
+                return $fromSettings;
+            }
+        }
         try {
             $query = Capsule::table('tblcustomfields')
                 ->where('type', 'addon')

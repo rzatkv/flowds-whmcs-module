@@ -171,6 +171,76 @@ final class SettingsRepository
         return $value === '' ? null : $value;
     }
 
+    /* ------------------------------------------------------------------ */
+    /* Traffic addon amount (settings tab)                                 */
+    /* ------------------------------------------------------------------ */
+
+    /** Traffic addons (module = flowdstraffic) with their GB amount. */
+    public static function trafficAddons(): array
+    {
+        try {
+            $rows = Capsule::table('tbladdons')
+                ->select('id', 'name', 'autoactivate', 'billingcycle')
+                ->where('module', 'flowdstraffic')
+                ->orderBy('id')->get();
+        } catch (\Throwable $e) {
+            return [];
+        }
+        $addons = [];
+        foreach ($rows as $row) {
+            $addons[] = [
+                'id' => (int) $row->id,
+                'name' => (string) $row->name,
+                'amount_gb' => self::trafficAddonAmount((int) $row->id),
+                'autoactivate' => isset($row->autoactivate) ? (string) $row->autoactivate : '',
+                'billingcycle' => isset($row->billingcycle) ? (string) $row->billingcycle : '',
+            ];
+        }
+        return $addons;
+    }
+
+    /** GB a purchase of this traffic addon adds, set on the settings tab. */
+    public static function trafficAddonAmount(int $addonId): ?float
+    {
+        $value = self::ownSetting('traffic_gb:' . $addonId);
+        if ($value === null || !is_numeric(trim($value))) {
+            return null;
+        }
+        $amount = (float) trim($value);
+        return $amount > 0 ? $amount : null;
+    }
+
+    /**
+     * Save the GB amount for one traffic addon and make its purchases
+     * automatic: autoactivate = 'payment' so WHMCS activates the addon
+     * on payment (never pending for manual approval); the queue then
+     * delivers the traffic by cron with no manual step.
+     */
+    public static function setTrafficAddonAmount(int $addonId, float $amountGb): void
+    {
+        if ($addonId <= 0 || $amountGb <= 0) {
+            throw new \InvalidArgumentException('Invalid traffic amount.');
+        }
+        $exists = Capsule::table('tbladdons')
+            ->where('id', $addonId)->where('module', 'flowdstraffic')->exists();
+        if (!$exists) {
+            throw new \InvalidArgumentException('Traffic addon not found.');
+        }
+        Schema::ensure();
+        $now = date('Y-m-d H:i:s');
+        Capsule::table('mod_flowds_settings')->updateOrInsert(
+            ['setting' => 'traffic_gb:' . $addonId],
+            ['value' => rtrim(rtrim(number_format($amountGb, 6, '.', ''), '0'), '.'),
+             'updated_at' => $now, 'created_at' => $now]
+        );
+        try {
+            Capsule::table('tbladdons')->where('id', $addonId)
+                ->update(['autoactivate' => 'payment']);
+        } catch (\Throwable $e) {
+            // Amount is saved; autoactivation can still be set in WHMCS.
+        }
+    }
+
     private static function isClientField(int $fieldId): bool
     {
         try {

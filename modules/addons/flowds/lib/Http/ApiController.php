@@ -805,6 +805,7 @@ final class ApiController
             'groups' => $groups,
             'groups_error' => $groupsError,
             'phone_field' => $this->phoneFieldPayload(),
+            'traffic_addons' => SettingsRepository::trafficAddons(),
         ];
     }
 
@@ -1071,6 +1072,34 @@ final class ApiController
         ];
     }
 
+    /** Save one traffic addon's GB amount from the settings tab. */
+    private function dataSaveTrafficAmount(): array
+    {
+        $addonId = isset($_POST['addon_id']) ? (int) $_POST['addon_id'] : 0;
+        $amountRaw = isset($_POST['amount_gb']) ? trim((string) $_POST['amount_gb']) : '';
+        $amountRaw = strtr($amountRaw, ['۰'=>'0','۱'=>'1','۲'=>'2','۳'=>'3','۴'=>'4','۵'=>'5','۶'=>'6','۷'=>'7','۸'=>'8','۹'=>'9','٫'=>'.',','=>'']);
+        if ($addonId <= 0 || !is_numeric($amountRaw) || (float) $amountRaw <= 0) {
+            throw new \InvalidArgumentException(
+                $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
+            );
+        }
+        try {
+            SettingsRepository::setTrafficAddonAmount($addonId, (float) $amountRaw);
+        } catch (\InvalidArgumentException $e) {
+            throw new \InvalidArgumentException(
+                $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
+            );
+        }
+        return [
+            'traffic_addons' => SettingsRepository::trafficAddons(),
+            'message' => $this->translator->get(
+                'msg_traffic_amount_saved',
+                'The traffic amount was saved. Purchases activate automatically on payment.',
+                'مقدار ترافیک ذخیره شد. خریدها با پرداخت به‌صورت خودکار فعال می‌شوند.'
+            ),
+        ];
+    }
+
     public function handle(): void
     {
         if (function_exists('ini_set')) {
@@ -1095,7 +1124,7 @@ final class ApiController
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
         $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases', 'queue_stats', 'phone_fields'];
-        $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
+        $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field', 'save_traffic_amount'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
             JsonResponse::send(false, null, 'Unknown action.', 400, $secret);
         }
@@ -1143,6 +1172,9 @@ final class ApiController
                     break;
                 case 'save_phone_field':
                     $data = $this->dataSavePhoneField();
+                    break;
+                case 'save_traffic_amount':
+                    $data = $this->dataSaveTrafficAmount();
                     break;
                 default:
                     $data = null;

@@ -421,7 +421,22 @@ final class TrafficAddonService
      * @return float|null Positive amount, or null when unset/invalid.
      */
     private static function trafficAmount(array $params, array $resolved)
-    {        // 1. Custom fields passed by WHMCS.
+    {
+        // 0. Amount defined on the module settings tab wins.
+        if (!empty($resolved['addon_id'])) {
+            try {
+                $fromSettings = Capsule::table('mod_flowds_settings')
+                    ->where('setting', 'traffic_gb:' . (int) $resolved['addon_id'])
+                    ->value('value');
+                $amount = NumberParser::parse($fromSettings);
+                if ($amount !== null && $amount > 0) {
+                    return $amount;
+                }
+            } catch (\Throwable $e) {
+                // Fall through to the custom field sources.
+            }
+        }
+        // 1. Custom fields passed by WHMCS.
         if (!empty($params['customfields']) && is_array($params['customfields'])) {
             foreach ($params['customfields'] as $name => $value) {
                 $fieldName = trim(explode('|', (string) $name)[0]);

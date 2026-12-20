@@ -35,6 +35,23 @@
         if (select.value !== (phoneField.source || 'default')) { select.value = 'default'; }
     }
 
+    var trafficAddonSignature = '';
+    function renderTrafficAddons(addons) {
+        var body = $('#fd-traffic-addons-body');
+        if (!body || !Array.isArray(addons)) { return; }
+        var signature = JSON.stringify(addons);
+        if (signature === trafficAddonSignature) { return; }
+        trafficAddonSignature = signature;
+        body.innerHTML = addons.length ? addons.map(function (a) {
+            var auto = (a.autoactivate === 'payment' || a.autoactivate === 'order' || a.autoactivate === 'on');
+            return '<tr><td class="fd-num">' + esc(a.id) + '</td>' +
+                '<td>' + esc(a.name || '—') + '</td>' +
+                '<td><input type="number" min="0" step="any" class="fd-input fd-traffic-amount" data-addon-id="' + esc(a.id) + '" value="' + esc(a.amount_gb === null || a.amount_gb === undefined ? '' : a.amount_gb) + '" placeholder="' + esc(t('settings_traffic_amount', 'Traffic Amount (GB)')) + '"></td>' +
+                '<td><span class="fd-badge ' + (auto ? 'fd-badge-ok' : 'fd-badge-warn') + '">' + esc(auto ? t('activation_automatic', 'Automatic') : t('activation_manual', 'Manual')) + '</span></td>' +
+                '<td><button type="button" class="fd-btn fd-btn-sm fd-btn-primary" data-fd-traffic-save="' + esc(a.id) + '">' + esc(t('btn_save', 'Save')) + '</button></td></tr>';
+        }).join('') : emptyRow(5);
+    }
+
     function loadSettings() {
         return ajax('settings_status').then(function (data) {
             data = data || {};
@@ -57,6 +74,7 @@
             setText('#fd-set-key', s.api_key_set ? t('api_key_set', 'Set') : t('api_key_not_set', 'Not set'));
             renderQueueStats(data.queue);
             renderPhoneField(data.phone_field);
+            renderTrafficAddons(data.traffic_addons);
             /* product groups — keep the current selection across refreshes */
             var select = $('#fd-group-select');
             if (select && Array.isArray(data.groups)) {
@@ -138,6 +156,23 @@
                 'phone_field_saved', 'The phone field selection was saved.', function (data) {
                     if (data && data.phone_field) { renderPhoneField(data.phone_field); }
                 }).then(function () { phoneFieldSelect.disabled = false; });
+        });
+    }
+
+    var trafficBody = $('#fd-traffic-addons-body');
+    if (trafficBody) {
+        trafficBody.addEventListener('click', function (ev) {
+            var btn = ev.target.closest ? ev.target.closest('[data-fd-traffic-save]') : null;
+            if (!btn) { return; }
+            var addonId = btn.getAttribute('data-fd-traffic-save');
+            var input = trafficBody.querySelector('.fd-traffic-amount[data-addon-id="' + addonId + '"]');
+            var amount = input ? input.value : '';
+            if (!amount || Number(amount) <= 0) { toast(t('traffic_amount_invalid', 'Enter a positive traffic amount in GB.'), true); return; }
+            mutate(btn, 'save_traffic_amount', { addon_id: addonId, amount_gb: amount },
+                'traffic_amount_saved', 'The traffic amount was saved.', function (data) {
+                    trafficAddonSignature = '';
+                    if (data && data.traffic_addons) { renderTrafficAddons(data.traffic_addons); }
+                });
         });
     }
 

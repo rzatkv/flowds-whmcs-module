@@ -53,14 +53,17 @@ WHMCS integration for FlowDS dedicated-server traffic management. The module con
    and set automatic setup to **Do not automatically setup this product**.
 5. Create the traffic addon under Product Addons: type **Independent Product**,
    payment type **One Time**, module **FlowDS Traffic Addon**, applicable
-   products set to your dedicated-server products. Add an admin-only custom
-   field named `Traffic GB` holding the amount in GiB; quantity multiplies it.
+   products set to your dedicated-server products. Then open Addons → FlowDS →
+   Settings → **Traffic Addons** and set the **Traffic Amount (GB)** for the
+   addon; quantity multiplies it. Saving the amount also switches the addon to
+   automatic activation on payment, so purchases are never left pending. A
+   traffic addon can only be bought for an **Active** service.
 
 ## Defaults
 
 - Reset mode: `billing` (configurable per product: billing, Jalali monthly, none)
 - Suspend → FlowDS block, unsuspend → unblock, terminate → ended
-- Traffic amount comes from the addon custom field `Traffic GB` × quantity
+- Traffic amount comes from Addons → FlowDS → Settings → Traffic Addons (GB) × quantity; the legacy addon custom field `Traffic GB` is still read as a fallback
 
 ## Notes
 
