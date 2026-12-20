@@ -80,7 +80,7 @@ For each dedicated-server product: 1) Edit the product and open its Module Setti
 
 ### Step 10 — Client area and daily use
 
-In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, Customers and Services show usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2.
+In the client area the customer sees the purchased, used and remaining traffic of their service, a usage chart and their traffic purchases, and can buy a traffic addon for the same service (Active services only). In the admin module, the Dashboard shows overall statistics and the traffic chart, the Customers tab lists only customers present in both WHMCS and FlowDS, the Services tab likewise lists only services present in both WHMCS and FlowDS and shows usage and remaining traffic per service, and Purchases tracks every traffic purchase and its applied state. The admin tabs refresh automatically at the interval set in Step 2.
 
 ### Troubleshooting
 

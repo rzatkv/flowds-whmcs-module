@@ -568,13 +568,71 @@ final class ApiController
             }
         }
 
+        // Intersection only: a customer is listed only when present in
+        // BOTH FlowDS (API list above) and WHMCS (tblclients). Primary
+        // match is customer_code = WHMCS userid; exact unique email or
+        // phone is only a fallback when the code does not match.
+        $whmcsById = [];
+        $whmcsByEmail = [];
+        $whmcsByPhone = [];
+        if (self::capsuleAvailable()) {
+            try {
+                $rows = \WHMCS\Database\Capsule::table('tblclients')
+                    ->select('id', 'firstname', 'lastname', 'companyname', 'email', 'phonenumber')
+                    ->get();
+                foreach ($rows as $row) {
+                    $client = [
+                        'id' => (int) $row->id,
+                        'name' => trim(trim((string) ($row->firstname ?? '')) . ' ' . trim((string) ($row->lastname ?? ''))),
+                        'company' => trim((string) ($row->companyname ?? '')),
+                        'email' => trim((string) ($row->email ?? '')),
+                        'phone' => trim((string) ($row->phonenumber ?? '')),
+                    ];
+                    if ($client['name'] === '') {
+                        $client['name'] = $client['company'];
+                    }
+                    $whmcsById[(string) $client['id']] = $client;
+                    $emailKey = strtolower($client['email']);
+                    if ($emailKey !== '') {
+                        $whmcsByEmail[$emailKey] = isset($whmcsByEmail[$emailKey]) ? null : $client;
+                    }
+                    $phoneKey = preg_replace('/\D+/', '', $client['phone']);
+                    if ($phoneKey !== '' && $phoneKey !== null) {
+                        $whmcsByPhone[$phoneKey] = isset($whmcsByPhone[$phoneKey]) ? null : $client;
+                    }
+                }
+            } catch (\Throwable $e) {
+                $whmcsById = [];
+            }
+        }
+
         $out = [];
+        $seenWhmcs = [];
         foreach ($deduped as $customer) {
             $code = $customer['customer_code'];
+            $client = ($code !== null && ctype_digit($code) && isset($whmcsById[$code]))
+                ? $whmcsById[$code] : null;
+            if ($client === null && !empty($customer['email'])) {
+                $emailKey = strtolower(trim((string) $customer['email']));
+                $client = $whmcsByEmail[$emailKey] ?? null;
+            }
+            if ($client === null && !empty($customer['phone'])) {
+                $phoneKey = preg_replace('/\D+/', '', (string) $customer['phone']);
+                $client = ($phoneKey !== '' && $phoneKey !== null)
+                    ? ($whmcsByPhone[$phoneKey] ?? null) : null;
+            }
+            if ($client === null || isset($seenWhmcs[$client['id']])) {
+                continue; // API-only (or duplicate) — never listed.
+            }
+            $seenWhmcs[$client['id']] = true;
+            $apiCode = $code;
+            $code = (string) $client['id'];
             $count = null;
             if ($servicesError === null) {
                 $count = 0;
-                if ($code !== null && isset($byCode[$code])) {
+                if ($apiCode !== null && isset($byCode[$apiCode])) {
+                    $count = $byCode[$apiCode];
+                } elseif (isset($byCode[$code])) {
                     $count = $byCode[$code];
                 } elseif ($customer['_id'] !== null && isset($byId[(string) $customer['_id']])) {
                     $count = $byId[(string) $customer['_id']];
@@ -582,9 +640,9 @@ final class ApiController
             }
             $out[] = [
                 'customer_code' => $code,
-                'name' => $customer['name'],
-                'email' => $customer['email'],
-                'phone' => $customer['phone'],
+                'name' => $client['name'] !== '' ? $client['name'] : $customer['name'],
+                'email' => $client['email'] !== '' ? $client['email'] : $customer['email'],
+                'phone' => $client['phone'] !== '' ? $client['phone'] : $customer['phone'],
                 'active_services' => $count,
                 // customer_code is the WHMCS client id (numeric, no prefix).
                 'whmcs_url' => ($code !== null && ctype_digit($code))
@@ -607,16 +665,43 @@ final class ApiController
         if ($error !== null) {
             throw new \RuntimeException($error);
         }
+        // Intersection only: listed only when present in BOTH FlowDS
+        // (API list above) and WHMCS (tblhosting, service_code = id).
+        $whmcsServices = [];
+        if (self::capsuleAvailable()) {
+            try {
+                $rows = \WHMCS\Database\Capsule::table('tblhosting')
+                    ->select('id', 'userid', 'domain')
+                    ->get();
+                foreach ($rows as $row) {
+                    $whmcsServices[(string) (int) $row->id] = [
+                        'userid' => (int) $row->userid,
+                        'domain' => trim((string) ($row->domain ?? '')),
+                    ];
+                }
+            } catch (\Throwable $e) {
+                $whmcsServices = [];
+            }
+        }
         $out = [];
+        $seenServices = [];
         foreach ($services as $service) {
             if (!is_array($service)) {
                 continue;
             }
             $code = self::pick($service, ['service_code', 'code', 'id']);
+            if ($code === null || !ctype_digit((string) $code)
+                || !isset($whmcsServices[(string) (int) $code])
+                || isset($seenServices[(string) (int) $code])) {
+                continue; // FlowDS-only (or duplicate) — never listed.
+            }
+            $seenServices[(string) (int) $code] = true;
+            $whmcsService = $whmcsServices[(string) (int) $code];
             $customerCode = self::pick($service, ['customer_code']);
             if ($customerCode === null && isset($service['customer']) && is_array($service['customer'])) {
                 $customerCode = self::pick($service['customer'], ['customer_code', 'code']);
             }
+            $customerCode = (string) $whmcsService['userid'];
             $endsAt = self::pick($service, ['ends_at', 'end_at', 'expires_at', 'expiry_date', 'next_due_date']);
             $whmcsUrl = null;
             if ($code !== null && ctype_digit((string) $code)) {
@@ -629,8 +714,9 @@ final class ApiController
             }
             $out[] = [
                 'service_code' => $code !== null ? (string) $code : null,
-                'name' => self::label(self::pick($service, ['name', 'server_name', 'hostname', 'title'])),
-                'customer_code' => $customerCode !== null ? (string) $customerCode : null,
+                'name' => self::label(self::pick($service, ['name', 'server_name', 'hostname', 'title']))
+                    ?? ($whmcsService['domain'] !== '' ? $whmcsService['domain'] : null),
+                'customer_code' => $customerCode,
                 'device' => self::label(self::pick($service, ['device_name', 'device'])),
                 'monitor' => self::label(self::pick($service, ['monitor_name', 'monitor'])),
                 'status' => self::serviceStatus($service),
