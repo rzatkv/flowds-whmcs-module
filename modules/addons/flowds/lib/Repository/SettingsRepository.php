@@ -17,6 +17,7 @@ if (!defined("WHMCS")) {
 }
 
 use WHMCS\Database\Capsule;
+use WHMCS\Module\Addon\Flowds\Support\Phone;
 
 final class SettingsRepository
 {
@@ -167,7 +168,9 @@ final class SettingsRepository
         } catch (\Throwable $e) {
             return null;
         }
-        $value = trim((string) $value);
+        // WHMCS groups digits with spaces and adds +98; FlowDS gets
+        // the plain local format (09xxxxxxxxx), no spaces, no +98.
+        $value = Phone::normalize((string) $value);
         return $value === '' ? null : $value;
     }
 

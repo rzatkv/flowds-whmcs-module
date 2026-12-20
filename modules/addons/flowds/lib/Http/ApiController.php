@@ -20,6 +20,7 @@ use WHMCS\Module\Addon\Flowds\Application\ApiClient;
 use WHMCS\Module\Addon\Flowds\Application\FieldService;
 use WHMCS\Module\Addon\Flowds\Repository\QueueRepository;
 use WHMCS\Module\Addon\Flowds\Repository\SettingsRepository;
+use WHMCS\Module\Addon\Flowds\Support\Phone;
 use WHMCS\Module\Addon\Flowds\Support\ShamsiDate;
 use WHMCS\Module\Addon\Flowds\Support\Translator;
 
@@ -594,7 +595,7 @@ final class ApiController
                         'name' => trim(trim((string) ($row->firstname ?? '')) . ' ' . trim((string) ($row->lastname ?? ''))),
                         'company' => trim((string) ($row->companyname ?? '')),
                         'email' => trim((string) ($row->email ?? '')),
-                        'phone' => trim((string) ($row->phonenumber ?? '')),
+                        'phone' => Phone::normalize((string) ($row->phonenumber ?? '')),
                     ];
                     if ($client['name'] === '') {
                         $client['name'] = $client['company'];
@@ -604,7 +605,7 @@ final class ApiController
                     if ($emailKey !== '') {
                         $whmcsByEmail[$emailKey] = isset($whmcsByEmail[$emailKey]) ? null : $client;
                     }
-                    $phoneKey = preg_replace('/\D+/', '', $client['phone']);
+                    $phoneKey = Phone::normalize($client['phone']);
                     if ($phoneKey !== '' && $phoneKey !== null) {
                         $whmcsByPhone[$phoneKey] = isset($whmcsByPhone[$phoneKey]) ? null : $client;
                     }
@@ -625,7 +626,7 @@ final class ApiController
                 $client = $whmcsByEmail[$emailKey] ?? null;
             }
             if ($client === null && !empty($customer['phone'])) {
-                $phoneKey = preg_replace('/\D+/', '', (string) $customer['phone']);
+                $phoneKey = Phone::normalize((string) $customer['phone']);
                 $client = ($phoneKey !== '' && $phoneKey !== null)
                     ? ($whmcsByPhone[$phoneKey] ?? null) : null;
             }
@@ -650,7 +651,7 @@ final class ApiController
                 'customer_code' => $code,
                 'name' => $client['name'] !== '' ? $client['name'] : $customer['name'],
                 'email' => $client['email'] !== '' ? $client['email'] : $customer['email'],
-                'phone' => $client['phone'] !== '' ? $client['phone'] : $customer['phone'],
+                'phone' => $client['phone'] !== '' ? $client['phone'] : Phone::normalize((string) $customer['phone']),
                 'active_services' => $count,
                 // customer_code is the WHMCS client id (numeric, no prefix).
                 'whmcs_url' => ($code !== null && ctype_digit($code))

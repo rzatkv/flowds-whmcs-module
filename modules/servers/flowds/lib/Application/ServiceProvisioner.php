@@ -209,11 +209,11 @@ final class ServiceProvisioner
                 // Phone comes from the source the admin selected in the
                 // addon settings (default phone field or a client custom
                 // field); only the field name is shown in the dropdown.
-                $phone = isset($details['phonenumber']) ? (string) $details['phonenumber'] : '';
+                $phone = self::normalizePhone(isset($details['phonenumber']) ? (string) $details['phonenumber'] : '');
                 if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository')
                     && method_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository', 'phoneForClient')) {
                     $selected = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::phoneForClient((int) $customerCode);
-                    $phone = $selected !== null ? (string) $selected : '';
+                    $phone = $selected !== null ? self::normalizePhone((string) $selected) : '';
                 }
                 $createCustomer = $api->createCustomer(array(
                     'customer_code' => $customerCode,
@@ -486,16 +486,63 @@ final class ServiceProvisioner
         return '';
     }
 
-    /** Push the WHMCS company name to an existing FlowDS customer. */
+    /**
+     * Phone in the plain local format FlowDS expects: WHMCS grouping
+     * spaces removed and the +98 country code stripped (09xxxxxxxxx).
+     */
+    private static function normalizePhone($value)
+    {
+        $class = 'WHMCS\\Module\\Addon\\Flowds\\Support\\Phone';
+        if (class_exists($class) && method_exists($class, 'normalize')) {
+            return $class::normalize((string) $value);
+        }
+        $digits = preg_replace('/\D+/', '', (string) $value);
+        if ($digits === null || $digits === '') {
+            return '';
+        }
+        if (strpos($digits, '0098') === 0) {
+            $digits = substr($digits, 4);
+        } elseif (strpos($digits, '98') === 0 && strlen($digits) === 12) {
+            $digits = substr($digits, 2);
+        }
+        if (strlen($digits) === 10 && $digits[0] === '9') {
+            $digits = '0' . $digits;
+        }
+        return $digits;
+    }
+
+    /** WHMCS phone for this client, normalized for FlowDS ('' when none). */
+    private static function clientPhone(array $params, $userid)
+    {
+        $details = (isset($params['clientsdetails']) && is_array($params['clientsdetails']))
+            ? $params['clientsdetails'] : array();
+        $phone = isset($details['phonenumber']) ? (string) $details['phonenumber'] : '';
+        if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository')
+            && method_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository', 'phoneForClient')) {
+            $selected = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::phoneForClient((int) $userid);
+            $phone = $selected !== null ? (string) $selected : '';
+        }
+        return self::normalizePhone($phone);
+    }
+
+    /** Push the WHMCS company name and phone to an existing FlowDS customer. */
     private static function syncCompany($api, array $params, $userid, $customerCode)
     {
+        $update = array();
         $company = self::companyName($params, $userid);
-        if ($company === '' || !method_exists($api, 'updateCustomer')) {
+        if ($company !== '') {
+            $update['company_name'] = $company;
+        }
+        $phone = self::clientPhone($params, $userid);
+        if ($phone !== '') {
+            $update['phone'] = $phone;
+        }
+        if ($update === array() || !method_exists($api, 'updateCustomer')) {
             return null;
         }
-        $result = $api->updateCustomer($customerCode, array('company_name' => $company));
+        $result = $api->updateCustomer($customerCode, $update);
         return ApiResult::ok($result) ? null
-            : 'FlowDS: could not update customer company ' . $customerCode . ' — '
+            : 'FlowDS: could not update customer ' . $customerCode . ' — '
                 . ApiResult::error($result);
     }
 
