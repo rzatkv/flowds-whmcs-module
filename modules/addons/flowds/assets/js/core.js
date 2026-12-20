@@ -40,13 +40,22 @@
         if (value === null || value === undefined || value === '' || !isFinite(Number(value))) { return '—'; }
         return Number(value).toLocaleString('en-US', { maximumFractionDigits: 6 });
     }
+    /* Traffic display: >=1 GiB in GiB, below that MiB, below 1 MiB bytes. */
+    function fmtGbParts(value) {
+        var gib = Number(value);
+        if (value === null || value === undefined || value === '' || !isFinite(gib)) { return null; }
+        if (Math.abs(gib) >= 1) { return { n: gib, unit: 'GiB' }; }
+        var mib = gib * 1024;
+        if (Math.abs(mib) >= 1) { return { n: mib, unit: isFa ? 'مگابایت' : 'MiB' }; }
+        return { n: Math.round(gib * 1073741824), unit: isFa ? 'بایت' : 'B' };
+    }
     function fmtGb(value) {
-        if (value === null || value === undefined || value === '' || !isFinite(Number(value))) { return '—'; }
-        return fmtNum(value) + ' <span class="fd-unit">GiB</span>';
+        var p = fmtGbParts(value);
+        return p ? fmtNum(Math.round(p.n * 100) / 100) + ' <span class="fd-unit">' + p.unit + '</span>' : '—';
     }
     function fmtGbText(value) {
-        if (value === null || value === undefined || value === '' || !isFinite(Number(value))) { return '—'; }
-        return fmtNum(value) + ' GiB';
+        var p = fmtGbParts(value);
+        return p ? fmtNum(Math.round(p.n * 100) / 100) + ' ' + p.unit : '—';
     }
 
     var toastTimer = null;

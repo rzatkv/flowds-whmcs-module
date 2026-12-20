@@ -30,7 +30,7 @@
     }
 
     function chartScales(w, h) {
-        var padL = w < 480 ? 58 : 64, padR = 16, padT = 14, padB = 34;
+        var padL = w < 480 ? 76 : 88, padR = 16, padT = 14, padB = 34;
         var minT = Infinity, maxT = -Infinity, maxV = 0;
         cache.chart.forEach(function (s) {
             (s.points || []).forEach(function (p) {
@@ -107,7 +107,7 @@
             ctx.beginPath(); ctx.moveTo(sc.padL, y); ctx.lineTo(w - sc.padR, y); ctx.stroke();
             ctx.fillStyle = '#5b6b84';
             ctx.textAlign = 'right';
-            ctx.fillText(fmtNum(Math.round(v * 100) / 100) + ' GiB', sc.padL - 8, y + 4);
+            ctx.fillText(fmtGbText(v), sc.padL - 8, y + 4);
         }
         /* vertical grid + time axis */
         var cols = Math.max(3, Math.min(7, Math.floor(w / 130)));

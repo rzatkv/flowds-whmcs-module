@@ -299,11 +299,19 @@ final class ApiController
                 } elseif (is_numeric($name)) {
                     $name = $monitorLabel . ' ' . $name;
                 }
-                $points = self::pick($item, ['points', 'data', 'values', 'results']);
+                // FlowDS series: data_gb is GiB, data is BYTES. Prefer
+                // data_gb; never plot raw bytes as GiB (axis exploded).
+                $points = self::pick($item, ['data_gb', 'points', 'values', 'results']);
+                $pointsAreBytes = false;
+                if ($points === null) {
+                    $points = self::pick($item, ['data']);
+                    $pointsAreBytes = true;
+                }
                 if (is_array($points) && $labels !== null && isset($points[0]) && is_numeric($points[0])) {
                     $zipped = [];
                     foreach ($points as $i => $v) {
-                        $zipped[] = ['t' => isset($labels[$i]) ? $labels[$i] : null, 'value' => $v];
+                        $zipped[] = ['t' => isset($labels[$i]) ? $labels[$i] : null,
+                            'value' => $pointsAreBytes ? (float) $v / 1073741824 : $v];
                     }
                     $points = $zipped;
                 }

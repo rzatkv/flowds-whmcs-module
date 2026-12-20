@@ -45,5 +45,7 @@ function flowds_output($vars)
 
 function flowds_sidebar($vars)
 {
-    return Dispatcher::sidebar($vars);
+    // No sidebar output: the module tabs live inside the module page.
+    // Returning markup here leaked/clipped into the WHMCS admin sidebar.
+    return '';
 }
