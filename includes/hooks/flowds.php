@@ -41,6 +41,14 @@ if (!defined('FLOWDS_HOOKS_REGISTERED')) {
             \WHMCS\Module\Addon\Flowds\Application\QueueService::addonActivation($vars);
         });
 
+        /**
+         * Next due date sync: admin service edits (incl. nextduedate)
+         * push the new end date to FlowDS immediately.
+         */
+        add_hook('ServiceEdit', 1, static function ($vars) {
+            \WHMCS\Module\Addon\Flowds\Application\QueueService::serviceEdit($vars);
+        });
+
         /** Best-effort checkout validation for traffic addons. */
         add_hook('ShoppingCartValidateCheckout', 1, static function ($vars) {
             return \WHMCS\Module\Addon\Flowds\Application\QueueService::validateCheckout($vars);

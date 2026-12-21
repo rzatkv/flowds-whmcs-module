@@ -140,6 +140,20 @@ final class ApiClient
         );
     }
 
+    /**
+     * Correct the current period end date immediately (admin next-due
+     * edit sync). Requires the services.write API permission.
+     */
+    public function updatePeriod(string $code, string $endsAtIso): array
+    {
+        return $this->request(
+            'PATCH',
+            'services/' . rawurlencode($code) . '/period/',
+            [],
+            ['ends_at' => $endsAtIso]
+        );
+    }
+
     public function endService(string $code): array
     {
         return $this->request(

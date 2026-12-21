@@ -38,6 +38,7 @@ if (!defined('WHMCS')) {
 use WHMCS\Database\Capsule;
 use WHMCS\Module\Addon\Flowds\Repository\QueueRepository;
 use WHMCS\Module\Addon\Flowds\Support\Config;
+use WHMCS\Module\Addon\Flowds\Support\ShamsiDate;
 
 final class QueueService
 {
@@ -269,6 +270,52 @@ final class QueueService
     {
         try { QueueRepository::processOne($hostingAddonId); }
         catch (\Throwable $e) { self::log('immediate traffic apply error: ' . $e->getMessage()); }
+    }
+
+    /**
+     * ServiceEdit hook: when an admin edits a FlowDS service in WHMCS
+     * (including its next due date), push the new nextduedate to
+     * FlowDS as the current period end (ends_at) immediately, so both
+     * sides always agree. Official WHMCS hook vars: userid, serviceid
+     * (fired after the changes are saved); the date itself is read
+     * from tblhosting. Only services whose product module is flowds
+     * are touched, only with a valid non-empty nextduedate, and a
+     * FlowDS failure is logged, never thrown: the WHMCS save that
+     * already happened must not break.
+     */
+    public static function serviceEdit($vars): void
+    {
+        try {
+            $serviceId = isset($vars['serviceid']) ? (int) $vars['serviceid'] : 0;
+            if ($serviceId <= 0) {
+                return;
+            }
+            $row = Capsule::table('tblhosting')
+                ->join('tblproducts', 'tblproducts.id', '=', 'tblhosting.packageid')
+                ->where('tblhosting.id', $serviceId)
+                ->first(['tblhosting.nextduedate', 'tblproducts.servertype']);
+            if (!$row
+                || strcasecmp(trim((string) $row->servertype), 'flowds') !== 0) {
+                return;
+            }
+            $endsAt = ShamsiDate::toIso((string) ($row->nextduedate ?? ''));
+            if ($endsAt === null) {
+                return;
+            }
+            $result = ApiClient::fromSettings()
+                ->updatePeriod((string) $serviceId, $endsAt);
+            if (is_array($result) && !empty($result['ok'])) {
+                self::log('next due date synced to FlowDS for service #'
+                    . $serviceId . ' (ends_at ' . $endsAt . ')');
+            } else {
+                $error = is_array($result) && isset($result['error'])
+                    ? (string) $result['error'] : 'unknown error';
+                self::log('next due date sync to FlowDS failed for service #'
+                    . $serviceId . ': ' . $error);
+            }
+        } catch (\Throwable $e) {
+            self::log('next due date sync error: ' . $e->getMessage());
+        }
     }
 
     /** Log without secrets; never let logging break a hook. */

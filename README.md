@@ -1,5 +1,5 @@
 # FlowDS WHMCS Module
-Version: 1.0.17
+Version: 1.0.18
 
 WHMCS integration for FlowDS dedicated-server traffic management. The module connects WHMCS to the FlowDS web service (`/api/v1/`) and covers the full service lifecycle: manual provisioning, traffic usage in the client area, one-time traffic addons with a managed queue, and a live admin dashboard.
 
@@ -14,6 +14,7 @@ WHMCS integration for FlowDS dedicated-server traffic management. The module con
 ## Features
 
 - Admin area with six tabs, live Ajax refresh (default every 2 minutes, configurable)
+- Admin next-due-date edits in WHMCS sync to FlowDS immediately (ServiceEdit hook → PATCH services/{code}/period/, services.write permission; update the FlowDS panel first)
 - Grafana-style daily traffic chart (per-day usage by monitor, never cumulative) with active services / purchased / used cards
 - Service stays Pending until an admin fills the custom fields and clicks Create
 - Customer is checked in FlowDS first and created automatically when missing
