@@ -290,6 +290,20 @@ final class ApiController
                 usort($out, static function ($a, $b) {
                     return $a['t'] <=> $b['t'];
                 });
+                // FlowDS kind=monitor series are CUMULATIVE over the range:
+                // each point already includes all previous days. The
+                // dashboard chart is daily usage, so convert to per-day
+                // deltas (first point is that day's usage; a drop means a
+                // reset, so that day counts its own value).
+                $prev = null;
+                foreach ($out as $i => $point) {
+                    if ($prev !== null) {
+                        $out[$i]['v'] = $point['v'] >= $prev
+                            ? $point['v'] - $prev
+                            : $point['v'];
+                    }
+                    $prev = $point['v'];
+                }
                 $series[] = ['name' => (string) $name, 'points' => $out];
             }
         };
