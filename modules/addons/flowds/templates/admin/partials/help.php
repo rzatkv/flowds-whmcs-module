@@ -17,7 +17,7 @@ $fdHelpIcons = [
     'M4 19V5M4 19h16M8 15l3-4 3 2 4-6',
     'M12 4 2.5 20h19zM12 10v4m0 3v.5',
 ];
-$fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus','queue','cycle','chart','settings','alert'];
+$fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus','queue','cycle','chart','alert'];
 ?>
 <section class="fd-panel<?= $initialTab === 'help' ? ' fd-active' : '' ?>" data-panel="help">
   <div class="fd-help-head">
