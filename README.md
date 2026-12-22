@@ -1,5 +1,5 @@
 # FlowDS WHMCS Module
-Version: 1.0.18
+Version: 1.0.19
 
 WHMCS integration for FlowDS dedicated-server traffic management. The module connects WHMCS to the FlowDS web service (`/api/v1/`) and covers the full service lifecycle: manual provisioning, traffic usage in the client area, one-time traffic addons with a managed queue, and a live admin dashboard.
 
@@ -27,6 +27,7 @@ WHMCS integration for FlowDS dedicated-server traffic management. The module con
   traffic amount is set per addon product on the addon product's Module
   Settings tab (Traffic Amount in GB) — the addon has no custom field
 - Traffic purchases are queued and delivered one by one from the WHMCS cron
+- Every traffic purchase carries a stable idempotency key (`whmcs-addon-<order id>`), sent unchanged on every retry, so an API timeout can never double-apply a purchase (update the FlowDS panel first)
 - Client area without Ajax: circular usage gauge, chart, purchases, usage detail
 - Persian and English interface, theme-scoped CSS for admin and client templates
 
@@ -70,7 +71,7 @@ For each dedicated-server product: 1) Edit the product and open its Module Setti
 
 ### Step 7 — Create the traffic addon and set its amount
 
-1) Go to Configuration, Product Addons, Add New Addon and choose Independent Product (never Add-On Feature or a Predefined Addon — those only offer cPanel/Plesk modules, so FlowDS Traffic Addon cannot be selected there; if an addon was already created that way, delete and recreate it as Independent Product). 2) Set its type to Independent Product and its pricing/payment type to One Time. A one-time addon cannot be renewed and has no next due date. 3) Set Applicable Products to your dedicated-server products only. 4) Open the addon product's Module Settings tab, set the module to FlowDS Traffic Addon, and in the Traffic Amount (GB) field enter how much traffic one purchase of this addon adds, in gigabytes, as a positive number (decimals allowed, for example 500 or 1.5). This field is the only place the amount is set — the addon has no custom field, so do not create one. The purchased quantity multiplies this amount. 5) Set the addon activation to automatic after payment, so a paid purchase is activated at once and never waits for manual approval. 6) Save. Repeat for each traffic package you sell (for example 500 GB and 2000 GB addons), each with its own amount in its own Module Settings tab. A traffic addon can only be bought for an Active service; checkout, activation and the queue all enforce this.
+1) Go to Configuration, Product Addons, Add New Addon and choose Independent Product (never Add-On Feature or a Predefined Addon — those only offer cPanel/Plesk modules, so FlowDS Traffic Addon cannot be selected there; if an addon was already created that way, delete and recreate it as Independent Product). 2) Set its type to Independent Product and its pricing/payment type to One Time. A one-time addon cannot be renewed and has no next due date. 3) Set Applicable Products to your dedicated-server products only. 4) Open the addon product's Module Settings tab, set the module to FlowDS Traffic Addon, and in the Traffic Amount (GB) field enter how much traffic one purchase of this addon adds, in gigabytes, as a positive number (decimals allowed, for example 500 or 1.5). This field is the only place the amount is set — the addon has no custom field, so do not create one. The purchased quantity multiplies this amount. 5) Set the addon activation to automatic after payment, so a paid purchase is activated at once and never waits for manual approval. 6) Save. Repeat for each traffic package you sell (for example 500 GB and 2000 GB addons), each with its own amount in its own Module Settings tab. A traffic addon can only be bought for an Active service; checkout, activation and the queue all enforce this. 7) Every traffic purchase carries a stable idempotency key tied to its WHMCS addon order, sent unchanged on every delivery attempt: if a request times out after FlowDS already applied the traffic, the retry is recognised as the same purchase and the traffic is never added twice.
 
 ### Step 8 — Dedicated FlowDS cron and the purchase queue
 

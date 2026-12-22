@@ -94,12 +94,21 @@ final class ApiClient
         return $this->request('GET', 'services/' . rawurlencode($code) . '/usage/');
     }
 
-    /** @param int|float|string $gb GiB amount, decimals allowed. */
-    public function addTraffic(string $code, $gb, string $note = ''): array
+    /**
+     * @param int|float|string $gb GiB amount, decimals allowed.
+     * @param string $idempotencyKey Stable per-purchase key: FlowDS applies
+     *        a purchase with the same key only once, so a timeout followed
+     *        by a queue retry can never add the traffic twice. The same key
+     *        must be sent on every attempt for the same purchase.
+     */
+    public function addTraffic(string $code, $gb, string $note = '', string $idempotencyKey = ''): array
     {
         $body = ['gb' => is_numeric($gb) ? $gb + 0 : $gb];
         if ($note !== '') {
             $body['note'] = $note;
+        }
+        if ($idempotencyKey !== '') {
+            $body['idempotency_key'] = $idempotencyKey;
         }
         return $this->request(
             'POST',

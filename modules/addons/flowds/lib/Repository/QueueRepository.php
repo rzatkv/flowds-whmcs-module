@@ -140,10 +140,15 @@ final class QueueRepository
             }
             $result['processed']++;
 
+            // Stable idempotency key per purchase: if an attempt times out
+            // after FlowDS already applied the traffic, the retry carries
+            // the same key and FlowDS returns the original purchase
+            // instead of adding the traffic a second time.
             $response = $api->addTraffic(
                 (string) $row->serviceid,
                 $row->gb + 0,
-                'WHMCS addon #' . (int) $row->hostingaddon_id
+                'WHMCS addon #' . (int) $row->hostingaddon_id,
+                'whmcs-addon-' . (int) $row->hostingaddon_id
             );
 
             $verified = !empty($response['ok'])
