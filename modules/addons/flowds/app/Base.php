@@ -26,7 +26,8 @@ final class Base
             'description' => 'FlowDS traffic management integration for WHMCS: live dashboard, '
                 . 'customers, services, purchase queue and product field setup.',
             'version' => Version::CURRENT,
-            'author' => 'Reza Karimi',
+            'author' => '<img src="../modules/addons/flowds/assets/logo.svg" alt="FlowDS" '
+                . 'style="height:22px;vertical-align:middle;margin-inline-end:6px">Reza Karimi',
             'language' => 'farsi',
             'fields' => [
                 'base_url' => [

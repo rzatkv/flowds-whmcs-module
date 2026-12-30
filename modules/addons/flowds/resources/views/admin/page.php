@@ -53,6 +53,7 @@ data-tab="<?= $e($tab) ?>"><?= $e($label) ?></button>
 <?= $view->partial('settings', $partialData) ?>
 <?= $view->partial('purchases', $partialData) ?>
 <?= $view->partial('help', $partialData) ?>
+<?= $view->partial('about', $partialData) ?>
 <div class="fd-toast" id="fd-toast" role="status" aria-live="polite"></div>
 </div>
 <?php if ($js !== ''): ?>

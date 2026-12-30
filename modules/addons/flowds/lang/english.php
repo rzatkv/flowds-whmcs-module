@@ -12,6 +12,11 @@ $_ADDONLANG = array(
     'tab_services' => 'Services',
     'tab_settings' => 'Settings',
     'tab_purchases' => 'Purchases',
+    'tab_about' => 'About Us',
+    'about_title' => 'About FlowDS',
+    'about_body' => 'FlowDS is a dedicated-server traffic management panel. This WHMCS module connects WHMCS to ' .
+        'FlowDS: live dashboard, customers, services, traffic purchases and product field setup, in Persian and ' .
+        'English.',
     'tab_help' => 'Help',
 
     'card_active_services' => 'Active Services',

@@ -12,6 +12,10 @@ $_ADDONLANG = array(
     'tab_services' => 'سرویس‌ها',
     'tab_settings' => 'تنظیمات',
     'tab_purchases' => 'خریدها',
+    'tab_about' => 'درباره ما',
+    'about_title' => 'درباره FlowDS',
+    'about_body' => 'FlowDS پنل مدیریت ترافیک سرور اختصاصی است. این ماژول WHMCS را به FlowDS وصل می‌کند: داشبورد ' .
+        'زنده، مشتریان، سرویس‌ها، خرید ترافیک و تنظیم فیلدهای محصول، به فارسی و انگلیسی.',
     'tab_help' => 'راهنما',
 
     'card_active_services' => 'سرویس‌های فعال',

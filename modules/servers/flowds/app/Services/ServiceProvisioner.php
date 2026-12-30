@@ -514,13 +514,11 @@ final class ServiceProvisioner
         if ($digits === null || $digits === '') {
             return '';
         }
-        if (strpos($digits, '0098') === 0) {
-            $digits = substr($digits, 4);
-        } elseif (strpos($digits, '98') === 0 && strlen($digits) === 12) {
-            $digits = substr($digits, 2);
-        }
-        if (strlen($digits) === 10 && $digits[0] === '9') {
-            $digits = '0' . $digits;
+        // Iranian mobile: take the final 9xxxxxxxxx, whatever prefix
+        // WHMCS or the client field put before it (+98, 0098, 98, 0,
+        // or a stray prefix such as 10 in 109197157139).
+        if (preg_match('/(9\d{9})$/', $digits, $m)) {
+            return '0' . $m[1];
         }
         return $digits;
     }

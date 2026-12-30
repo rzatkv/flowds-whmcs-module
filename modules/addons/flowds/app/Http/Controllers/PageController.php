@@ -52,7 +52,8 @@ final class PageController
         $version = Version::CURRENT; // code version, not the stale installed-version var
         $token = function_exists('generate_token') ? (string) generate_token('plain', 'WHMCS.admin.default') : '';
         $initialTab = isset($_GET['tab']) ? (string) $_GET['tab'] : 'dashboard';
-        if (!in_array($initialTab, ['dashboard', 'customers', 'services', 'settings', 'purchases', 'help'], true)) {
+        if (!in_array($initialTab, ['dashboard', 'customers', 'services', 'settings', 'purchases', 'help', 'about'],
+            true)) {
             $initialTab = 'dashboard';
         }
 
@@ -68,6 +69,7 @@ final class PageController
             'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'purchases' => $L('tab_purchases', 'Purchases', 'خریدها'),
             'help' => $L('tab_help', 'Help', 'راهنما'),
+            'about' => $L('tab_about', 'About Us', 'درباره ما'),
         ];
 
         $refreshNote = $this->settings['refresh_minutes'] > 0
@@ -90,6 +92,8 @@ final class PageController
             'searchPlaceholder' => View::e($L('filter_search_placeholder', 'Search…', 'جستجو…')),
             'refreshNote' => $refreshNote,
             'helpSections' => $this->translator->helpSections(),
+            'logo' => Assets::logo(),
+            'version' => $version,
         ];
 
         $view = new View();
@@ -134,6 +138,7 @@ final class PageController
             'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'purchases' => $L('tab_purchases', 'Purchases', 'خریدها'),
             'help' => $L('tab_help', 'Help', 'راهنما'),
+            'about' => $L('tab_about', 'About Us', 'درباره ما'),
         ];
         $html = '<div dir="' . $dir . '"><p style="font-weight:700;margin:0 0 8px">'
             . View::e($L('module_title', 'FlowDS Management', 'مدیریت FlowDS'))
