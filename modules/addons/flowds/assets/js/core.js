@@ -387,6 +387,10 @@
         panels.forEach(function (p) {
             p.classList.toggle('fd-active', p.getAttribute('data-panel') === tab);
         });
+        var credit = $('.fd-credit');
+        if (credit) {
+            credit.style.display = tab === 'about' ? 'none' : '';
+        }
         try {
             history.replaceState(null, '', '#fd-' + tab);
         } catch (e) {

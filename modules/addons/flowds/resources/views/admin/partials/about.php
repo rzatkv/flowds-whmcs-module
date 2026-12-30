@@ -57,6 +57,11 @@ $fdAboutCards = [
           'Dedicated-server traffic management, connected to WHMCS',
           'مدیریت ترافیک سرور اختصاصی، متصل به WHMCS'
       )) ?></p>
+      <p class="fd-about-credit"><?= $e($L(
+          'about_credit',
+          'Designed and developed with ❤️ by Reza Karimi',
+          'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi'
+      )) ?></p>
       <span class="fd-about-version">v<?= $e($version) ?></span>
       <p class="fd-about-body"><?= $e($L(
           'about_body',
