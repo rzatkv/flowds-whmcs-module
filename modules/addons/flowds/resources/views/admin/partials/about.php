@@ -60,11 +60,13 @@ $fdAboutCards = [
       <span class="fd-about-version">v<?= $e($version) ?></span>
       <p class="fd-about-body"><?= $e($L(
           'about_body',
-          'FlowDS is a dedicated-server traffic management panel. This WHMCS module connects '
-          . 'WHMCS to FlowDS: live dashboard, customers, services, traffic purchases and '
-          . 'product field setup, in Persian and English.',
-          'FlowDS پنل مدیریت ترافیک سرور اختصاصی است. این ماژول WHMCS را به FlowDS وصل می‌کند: '
-          . 'داشبورد زنده، مشتریان، سرویس‌ها، خرید ترافیک و تنظیم فیلدهای محصول، به فارسی و انگلیسی.'
+          'FlowDS is built for calculating, monitoring and selling traffic for dedicated '
+          . 'servers and colocation. This WHMCS module connects WHMCS to FlowDS: live '
+          . 'dashboard, customers, services, traffic purchases and product field setup, '
+          . 'in Persian and English.',
+          'FlowDS برای محاسبه، پایش و فروش ترافیک سرورهای اختصاصی و کولوکیشن ساخته شده است. '
+          . 'این ماژول WHMCS را به FlowDS وصل می‌کند: داشبورد زنده، مشتریان، سرویس‌ها، '
+          . 'خرید ترافیک و تنظیم فیلدهای محصول، به فارسی و انگلیسی.'
       )) ?></p>
     </div>
     <div class="fd-about-grid">
@@ -80,6 +82,11 @@ $fdAboutCards = [
         'about_foot',
         'Made for exact traffic accounting: every byte counted, every customer counter safe.',
         'ساخته شده برای حساب‌وکتاب دقیق ترافیک: هر بایت شمرده می‌شود و شمارنده هر مشتری امن است.'
+    )) ?></p>
+    <p class="fd-about-credit"><?= $e($L(
+        'about_credit',
+        'Designed and developed with ❤️ by Reza Karimi',
+        'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi'
     )) ?></p>
   </div>
 </section>

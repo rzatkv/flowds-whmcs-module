@@ -54,6 +54,9 @@ data-tab="<?= $e($tab) ?>"><?= $e($label) ?></button>
 <?= $view->partial('purchases', $partialData) ?>
 <?= $view->partial('help', $partialData) ?>
 <?= $view->partial('about', $partialData) ?>
+<footer class="fd-credit"><?= $e($L('about_credit',
+'Designed and developed with ❤️ by Reza Karimi',
+'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi')) ?></footer>
 <div class="fd-toast" id="fd-toast" role="status" aria-live="polite"></div>
 </div>
 <?php if ($js !== ''): ?>

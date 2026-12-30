@@ -73,12 +73,13 @@ final class Base
         return [
             'name' => 'FlowDS',
             'description' => $fa
-                ? 'یکپارچه‌سازی مدیریت ترافیک FlowDS با WHMCS: داشبورد زنده، مشتریان، '
-                    . 'سرویس‌ها، صف خرید ترافیک و ساخت فیلدهای محصول.'
+                ? 'اتصال FlowDS به WHMCS برای محاسبه، پایش و فروش ترافیک سرورهای '
+                    . 'اختصاصی و کولوکیشن؛ با داشبورد زنده، مدیریت مشتریان و سرویس‌ها، '
+                    . 'صف خرید ترافیک و ساخت خودکار فیلدهای محصول.'
                 : 'FlowDS traffic management integration for WHMCS: live dashboard, '
                     . 'customers, services, purchase queue and product field setup.',
             'version' => Version::CURRENT,
-            'author' => '<img src="'
+            'author' => '<div style="text-align:center">' . '<img src="'
                 . 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20view'
                 . 'Box%3D%220%200%20120%20120%22%20role%3D%22img%22%20aria-label%3D%22FlowDS%22%3E%0A%20%20%3'
                 . 'Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x'
@@ -104,8 +105,16 @@ final class Base
                 . 'Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%227%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20'
                 . '%3Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%236D5DF6%22%2F%3E%0A%'
                 . '3C%2Fsvg%3E'
-                . '" alt="FlowDS" style="height:28px;vertical-align:middle;'
-                . 'margin-inline-end:6px">Reza Karimi',
+                . '" alt="FlowDS" style="display:block;width:96px;height:96px;'
+                . 'margin:0 auto 8px">'
+                . '<div style="text-align:center;white-space:nowrap;'
+                . 'font-weight:600">Reza Karimi</div>'
+                . '<div style="text-align:center;font-size:12px;color:#666;'
+                . 'margin-top:4px;line-height:1.8">'
+                . ($fa
+                    ? 'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi'
+                    : 'Designed and developed with ❤️ by Reza Karimi')
+                . '</div></div>',
             'language' => 'farsi',
             'fields' => [
                 'base_url' => [
