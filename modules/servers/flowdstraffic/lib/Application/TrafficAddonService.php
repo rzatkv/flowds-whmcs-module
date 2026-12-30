@@ -129,7 +129,8 @@ final class TrafficAddonService
             // Queue + dedicated cron remain only as retry fallback.
             try {
                 if (class_exists('WHMCS\Module\Addon\Flowds\Repository\QueueRepository')) {
-                    \WHMCS\Module\Addon\Flowds\Repository\QueueRepository::processOne((int) $resolved['hostingaddon_id']);
+                    \WHMCS\Module\Addon\Flowds\Repository\QueueRepository::processOne(
+                        (int) $resolved['hostingaddon_id']);
                 }
             } catch (\Throwable $e) {
                 self::log('immediate apply deferred to queue: ' . $e->getMessage());
@@ -299,13 +300,16 @@ final class TrafficAddonService
             . '.flowdstraffic-client[dir="rtl"]{text-align:right}'
             . '.flowdstraffic-client[dir="ltr"]{text-align:left}'
             . '.flowdstraffic-client *{box-sizing:border-box;max-width:100%}'
-            . '.flowdstraffic-client .flowdstraffic-title{font-size:18px;font-weight:800;margin:0 0 16px;color:#16233a}'
-            . '.flowdstraffic-client .flowdstraffic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}'
+            . '.flowdstraffic-client .flowdstraffic-title{font-size:18px;font-weight:800;margin:0 0 16px;color:' .
+                '#16233a}'
+            . '.flowdstraffic-client .flowdstraffic-grid{display:grid;grid-template-columns:repeat(auto-fit,' .
+                'minmax(180px,1fr));gap:12px;margin-bottom:14px}'
             . '.flowdstraffic-client .flowdstraffic-stat{background:linear-gradient(180deg,#ffffff,#f8fbff);'
             . 'border:1px solid #dbe5f3;border-inline-start:4px solid #2563eb;border-radius:14px;'
             . 'padding:14px 16px;box-shadow:0 3px 10px rgba(22,35,58,.05)}'
             . '.flowdstraffic-client .flowdstraffic-stat-status{border-inline-start-color:#16a34a}'
-            . '.flowdstraffic-client .flowdstraffic-label{font-size:13px;color:#64748b;font-weight:600;margin-bottom:6px}'
+            . '.flowdstraffic-client .flowdstraffic-label{font-size:13px;color:#64748b;font-weight:600;' .
+                'margin-bottom:6px}'
             . '.flowdstraffic-client .flowdstraffic-amount{font-size:22px;font-weight:800;color:#16233a}'
             . '.flowdstraffic-client .flowdstraffic-num{direction:ltr;unicode-bidi:plaintext}'
             . '.flowdstraffic-client .flowdstraffic-badge{display:inline-flex;align-items:center;gap:7px;'
@@ -313,9 +317,12 @@ final class TrafficAddonService
             . 'background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;text-align:start;line-height:1.5}'
             . '.flowdstraffic-client .flowdstraffic-badge::before{content:"";width:8px;height:8px;'
             . 'border-radius:50%;background:currentColor;flex:0 0 auto}'
-            . '.flowdstraffic-client .flowdstraffic-badge-applied{background:#ecfdf5;color:#15803d;border-color:#bbf7d0}'
-            . '.flowdstraffic-client .flowdstraffic-badge-pending{background:#fffbeb;color:#b45309;border-color:#fde68a}'
-            . '.flowdstraffic-client .flowdstraffic-badge-failed{background:#fef2f2;color:#b91c1c;border-color:#fecaca}'
+            . '.flowdstraffic-client .flowdstraffic-badge-applied{background:#ecfdf5;color:#15803d;border-color:' .
+                '#bbf7d0}'
+            . '.flowdstraffic-client .flowdstraffic-badge-pending{background:#fffbeb;color:#b45309;border-color:' .
+                '#fde68a}'
+            . '.flowdstraffic-client .flowdstraffic-badge-failed{background:#fef2f2;color:#b91c1c;border-color:' .
+                '#fecaca}'
             . '.flowdstraffic-client .flowdstraffic-note{margin:0;font-size:13.5px;color:#64748b}'
             . '@media (max-width:560px){.flowdstraffic-client{padding:16px;border-radius:15px}'
             . '.flowdstraffic-client .flowdstraffic-title{font-size:16.5px}}'
@@ -326,11 +333,13 @@ final class TrafficAddonService
             . $escape(Translator::translate($params, 'client_title')) . '</h4>';
         $html .= '<div class="flowdstraffic-grid">';
         $html .= '<div class="flowdstraffic-stat">'
-            . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_amount')) . '</div>'
+            . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_amount'))
+                . '</div>'
             . '<div class="flowdstraffic-amount">' . $escape($gbText) . '</div>'
             . '</div>';
         $html .= '<div class="flowdstraffic-stat flowdstraffic-stat-status">'
-            . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_status')) . '</div>'
+            . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_status'))
+                . '</div>'
             . '<span class="flowdstraffic-badge flowdstraffic-badge-' . $tone . '">'
             . $escape($statusText) . '</span>'
             . '</div>';

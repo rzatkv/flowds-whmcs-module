@@ -209,7 +209,8 @@ final class QueueRepository
         if (!$id) return ['processed'=>0,'done'=>0,'failed'=>0,'errors'=>[]];
         // Temporarily make due, then reuse atomic batch claim on this row only
         // by clearing backoff; processBatch claims oldest due rows, so scope:
-        try { Capsule::table('mod_flowds_queue')->where('id',(int)$id)->update(['next_attempt_at'=>null]); } catch (\Throwable $e) {}
+        try { Capsule::table('mod_flowds_queue')->where('id',(int)$id)->update(['next_attempt_at'=>null]); } catch (
+            \Throwable $e) {}
         return self::processBatch(5);
     }
 

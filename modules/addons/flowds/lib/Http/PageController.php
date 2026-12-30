@@ -76,8 +76,10 @@ final class PageController
                 . $L('minutes', 'minutes', 'دقیقه') . '. '
                 . $L(
                     'refresh_note',
-                    'Change the interval in the module configuration. Refreshing pauses while the browser tab is hidden.',
-                    'برای تغییر فاصله، پیکربندی ماژول را ویرایش کنید. هنگام پنهان بودن زبانه مرورگر، به‌روزرسانی متوقف می‌شود.'
+                    'Change the interval in the module configuration. Refreshing pauses while the browser tab is ' .
+                        'hidden.',
+                    'برای تغییر فاصله، پیکربندی ماژول را ویرایش کنید. هنگام پنهان بودن زبانه مرورگر، به‌روزرسانی ' .
+                        'متوقف می‌شود.'
                 )
             : $L('refresh_off', 'Automatic refresh is off.', 'به‌روزرسانی خودکار خاموش است.');
 

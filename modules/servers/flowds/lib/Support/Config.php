@@ -29,7 +29,8 @@ final class Config
                 'Type'        => 'dropdown',
                 'Options'     => 'billing,jalali_monthly,none',
                 'Default'     => 'billing',
-                'Description' => 'How FlowDS resets monthly traffic. "billing" follows the WHMCS registration / next due dates.',
+                'Description' => 'How FlowDS resets monthly traffic. "billing" follows the WHMCS registration / ' .
+                    'next due dates.',
             ),
         );
     }

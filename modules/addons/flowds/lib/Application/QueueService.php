@@ -425,7 +425,8 @@ final class QueueService
             isset($hostingAddon->addonid) ? (int) $hostingAddon->addonid : null
         );
         if ($amount === null || $amount <= 0) {
-            self::log('traffic addon #' . (int) $hostingAddon->id . ' skipped: traffic amount is not set on the addon product Module Settings tab (Traffic Amount GB)');
+            self::log('traffic addon #' . (int) $hostingAddon->id . ' skipped: traffic amount is not set on the ' .
+                'addon product Module Settings tab (Traffic Amount GB)');
             return false;
         }
 

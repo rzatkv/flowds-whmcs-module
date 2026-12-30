@@ -34,7 +34,8 @@ final class Base
                     'Type' => 'text',
                     'Size' => '60',
                     'Default' => '',
-                    'Description' => 'Base URL of your FlowDS panel web service, including /api/v1/ (for example https://panel.example.com/api/v1/).',
+                    'Description' => 'Base URL of your FlowDS panel web service, including /api/v1/ (for example ' .
+                        'https://panel.example.com/api/v1/).',
                 ],
                 'api_key' => [
                     'FriendlyName' => 'FlowDS API Key',

@@ -211,8 +211,10 @@ final class ServiceProvisioner
                 // field); only the field name is shown in the dropdown.
                 $phone = self::normalizePhone(isset($details['phonenumber']) ? (string) $details['phonenumber'] : '');
                 if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository')
-                    && method_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository', 'phoneForClient')) {
-                    $selected = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::phoneForClient((int) $customerCode);
+                    && method_exists('WHMCS\\Module\\Addon\\Flowds\\Repository\\SettingsRepository',
+                        'phoneForClient')) {
+                    $selected = \WHMCS\Module\Addon\Flowds\Repository\SettingsRepository::phoneForClient(
+                        (int) $customerCode);
                     $phone = $selected !== null ? self::normalizePhone((string) $selected) : '';
                 }
                 $createCustomer = $api->createCustomer(array(

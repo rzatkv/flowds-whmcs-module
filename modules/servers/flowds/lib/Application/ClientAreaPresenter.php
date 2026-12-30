@@ -127,9 +127,11 @@ final class ClientAreaPresenter
                     $seriesIsBytes = false;
                     foreach (array('datasets', 'series') as $wrap) {
                         if (!empty($chartData[$wrap][0]) && is_array($chartData[$wrap][0])) {
-                            if (!empty($chartData[$wrap][0]['data_gb']) && is_array($chartData[$wrap][0]['data_gb'])) {
+                            if (!empty($chartData[$wrap][0]['data_gb']) && is_array(
+                                $chartData[$wrap][0]['data_gb'])) {
                                 $series = $chartData[$wrap][0]['data_gb'];
-                            } elseif (!empty($chartData[$wrap][0]['data']) && is_array($chartData[$wrap][0]['data'])) {
+                            } elseif (!empty($chartData[$wrap][0]['data']) && is_array(
+                                $chartData[$wrap][0]['data'])) {
                                 $series = $chartData[$wrap][0]['data'];
                                 $seriesIsBytes = true;
                             }
@@ -223,15 +225,18 @@ final class ClientAreaPresenter
                             $start = $dt->modify('-' . $back . ' days');
                             $end = $start->modify('+6 days');
                             if ($end->format('Y-m-d') > $todayTehran) {
-                                $end = new \DateTimeImmutable($todayTehran . ' 00:00:00', new \DateTimeZone('Asia/Tehran'));
+                                $end = new \DateTimeImmutable($todayTehran . ' 00:00:00', new \DateTimeZone(
+                                    'Asia/Tehran'));
                             }
                             $key = $start->format('Y-m-d');
-                            $label = $displayDay($start->format('Y-m-d')) . ' – ' . $displayDay($end->format('Y-m-d'));
+                            $label = $displayDay($start->format('Y-m-d')) . ' – ' . $displayDay($end->format(
+                                'Y-m-d'));
                         } elseif ($mode === 'monthly') {
                             if ($isRtl) {
                                 $j = explode('/', SharedLibrary::jalali($point['day']));
                                 $key = $j[0] . '/' . $j[1];
-                                $monthNames = array('فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند');
+                                $monthNames = array('فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر',
+                                    'آبان', 'آذر', 'دی', 'بهمن', 'اسفند');
                                 $monthIndex = max(1, min(12, (int) $j[1])) - 1;
                                 $label = $monthNames[$monthIndex] . ' ' . $j[0];
                             } else {
@@ -305,7 +310,8 @@ final class ClientAreaPresenter
                     if (!is_array($purchase)) {
                         continue;
                     }
-                    $gb = ApiResult::number($purchase, array('gb', 'amount_gb', 'traffic_gb', 'quantity_gb', 'extra_traffic_gb', 'purchased_gb'));
+                    $gb = ApiResult::number($purchase, array('gb', 'amount_gb', 'traffic_gb', 'quantity_gb',
+                        'extra_traffic_gb', 'purchased_gb'));
                     if ($gb === null) {
                         $bytes = ApiResult::number($purchase, array('bytes', 'amount_bytes', 'extra_traffic_bytes'));
                         $gb = $bytes !== null ? $bytes / 1073741824 : null;
@@ -321,7 +327,8 @@ final class ClientAreaPresenter
                     if (isset($purchase['applied'])) {
                         $applied = (bool) $purchase['applied'];
                     } elseif (!empty($purchase['status']) && is_string($purchase['status'])) {
-                        $applied = in_array(strtolower($purchase['status']), array('applied', 'done', 'completed'), true);
+                        $applied = in_array(strtolower($purchase['status']), array('applied', 'done', 'completed'),
+                            true);
                     } elseif (!empty($purchase['applied_at'])) {
                         $applied = true;
                     }

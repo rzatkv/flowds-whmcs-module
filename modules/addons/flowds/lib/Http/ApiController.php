@@ -230,7 +230,8 @@ final class ApiController
         if ($total !== null) {
             return $total;
         }
-        $monthly = self::gb($row, ['monthly_traffic_gb', 'traffic_gb', 'quota_gb', 'limit_gb', 'allocated_gb'], ['monthly_traffic_bytes', 'quota_bytes', 'limit_bytes']);
+        $monthly = self::gb($row, ['monthly_traffic_gb', 'traffic_gb', 'quota_gb', 'limit_gb', 'allocated_gb'],
+            ['monthly_traffic_bytes', 'quota_bytes', 'limit_bytes']);
         $extra = self::gb($row, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes']);
         if ($monthly !== null) {
             return $monthly + ($extra ?? 0.0);
@@ -273,7 +274,8 @@ final class ApiController
             if (!is_array($point)) {
                 return null;
             }
-            $raw = self::pick($point, ['t', 'timestamp', 'time', 'date', 'datetime', 'day', 'x', 'bucket', 'period', 'created_at']);
+            $raw = self::pick($point, ['t', 'timestamp', 'time', 'date', 'datetime', 'day', 'x', 'bucket', 'period',
+                'created_at']);
             $ts = self::ts($raw);
             return $ts === null ? null : $ts * 1000;
         };
@@ -303,7 +305,8 @@ final class ApiController
                 if (!is_array($item)) {
                     continue;
                 }
-                $name = self::label(self::pick($item, ['name', 'label', 'monitor', 'monitor_name', 'device', 'title']));
+                $name = self::label(self::pick($item, ['name', 'label', 'monitor', 'monitor_name', 'device',
+                    'title']));
                 if ($name === null) {
                     $id = self::pick($item, ['monitor_id', 'id']);
                     $name = $monitorLabel . ($id !== null ? ' ' . $id : '');
@@ -345,7 +348,8 @@ final class ApiController
             }
             $points = self::pick($row, ['points', 'data', 'values']);
             if (is_array($points) && $points && is_array(reset($points))) {
-                $name = self::label(self::pick($row, ['name', 'label', 'monitor', 'monitor_name', 'device', 'title']));
+                $name = self::label(self::pick($row, ['name', 'label', 'monitor', 'monitor_name', 'device',
+                    'title']));
                 $addSeries($name === null ? $monitorLabel : $name, $points);
                 continue;
             }
@@ -510,7 +514,8 @@ final class ApiController
             $purchasedGb = 0.0;
             foreach ($services as $service) {
                 if (is_array($service)) {
-                    $extra = self::gb($service, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes', 'purchased_bytes']);
+                    $extra = self::gb($service, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes',
+                        'purchased_bytes']);
                     if ($extra !== null) { $purchasedGb += $extra; }
                 }
             }
@@ -521,7 +526,8 @@ final class ApiController
                 if (!is_array($purchase)) {
                     continue;
                 }
-                $gb = self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'], ['bytes', 'amount_bytes', 'extra_traffic_bytes']);
+                $gb = self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'],
+                    ['bytes', 'amount_bytes', 'extra_traffic_bytes']);
                 if ($gb !== null) {
                     $purchasedGb += $gb;
                 }
@@ -571,7 +577,8 @@ final class ApiController
                 $customerId = $service['customer'];
             }
             if ($customerId !== null && $customerId !== '') {
-                $byId[(string) $customerId] = isset($byId[(string) $customerId]) ? $byId[(string) $customerId] + 1 : 1;
+                $byId[(string) $customerId] = isset($byId[(string) $customerId]) ? $byId[(string) $customerId] + 1
+                    : 1;
             }
         }
 
@@ -590,9 +597,11 @@ final class ApiController
             if (!isset($deduped[$key])) {
                 $deduped[$key] = [
                     'customer_code' => $code !== null ? (string) $code : null,
-                    'name' => self::label(self::pick($customer, ['name', 'full_name', 'company', 'company_name', 'title'])),
+                    'name' => self::label(self::pick($customer, ['name', 'full_name', 'company', 'company_name',
+                        'title'])),
                     'email' => $email !== null ? (string) $email : null,
-                    'phone' => ($phone = self::pick($customer, ['phone', 'mobile', 'phonenumber'])) !== null ? (string) $phone : null,
+                    'phone' => ($phone = self::pick($customer, ['phone', 'mobile', 'phonenumber'])) !== null
+                        ? (string) $phone : null,
                     '_id' => $id,
                 ];
             } else {
@@ -622,7 +631,8 @@ final class ApiController
                 foreach ($rows as $row) {
                     $client = [
                         'id' => (int) $row->id,
-                        'name' => trim(trim((string) ($row->firstname ?? '')) . ' ' . trim((string) ($row->lastname ?? ''))),
+                        'name' => trim(trim((string) ($row->firstname ?? '')) . ' ' . trim((string) (
+                            $row->lastname ?? ''))),
                         'company' => trim((string) ($row->companyname ?? '')),
                         'email' => trim((string) ($row->email ?? '')),
                         'phone' => Phone::normalize((string) ($row->phonenumber ?? '')),
@@ -815,7 +825,8 @@ final class ApiController
                         ? self::label($v) : null,
                     'customer_code' => ($v = self::pick($purchase, ['customer_code', 'customer'])) !== null
                         ? self::label($v) : null,
-                    'gb' => self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'], ['bytes', 'amount_bytes', 'extra_traffic_bytes']),
+                    'gb' => self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'],
+                        ['bytes', 'amount_bytes', 'extra_traffic_bytes']),
                     'applied' => true,
                     'status' => 'applied',
                     'error' => null,
@@ -885,7 +896,8 @@ final class ApiController
 
     private static function queueStats(): array
     {
-        $empty = ['pending' => 0, 'processing' => 0, 'done' => 0, 'failed' => 0, 'total' => 0, 'last_processed_at' => null];
+        $empty = ['pending' => 0, 'processing' => 0, 'done' => 0, 'failed' => 0, 'total' => 0,
+            'last_processed_at' => null];
         try {
             $stats = QueueRepository::stats();
             return is_array($stats) ? array_merge($empty, $stats) : $empty;
@@ -954,7 +966,8 @@ final class ApiController
                 if ($id === null || !is_numeric($id)) {
                     continue;
                 }
-                $name = self::label(self::pick($row, ['name', 'hostname', 'title', 'label', 'device_name', 'monitor_name']));
+                $name = self::label(self::pick($row, ['name', 'hostname', 'title', 'label', 'device_name',
+                    'monitor_name']));
                 $options[] = ['id' => (int) $id, 'name' => $name !== null ? $name : (string) $id];
             }
             return $options;
@@ -1001,11 +1014,14 @@ final class ApiController
     {
         $fa = $this->settings['language'] === 'farsi';
         if ($refreshedOnly) {
-            $base = $this->translator->get('msg_options_refreshed', 'Options were refreshed successfully.', 'گزینه‌ها با موفقیت به‌روزرسانی شدند.');
+            $base = $this->translator->get('msg_options_refreshed', 'Options were refreshed successfully.',
+                'گزینه‌ها با موفقیت به‌روزرسانی شدند.');
         } elseif ($summary['created'] > 0) {
-            $base = $this->translator->get('msg_fields_added', 'Custom fields were added successfully.', 'فیلدهای سفارشی با موفقیت افزوده شدند.');
+            $base = $this->translator->get('msg_fields_added', 'Custom fields were added successfully.',
+                'فیلدهای سفارشی با موفقیت افزوده شدند.');
         } else {
-            $base = $this->translator->get('msg_fields_exist', 'Custom fields for this product already exist.', 'فیلدهای سفارشی این محصول از قبل وجود دارند.');
+            $base = $this->translator->get('msg_fields_exist', 'Custom fields for this product already exist.',
+                'فیلدهای سفارشی این محصول از قبل وجود دارند.');
         }
         $parts = [];
         if ($fa) {
@@ -1052,8 +1068,10 @@ final class ApiController
     {
         return $this->translator->get(
             'msg_module_not_selected',
-            'The FlowDS module is not selected for this product yet; an admin must first select the FlowDS module in the product Module Settings.',
-            'برای این محصول هنوز ماژول FlowDS انتخاب نشده است؛ ادمین باید ابتدا در تنظیمات ماژول محصول، ماژول FlowDS را انتخاب کند.'
+            'The FlowDS module is not selected for this product yet; an admin must first select the FlowDS module ' .
+                'in the product Module Settings.',
+            'برای این محصول هنوز ماژول FlowDS انتخاب نشده است؛ ادمین باید ابتدا در تنظیمات ماژول محصول، ماژول ' .
+                'FlowDS را انتخاب کند.'
         );
     }
 
@@ -1148,7 +1166,8 @@ final class ApiController
             }
             if (!$groupProducts) {
                 throw new \InvalidArgumentException(
-                    $this->translator->get('msg_no_products', 'No products were found for this group.', 'محصولی برای این گروه یافت نشد.')
+                    $this->translator->get('msg_no_products', 'No products were found for this group.',
+                        'محصولی برای این گروه یافت نشد.')
                 );
             }
             if (!$productIds) {
@@ -1189,8 +1208,10 @@ final class ApiController
         if (!$devices || !$monitors) {
             $message .= ' | ' . $this->translator->get(
                 'msg_options_empty',
-                'Warning: the API returned no devices or no monitors, so that dropdown stays empty. Check the API key permissions (devices/monitors read) and that devices/monitors exist in FlowDS.',
-                'هشدار: API هیچ دستگاه یا هیچ پایشگری برنگرداند، پس آن فهرست خالی می‌ماند. دسترسی کلید API (خواندن دستگاه‌ها و پایشگرها) و وجود دستگاه و پایشگر در FlowDS را بررسی کنید.'
+                'Warning: the API returned no devices or no monitors, so that dropdown stays empty. Check the API ' .
+                    'key permissions (devices/monitors read) and that devices/monitors exist in FlowDS.',
+                'هشدار: API هیچ دستگاه یا هیچ پایشگری برنگرداند، پس آن فهرست خالی می‌ماند. دسترسی کلید API (خواندن' .
+                    ' دستگاه‌ها و پایشگرها) و وجود دستگاه و پایشگر در FlowDS را بررسی کنید.'
             );
         }
         if (count($productIds) > 1) {
@@ -1223,7 +1244,8 @@ final class ApiController
             ? array_values(array_map('strval', $result['errors']))
             : [];
         $fa = $this->settings['language'] === 'farsi';
-        $message = $this->translator->get('msg_queue_processed', 'The queue was processed successfully.', 'صف با موفقیت پردازش شد.')
+        $message = $this->translator->get('msg_queue_processed', 'The queue was processed successfully.',
+            'صف با موفقیت پردازش شد.')
             . ' (' . ($fa ? 'پردازش‌شده' : 'processed') . ': ' . $processed
             . ', ' . ($fa ? 'موفق' : 'done') . ': ' . $done
             . ', ' . ($fa ? 'ناموفق' : 'failed') . ': ' . $failed . ')';
@@ -1317,7 +1339,8 @@ final class ApiController
         }
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
-        $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases', 'queue_stats', 'phone_fields'];
+        $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases',
+            'queue_stats', 'phone_fields'];
         $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
             JsonResponse::send(false, null, 'Unknown action.', 400, $secret);
@@ -1347,7 +1370,8 @@ final class ApiController
                     $groupId = isset($_POST['gid']) ? (int) $_POST['gid'] : 0;
                     if ($groupId <= 0) {
                         throw new \InvalidArgumentException(
-                            $this->translator->get('msg_invalid_request', 'The request is invalid.', 'درخواست نامعتبر است.')
+                            $this->translator->get('msg_invalid_request', 'The request is invalid.',
+                                'درخواست نامعتبر است.')
                         );
                     }
                     $data = ['products' => self::products($groupId)];

@@ -21,10 +21,13 @@ $fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus
 ?>
 <section class="fd-panel<?= $initialTab === 'help' ? ' fd-active' : '' ?>" data-panel="help">
   <div class="fd-help-head">
-    <span class="fd-help-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14m0 3.2v.3"/></svg></span>
+    <span class="fd-help-head-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path
+    d="M9.5 9.3A2.6 2.6 0 1 1 12 12.4V14m0 3.2v.3"/></svg></span>
     <div>
       <h3><?= $e($L('help_title', 'Setup and Usage Guide', 'راهنمای نصب و استفاده')) ?></h3>
-      <p><?= $e($L('help_subtitle', 'A complete visual guide, from installing the module to daily use and troubleshooting.', 'راهنمای تصویری کامل، از نصب ماژول تا استفاده روزانه و رفع اشکال.')) ?></p>
+      <p><?= $e($L('help_subtitle', 'A complete visual guide, from installing the module to daily use and ' .
+      'troubleshooting.', 'راهنمای تصویری کامل، از نصب ماژول تا استفاده روزانه و رفع اشکال.')) ?></p>
     </div>
   </div>
   <nav class="fd-help-toc" aria-label="<?= $e($L('help_contents', 'Guide contents', 'فهرست راهنما')) ?>">
@@ -37,7 +40,9 @@ $fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus
   <?php foreach ($helpSections as $i => $section): ?>
   <article class="fd-help-card" id="fd-help-<?= (int) $i ?>">
     <h4>
-      <span class="fd-help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="<?= $e($fdHelpIcons[$i] ?? $fdHelpIcons[0]) ?>"/></svg></span>
+      <span class="fd-help-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round"><path d="<?= $e($fdHelpIcons[$i] ?? $fdHelpIcons[0]) ?>"/></svg>
+      </span>
       <?= $e($section[0]) ?>
     </h4>
     <div class="fd-help-grid">
@@ -77,13 +82,21 @@ $fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus
       </div>
       <div class="fd-help-mock fd-help-mock-<?= $e($fdHelpMocks[$i] ?? 'chart') ?>" aria-hidden="true">
         <?php if (($fdHelpMocks[$i] ?? '') === 'terminal'): ?>
-          <div class="fd-mock-term" dir="ltr"><span>$ unzip flowds-whmcs-module.zip</span><span>modules/addons/flowds</span><span>modules/servers/flowds</span><span>includes/hooks/flowds.php</span></div>
+          <div class="fd-mock-term" dir="ltr"><span>$ unzip flowds-whmcs-module.zip</span>
+          <span>modules/addons/flowds</span><span>modules/servers/flowds</span><span>includes/hooks/flowds.php</span>
+          </div>
         <?php elseif (($fdHelpMocks[$i] ?? '') === 'chart'): ?>
-          <svg viewBox="0 0 320 130"><defs><linearGradient id="fdhg<?= (int) $i ?>" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#2563eb" stop-opacity=".03"/></linearGradient></defs><path d="M8 102 55 84 102 92 149 58 196 70 243 36 312 22 L312 118 L8 118 Z" fill="url(#fdhg<?= (int) $i ?>)"/><polyline points="8,102 55,84 102,92 149,58 196,70 243,36 312,22" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 320 130"><defs><linearGradient id="fdhg<?= (int) $i ?>" x1="0" y1="0" x2="0" y2="1"><stop
+          offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#2563eb"
+          stop-opacity=".03"/></linearGradient></defs><path
+          d="M8 102 55 84 102 92 149 58 196 70 243 36 312 22 L312 118 L8 118 Z" fill="url(#fdhg<?= (int) $i ?>)"/>
+          <polyline points="8,102 55,84 102,92 149,58 196,70 243,36 312,22" fill="none" stroke="#0284c7"
+          stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <?php elseif (($fdHelpMocks[$i] ?? '') === 'table'): ?>
           <div class="fd-mock-rows"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <?php elseif (($fdHelpMocks[$i] ?? '') === 'check'): ?>
-          <div class="fd-mock-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></div>
+          <div class="fd-mock-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></div>
           <div class="fd-mock-bars"><i style="width:72%"></i><i style="width:52%"></i></div>
         <?php else: ?>
           <div class="fd-mock-toggles"><span></span><span></span><span></span></div>
@@ -95,6 +108,9 @@ $fdHelpMocks = ['terminal','settings','check','table','refresh','settings','plus
   <?php endforeach; ?>
 </section>
 <script>
-(function(){var root=document.querySelector('.flowds-admin');if(!root||root.getAttribute('data-fd-help-ready'))return;root.setAttribute('data-fd-help-ready','1');
-root.querySelectorAll('[data-fd-help-go]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById('fd-help-'+b.getAttribute('data-fd-help-go'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});});})();
+(function(){var root=document.querySelector('.flowds-admin');if(!root||root.getAttribute('data-fd-help-ready'))return;
+root.setAttribute('data-fd-help-ready','1');
+root.querySelectorAll('[data-fd-help-go]').forEach(function(b){b.addEventListener('click',function(){
+var el=document.getElementById('fd-help-'+b.getAttribute('data-fd-help-go'));if(el)el.scrollIntoView({
+behavior:'smooth',block:'start'});});});})();
 </script>
