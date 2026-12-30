@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Compres',
     'tab_about' => 'Quant a nosaltres',
     'about_title' => 'Quant a FlowDS',
-    'about_body' => 'FlowDS està creat per calcular, supervisar i vendre trànsit de servidors dedicats i de ' .
-        'col·locació. Aquest mòdul de WHMCS connecta WHMCS amb FlowDS: tauler en directe, clients, serveis, compres ' .
-        'de trànsit i configuració dels camps de producte, en persa i anglès.',
     'about_tagline' => 'Gestió del trànsit de servidors dedicats, connectada a WHMCS',
     'about_card1_title' => 'Supervisió del trànsit en directe',
     'about_card1_body' => 'El trànsit del servidor dedicat es mesura amb exactitud, byte a byte, sense cap ' .

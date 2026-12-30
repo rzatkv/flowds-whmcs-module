@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Aankopen',
     'tab_about' => 'Over ons',
     'about_title' => 'Over FlowDS',
-    'about_body' => 'FlowDS is gebouwd voor het berekenen, monitoren en verkopen van verkeer voor dedicated ' .
-        'servers en colocatie. Deze WHMCS-module verbindt WHMCS met FlowDS: live dashboard, klanten, diensten, ' .
-        'verkeersaankopen en het instellen van productvelden, in het Perzisch en Engels.',
     'about_tagline' => 'Verkeersbeheer voor dedicated servers, verbonden met WHMCS',
     'about_card1_title' => 'Live verkeersmonitoring',
     'about_card1_body' => 'Het verkeer van dedicated servers wordt exact gemeten, byte voor byte, zonder ' .

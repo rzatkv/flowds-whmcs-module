@@ -14,9 +14,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Käufe',
     'tab_about' => 'Über uns',
     'about_title' => 'Über FlowDS',
-    'about_body' => 'FlowDS wurde für die Berechnung, Überwachung und den Verkauf von Traffic für dedizierte ' .
-        'Server und Colocation entwickelt. Dieses WHMCS-Modul verbindet WHMCS mit FlowDS: Live-Dashboard, ' .
-        'Kunden, Dienste, Traffic-Käufe und Einrichtung der Produktfelder, auf Persisch und Englisch.',
     'about_tagline' => 'Traffic-Verwaltung für dedizierte Server, mit WHMCS verbunden',
     'about_card1_title' => 'Live-Traffic-Überwachung',
     'about_card1_body' => 'Der Traffic dedizierter Server wird exakt gemessen, Byte für Byte, ' .

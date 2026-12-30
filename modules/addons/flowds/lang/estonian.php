@@ -14,9 +14,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Ostude ajalugu',
     'tab_about' => 'Meist',
     'about_title' => 'FlowDS kohta',
-    'about_body' => 'FlowDS on loodud dedikeeritud serverite ja kolokatsiooni andmeliikluse arvutamiseks, ' .
-        'jälgimiseks ja müümiseks. See WHMCS moodul ühendab WHMCS-i FlowDS-iga: reaalajas töölaud, ' .
-        'kliendid, teenused, andmemahu ostud ja tooteväljade seadistamine, pärsia ja inglise keeles.',
     'about_tagline' => 'Dedikeeritud serverite andmeliikluse haldus, ühendatud WHMCS-iga',
     'about_card1_title' => 'Andmeliikluse reaalajas jälgimine',
     'about_card1_body' => 'Dedikeeritud serveri andmeliiklust mõõdetakse täpselt, bait baidi järel, ' .

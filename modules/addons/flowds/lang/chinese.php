@@ -13,8 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => '购买记录',
     'tab_about' => '关于我们',
     'about_title' => '关于 FlowDS',
-    'about_body' => 'FlowDS 专为独立服务器和托管服务器的流量计算、监控与销售而打造。本 WHMCS 模块将 WHMCS 与 FlowDS 连接起来：实时仪表盘、客户、服务、流量购买和产品字段设置，提供波斯语' .
-        '和英语界面。',
     'about_tagline' => '独立服务器流量管理，与 WHMCS 相连',
     'about_card1_title' => '实时流量监控',
     'about_card1_body' => '独立服务器流量按字节精确计量，绝不四舍五入，并在 WHMCS 中实时显示。',

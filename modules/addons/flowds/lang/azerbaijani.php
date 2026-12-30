@@ -13,10 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Alışlar',
     'tab_about' => 'Haqqımızda',
     'about_title' => 'FlowDS haqqında',
-    'about_body' => 'FlowDS xüsusi server və kolokasiya trafikini hesablamaq, izləmək və ' .
-        'satmaq üçün hazırlanıb. Bu WHMCS modulu WHMCS-ni FlowDS-yə qoşur: canlı ' .
-        'idarə paneli, müştərilər, xidmətlər, trafik alışları və məhsul ' .
-        'sahələrinin qurulması, fars və ingilis dillərində.',
     'about_tagline' => 'Xüsusi server trafikinin idarə edilməsi, WHMCS-yə qoşulub',
     'about_card1_title' => 'Canlı Trafik İzləməsi',
     'about_card1_body' => 'Xüsusi server trafiki heç bir yuvarlaqlaşdırma olmadan bayt-bayt dəqiq ' .

@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Køb',
     'tab_about' => 'Om os',
     'about_title' => 'Om FlowDS',
-    'about_body' => 'FlowDS er bygget til at beregne, overvåge og sælge trafik til dedikerede servere og ' .
-        'colocation. Dette WHMCS-modul forbinder WHMCS med FlowDS: live dashboard, kunder, tjenester, trafikkøb og ' .
-        'opsætning af produktfelter, på persisk og engelsk.',
     'about_tagline' => 'Trafikstyring til dedikerede servere, forbundet med WHMCS',
     'about_card1_title' => 'Live trafikovervågning',
     'about_card1_body' => 'Trafik på dedikerede servere måles nøjagtigt, byte for byte, uden afrunding og vises ' .

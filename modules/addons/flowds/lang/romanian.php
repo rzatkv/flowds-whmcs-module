@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Achiziții',
     'tab_about' => 'Despre noi',
     'about_title' => 'Despre FlowDS',
-    'about_body' => 'FlowDS este creat pentru calcularea, monitorizarea și vânzarea traficului de date pentru ' .
-        'servere dedicate și colocare. Acest modul WHMCS conectează WHMCS la FlowDS: panou de control în timp real, ' .
-        'clienți, servicii, achiziții de trafic și configurarea câmpurilor produselor, în persană și engleză.',
     'about_tagline' => 'Gestionarea traficului serverelor dedicate, conectată la WHMCS',
     'about_card1_title' => 'Monitorizarea traficului în timp real',
     'about_card1_body' => 'Traficul serverelor dedicate este măsurat exact, octet cu octet, fără rotunjire, și ' .

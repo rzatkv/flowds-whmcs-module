@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Vásárlások',
     'tab_about' => 'Rólunk',
     'about_title' => 'A FlowDS-ről',
-    'about_body' => 'A FlowDS dedikált szerverek és kolokáció adatforgalmának kiszámítására, figyelésére és ' .
-        'értékesítésére készült. Ez a WHMCS modul összekapcsolja a WHMCS-t a FlowDS-sel: élő irányítópult, ügyfelek, ' .
-        'szolgáltatások, forgalomvásárlások és termékmezők beállítása, perzsa és angol nyelven.',
     'about_tagline' => 'Dedikált szerverek forgalomkezelése, WHMCS-hez kapcsolva',
     'about_card1_title' => 'Élő forgalomfigyelés',
     'about_card1_body' => 'A dedikált szerverek forgalmát pontosan, bájtról bájtra, kerekítés nélkül mérjük, és ' .

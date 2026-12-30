@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Compras',
     'tab_about' => 'Sobre nós',
     'about_title' => 'Sobre o FlowDS',
-    'about_body' => 'O FlowDS foi criado para calcular, monitorar e vender tráfego de servidores dedicados e ' .
-        'colocation. Este módulo do WHMCS conecta o WHMCS ao FlowDS: painel ao vivo, clientes, serviços, compras de ' .
-        'tráfego e configuração dos campos de produto, em persa e inglês.',
     'about_tagline' => 'Gerenciamento de tráfego de servidores dedicados, conectado ao WHMCS',
     'about_card1_title' => 'Monitoramento de tráfego ao vivo',
     'about_card1_body' => 'O tráfego do servidor dedicado é medido com exatidão, byte a byte, sem nenhum ' .

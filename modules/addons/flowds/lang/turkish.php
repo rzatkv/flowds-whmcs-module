@@ -13,10 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Satın Almalar',
     'tab_about' => 'Hakkımızda',
     'about_title' => 'FlowDS Hakkında',
-    'about_body' => 'FlowDS, kiralık sunucu ve kolokasyon trafiğini hesaplamak, izlemek ve ' .
-        'satmak için geliştirilmiştir. Bu WHMCS modülü WHMCS’yi FlowDS’ye bağlar: ' .
-        'canlı kontrol paneli, müşteriler, hizmetler, trafik satın almaları ve ' .
-        'ürün alanı kurulumu, Farsça ve İngilizce olarak.',
     'about_tagline' => 'Kiralık sunucu trafik yönetimi, WHMCS’ye bağlı',
     'about_card1_title' => 'Canlı Trafik İzleme',
     'about_card1_body' => 'Kiralık sunucu trafiği, hiçbir yuvarlama yapılmadan bayt bayt tam olarak ' .

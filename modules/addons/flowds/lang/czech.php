@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Nákupy',
     'tab_about' => 'O nás',
     'about_title' => 'O FlowDS',
-    'about_body' => 'FlowDS je vytvořen pro výpočet, monitorování a prodej datového provozu dedikovaných serverů a ' .
-        'kolokace. Tento modul WHMCS propojuje WHMCS s FlowDS: živý přehled, zákazníci, služby, nákupy provozu a ' .
-        'nastavení polí produktů, v perštině a angličtině.',
     'about_tagline' => 'Správa provozu dedikovaných serverů propojená s WHMCS',
     'about_card1_title' => 'Živé monitorování provozu',
     'about_card1_body' => 'Provoz dedikovaných serverů se měří přesně, bajt po bajtu, bez zaokrouhlování, a ' .

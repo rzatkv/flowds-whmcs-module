@@ -13,9 +13,6 @@ $_ADDONLANG = array(
     'tab_purchases' => 'Kupnje',
     'tab_about' => 'O nama',
     'about_title' => 'O FlowDS-u',
-    'about_body' => 'FlowDS je izrađen za izračun, nadzor i prodaju podatkovnog prometa namjenskih poslužitelja i ' .
-        'kolokacije. Ovaj modul za WHMCS povezuje WHMCS s FlowDS-om: nadzorna ploča uživo, kupci, usluge, kupnje ' .
-        'prometa i postavljanje polja proizvoda, na perzijskom i engleskom.',
     'about_tagline' => 'Upravljanje prometom namjenskih poslužitelja povezano s WHMCS-om',
     'about_card1_title' => 'Nadzor prometa uživo',
     'about_card1_body' => 'Promet namjenskih poslužitelja mjeri se točno, bajt po bajt, bez zaokruživanja, i ' .
