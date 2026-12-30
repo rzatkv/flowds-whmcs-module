@@ -26,8 +26,34 @@ final class Base
             'description' => 'FlowDS traffic management integration for WHMCS: live dashboard, '
                 . 'customers, services, purchase queue and product field setup.',
             'version' => Version::CURRENT,
-            'author' => '<img src="../modules/addons/flowds/assets/logo.svg" alt="FlowDS" '
-                . 'style="height:22px;vertical-align:middle;margin-inline-end:6px">Reza Karimi',
+            'author' => '<img src="'
+                . 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20view'
+                . 'Box%3D%220%200%20120%20120%22%20role%3D%22img%22%20aria-label%3D%22FlowDS%22%3E%0A%20%20%3'
+                . 'Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x'
+                . '2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-'
+                . 'color%3D%22%23C1165E%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22.52%22%20stop-'
+                . 'color%3D%22%236D5DF6%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%'
+                . '3D%22%230284C7%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%3ClinearGradi'
+                . 'ent%20id%3D%22stream%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%0A%'
+                . '20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFFFFF%22%20stop-'
+                . 'opacity%3D%22.55%22%2F%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%2'
+                . '2%23FFFFFF%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3'
+                . 'Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228%22%20fill%3D%22url%28%23bg%29%'
+                . '22%2F%3E%0A%20%20%3C%21--'
+                . '%20three%20traffic%20streams%20converging%20into%20one%20flow%2C%20forming%20an%20F%20--'
+                . '%3E%0A%20%20%3Cpath%20d%3D%22M34%2092V34c0-4%203-7%207-'
+                . '7h38%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2211%22%20stroke-lin'
+                . 'ecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M34%2062h34%22%20fill%3D%22none%22%20str'
+                . 'oke%3D%22%23fff%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20'
+                . '%3Cpath%20d%3D%22M20%20100c18-4%2030-14%2038-30%207-14%2018-24%2034-'
+                . '28%22%20fill%3D%22none%22%20stroke%3D%22url%28%23stream%29%22%20stroke-'
+                . 'width%3D%227%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.9%22%2F%3E%0A%20%20%3Ccircl'
+                . 'e%20cx%3D%2220%22%20cy%3D%22100%22%20r%3D%226%22%20fill%3D%22%237DD3FC%22%2F%3E%0A%20%20%3'
+                . 'Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%227%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20'
+                . '%3Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%236D5DF6%22%2F%3E%0A%'
+                . '3C%2Fsvg%3E'
+                . '" alt="FlowDS" style="height:28px;vertical-align:middle;'
+                . 'margin-inline-end:6px">Reza Karimi',
             'language' => 'farsi',
             'fields' => [
                 'base_url' => [
