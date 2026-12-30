@@ -160,10 +160,28 @@
         function render() {
             var months = isFa ? JALALI_MONTHS_FA : JALALI_MONTHS_EN;
             var days = jalaliMonthDays(view[0], view[1]);
+            var yearFrom = Math.min(view[0], today[0]) - 15;
+            var yearTo = Math.max(view[0], today[0]) + 2;
+            var monthOptions = '';
+            months.forEach(function (name, idx) {
+                monthOptions += '<option value="' + (idx + 1) + '"'
+                    + (idx + 1 === view[1] ? ' selected' : '') + '>'
+                    + esc(name) + '</option>';
+            });
+            var yearOptions = '';
+            for (var y = yearFrom; y <= yearTo; y++) {
+                yearOptions += '<option value="' + y + '"'
+                    + (y === view[0] ? ' selected' : '') + '>'
+                    + y + '</option>';
+            }
             var html = '<div class="fd-calendar-head">'
                 + '<button type="button" data-nav="-1">‹</button>'
-                + '<span>' + esc(months[view[1] - 1]) + ' '
-                + esc(String(view[0])) + '</span>'
+                + '<select class="fd-calendar-month" aria-label="'
+                + esc(t('calendar_month', 'Month')) + '">'
+                + monthOptions + '</select>'
+                + '<select class="fd-calendar-year" aria-label="'
+                + esc(t('calendar_year', 'Year')) + '">'
+                + yearOptions + '</select>'
                 + '<button type="button" data-nav="1">›</button></div>'
                 + '<div class="fd-calendar-grid">';
             for (var d = 1; d <= days; d++) {
@@ -183,6 +201,16 @@
                     render();
                 });
             });
+            pop.querySelector('.fd-calendar-month')
+                .addEventListener('change', function () {
+                    view[1] = parseInt(this.value, 10);
+                    render();
+                });
+            pop.querySelector('.fd-calendar-year')
+                .addEventListener('change', function () {
+                    view[0] = parseInt(this.value, 10);
+                    render();
+                });
             pop.querySelectorAll('[data-day]').forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     input.value = view[0] + '/' + pad2(view[1]) + '/'

@@ -39,18 +39,94 @@
     flex: 1 1 auto;
     white-space: nowrap;
 }
-.flowds-admin .fd-btn-export {
-    border: 1px solid var(--fd-border-strong);
-    background: linear-gradient(180deg, #ffffff, #eef4fc);
-    color: var(--fd-accent);
+.flowds-admin .fd-export-cards {
+    flex-direction: row;
+    flex: 2 1 300px;
+    gap: 10px;
+}
+.flowds-admin .fd-export-card {
+    appearance: none;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    color: #fff;
+    transition: transform 0.12s, box-shadow 0.15s, filter 0.15s;
+}
+.flowds-admin .fd-export-xlsx {
+    background: linear-gradient(145deg, #22c55e, #15803d);
+    box-shadow: 0 10px 22px rgba(21, 128, 61, 0.32);
+}
+.flowds-admin .fd-export-pdf {
+    background: linear-gradient(145deg, #f87171, #b91c1c);
+    box-shadow: 0 10px 22px rgba(185, 28, 28, 0.32);
+}
+.flowds-admin .fd-export-card:hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+}
+.flowds-admin .fd-export-card:active {
+    transform: translateY(0);
+}
+.flowds-admin .fd-export-icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.flowds-admin .fd-export-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+.flowds-admin .fd-export-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+}
+.flowds-admin .fd-export-text strong {
+    font-size: 13.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.flowds-admin .fd-export-text small {
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+.flowds-admin .fd-export-arrow {
+    flex: none;
+    display: grid;
+    place-items: center;
+    opacity: 0.9;
+}
+.flowds-admin .fd-export-arrow svg {
+    width: 18px;
+    height: 18px;
+    display: block;
 }
 .flowds-admin .fd-calendar {
     position: absolute;
     top: calc(100% + 6px);
     inset-inline-start: 0;
     z-index: 60;
-    width: 252px;
+    width: 288px;
     max-width: 86vw;
     background: #fff;
     border: 1px solid var(--fd-border-strong);
@@ -62,8 +138,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
     font-weight: 800;
     margin-bottom: 10px;
+}
+.flowds-admin .fd-calendar-month,
+.flowds-admin .fd-calendar-year {
+    height: 32px;
+    min-width: 0;
+    border: 1px solid var(--fd-border);
+    border-radius: 9px;
+    background: var(--fd-panel-soft);
+    color: var(--fd-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 6px;
+    cursor: pointer;
+}
+.flowds-admin .fd-calendar-month {
+    flex: 1 1 auto;
+}
+.flowds-admin .fd-calendar-year {
+    flex: 0 0 84px;
 }
 .flowds-admin .fd-calendar-head button {
     width: 32px;
@@ -104,5 +201,12 @@
     }
     .flowds-admin .fd-field-actions {
         flex: 1 1 100%;
+    }
+    .flowds-admin .fd-export-cards {
+        flex: 1 1 100%;
+    }
+    .flowds-admin .fd-export-icon {
+        width: 34px;
+        height: 34px;
     }
 }

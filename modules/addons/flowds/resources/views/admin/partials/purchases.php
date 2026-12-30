@@ -61,18 +61,44 @@ if (!defined('WHMCS')) {
 </div>
 <div class="fd-field fd-field-actions">
 <button type="button" class="fd-btn fd-btn-primary"
-    id="fd-purchases-apply"><?= $e($L('filter_apply', 'Apply Filter',
+    id="fd-purchases-apply"><span class="fd-btn-icon"><svg viewBox="0 0 24 24"
+fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true">
+<path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z"/></svg></span><?= $e($L('filter_apply',
+    'Apply Filter',
     'اعمال فیلتر')) ?></button>
-<button type="button" class="fd-btn" id="fd-purchases-clear">
+<button type="button" class="fd-btn fd-btn-clear" id="fd-purchases-clear">
+<span class="fd-btn-icon"><svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2.1" stroke-linecap="round"
+aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
 <?= $e($L('filter_clear', 'Clear', 'پاک کردن')) ?></button>
 </div>
-<div class="fd-field fd-field-actions">
-<button type="button" class="fd-btn fd-btn-export"
-    id="fd-purchases-export-xlsx"><?= $e($L('export_excel', 'Excel Export',
-    'خروجی اکسل')) ?></button>
-<button type="button" class="fd-btn fd-btn-export"
-    id="fd-purchases-export-pdf"><?= $e($L('export_pdf', 'PDF Export',
-    'خروجی PDF')) ?></button>
+<div class="fd-field fd-export-cards">
+<button type="button" class="fd-export-card fd-export-xlsx"
+    id="fd-purchases-export-xlsx">
+<span class="fd-export-icon"><svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16"
+height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 9v12M16 9v12"/></svg></span>
+<span class="fd-export-text"><strong><?= $e($L('export_excel',
+    'Excel Export', 'خروجی اکسل')) ?></strong><small>XLSX</small></span>
+<span class="fd-export-arrow"><svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
+</button>
+<button type="button" class="fd-export-card fd-export-pdf"
+    id="fd-purchases-export-pdf">
+<span class="fd-export-icon"><svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true">
+<path d="M7 3h7l4 4v14a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 21V4.5A1.5 1.5 0 0 1 7 3z"/>
+<path d="M14 3v4h4M9.5 13h5M9.5 16.5h5"/></svg></span>
+<span class="fd-export-text"><strong><?= $e($L('export_pdf',
+    'PDF Export', 'خروجی PDF')) ?></strong><small>PDF</small></span>
+<span class="fd-export-arrow"><svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span>
+</button>
 </div>
 </div>
 <div class="fd-table-wrap">

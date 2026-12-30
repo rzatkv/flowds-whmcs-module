@@ -157,6 +157,30 @@
     width: 21px;
     height: 21px;
 }
+.flowds-admin .fd-help-card:nth-of-type(2) .fd-help-icon {
+    background: linear-gradient(135deg, #14b8a6, #0f766e);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+}
+.flowds-admin .fd-help-card:nth-of-type(3) .fd-help-icon {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.25);
+}
+.flowds-admin .fd-help-card:nth-of-type(4) .fd-help-icon {
+    background: linear-gradient(135deg, #a855f7, #7c3aed);
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.25);
+}
+.flowds-admin .fd-help-card:nth-of-type(5) .fd-help-icon {
+    background: linear-gradient(135deg, #22c55e, #15803d);
+    box-shadow: 0 8px 18px rgba(21, 128, 61, 0.25);
+}
+.flowds-admin .fd-help-card:nth-of-type(6) .fd-help-icon {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    box-shadow: 0 8px 18px rgba(190, 24, 93, 0.25);
+}
+.flowds-admin .fd-help-card:nth-of-type(7) .fd-help-icon {
+    background: linear-gradient(135deg, #f87171, #b91c1c);
+    box-shadow: 0 8px 18px rgba(185, 28, 28, 0.25);
+}
 .flowds-admin .fd-help-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);

@@ -322,6 +322,86 @@ stroke-linecap='round'/%3E%3C/svg%3E");
 .flowds-admin .fd-tab.fd-active:hover {
     color: #fff;
 }
+.flowds-admin .fd-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.flowds-admin .fd-tab-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: #fff;
+    box-shadow: 0 5px 12px rgba(15, 45, 80, 0.22);
+}
+.flowds-admin .fd-tab-icon svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+}
+.flowds-admin .fd-tab-dashboard .fd-tab-icon {
+    background: linear-gradient(145deg, #0ea5e9, #2563eb);
+}
+.flowds-admin .fd-tab-customers .fd-tab-icon {
+    background: linear-gradient(145deg, #f59e0b, #ea580c);
+}
+.flowds-admin .fd-tab-services .fd-tab-icon {
+    background: linear-gradient(145deg, #14b8a6, #0f766e);
+}
+.flowds-admin .fd-tab-settings .fd-tab-icon {
+    background: linear-gradient(145deg, #64748b, #334155);
+}
+.flowds-admin .fd-tab-purchases .fd-tab-icon {
+    background: linear-gradient(145deg, #22c55e, #15803d);
+}
+.flowds-admin .fd-tab-help .fd-tab-icon {
+    background: linear-gradient(145deg, #a855f7, #7c3aed);
+}
+.flowds-admin .fd-tab-about .fd-tab-icon {
+    background: linear-gradient(145deg, #ec4899, #be185d);
+}
+.flowds-admin .fd-tab.fd-active .fd-tab-icon {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.flowds-admin .fd-btn-icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: #fff;
+    background: linear-gradient(145deg, #0ea5e9, #2563eb);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+.flowds-admin .fd-btn-icon svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+}
+.flowds-admin .fd-btn-primary .fd-btn-icon {
+    background: rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.flowds-admin .fd-btn-clear .fd-btn-icon {
+    background: linear-gradient(145deg, #f87171, #dc2626);
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+}
+@media (max-width: 640px) {
+    .flowds-admin .fd-tab {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    .flowds-admin .fd-tab-icon {
+        width: 26px;
+        height: 26px;
+    }
+}
 .flowds-admin .fd-panel {
     display: none;
     min-width: 0;

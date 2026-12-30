@@ -257,6 +257,8 @@ $_ADDONLANG = array(
     'export_pdf' => 'Export to PDF',
     'filter_date_from' => 'From date',
     'filter_date_to' => 'To date',
+    'calendar_month' => 'Month',
+    'calendar_year' => 'Year',
     'filter_customer' => 'Customer',
     'filter_service' => 'Service',
     'filter_all_customers' => 'All customers',
@@ -275,7 +277,7 @@ $_ADDONLANG = array(
     'report_total_amount' => 'Total amount',
     'help_purchases_title' => 'Purchases tab: filters and Excel/PDF export',
     'help_purchases_body' => 'On the Purchases tab you can filter traffic purchases by a Jalali start and end date ' .
-        'and by customer and service using the dropdown lists. Apply the filter to narrow the list, or clear it to ' .
+        'and by customer and service using the dropdown lists. In the Jalali calendar, month and year are dropdowns so you can jump between months and years quickly. Apply the filter to narrow the list, or clear it to ' .
         'show everything again. The Excel and PDF exports contain the customer name and email, the service, the ' .
         'traffic purchase date and time, the purchased traffic amount and the price. The export follows the filters ' .
         'you have selected and the current module language. Persian and Arabic exports are right-to-left with a ' .
