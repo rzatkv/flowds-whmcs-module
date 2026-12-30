@@ -13,6 +13,7 @@ if (!defined('WHMCS')) {
     die('This file cannot be accessed directly');
 }
 
+use WHMCS\Module\Addon\Flowds\Base;
 use WHMCS\Module\Addon\Flowds\Services\QueueService;
 
 final class FlowdsServiceProvider
@@ -53,5 +54,29 @@ final class FlowdsServiceProvider
         add_hook('ShoppingCartValidateCheckout', 1, static function ($vars) {
             return QueueService::validateCheckout($vars);
         });
+        /**
+         * Addons menu label: WHMCS builds the top Addons menu from the
+         * name stored when the module was activated, so it does not
+         * follow the admin language by itself. Rename only our own
+         * menu link (addonmodules.php?module=flowds) in the footer
+         * output, per the viewing admin's language. Guarded and
+         * scoped: no other menu item is touched.
+         */
+        add_hook('AdminAreaFooterOutput', 1, static function ($vars) {
+            try {
+                $label = Base::menuLabel();
+                $json = json_encode($label, JSON_UNESCAPED_UNICODE);
+                return '<script>(function(){var label=' . $json . ';'
+                    . 'var links=document.querySelectorAll('
+                    . '\'a[href*="addonmodules.php?module=flowds"]\');'
+                    . 'links.forEach(function(a){'
+                    . 'if(a.textContent.trim()==="FlowDS"'
+                    . '||a.textContent.trim()==="مدیریت جریان ترافیک سرورهای اختصاصی"){'
+                    . 'a.textContent=label;}});})();</script>';
+            } catch (\Throwable $e) {
+                return '';
+            }
+        });
+
     }
 }

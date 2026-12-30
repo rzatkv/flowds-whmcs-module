@@ -67,11 +67,19 @@ final class Base
         return 'farsi';
     }
 
+    /** Label for the WHMCS Addons menu, following the admin language. */
+    public static function menuLabel(): string
+    {
+        return self::adminLanguage() === 'farsi'
+            ? 'مدیریت جریان ترافیک سرورهای اختصاصی'
+            : 'FlowDS';
+    }
+
     public static function config(): array
     {
         $fa = self::adminLanguage() === 'farsi';
         return [
-            'name' => $fa ? 'مدیریت جریان ترافیک سرورهای اختصاصی' : 'FlowDS',
+            'name' => self::menuLabel(),
             'description' => $fa
                 ? 'با استفاده از این ماژول قادر به محاسبه، پایش و فروش ترافیک '
                     . 'سرورهای اختصاصی و کولوکیشن خواهید بود.'
