@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'Upravljanje FlowDS-om',
+    'module_title' => 'Upravljanje protokom prometa namjenskih poslužitelja',
     'tab_dashboard' => 'Nadzorna ploča',
     'tab_customers' => 'Kupci',
     'tab_services' => 'Usluge',

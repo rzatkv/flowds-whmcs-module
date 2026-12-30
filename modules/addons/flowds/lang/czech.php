@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'Správa FlowDS',
+    'module_title' => 'Správa toku provozu dedikovaných serverů',
     'tab_dashboard' => 'Přehled',
     'tab_customers' => 'Zákazníci',
     'tab_services' => 'Služby',

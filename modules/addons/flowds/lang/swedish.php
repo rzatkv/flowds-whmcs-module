@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS-hantering',
+    'module_title' => 'Hantering av trafikflöde för dedikerade servrar',
     'tab_dashboard' => 'Instrumentpanel',
     'tab_customers' => 'Kunder',
     'tab_services' => 'Tjänster',

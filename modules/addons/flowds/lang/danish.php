@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS-administration',
+    'module_title' => 'Styring af trafikflow til dedikerede servere',
     'tab_dashboard' => 'Dashboard',
     'tab_customers' => 'Kunder',
     'tab_services' => 'Tjenester',

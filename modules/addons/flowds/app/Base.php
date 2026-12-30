@@ -15,6 +15,7 @@ if (!defined('WHMCS')) {
 }
 
 use WHMCS\Module\Addon\Flowds\Models\Queue;
+use WHMCS\Module\Addon\Flowds\Support\ModuleName;
 use WHMCS\Module\Addon\Flowds\Support\Version;
 
 final class Base
@@ -57,11 +58,8 @@ final class Base
         }
         foreach ($candidates as $candidate) {
             $candidate = strtolower(trim($candidate));
-            if ($candidate === 'farsi' || $candidate === 'persian' || $candidate === 'fa') {
-                return 'farsi';
-            }
             if ($candidate !== '') {
-                return 'english';
+                return $candidate;
             }
         }
         return 'farsi';
@@ -70,14 +68,14 @@ final class Base
     /** Label for the WHMCS Addons menu, following the admin language. */
     public static function menuLabel(): string
     {
-        return self::adminLanguage() === 'farsi'
-            ? 'مدیریت جریان ترافیک سرورهای اختصاصی'
-            : 'FlowDS';
+        return ModuleName::forLanguage(self::adminLanguage());
     }
 
     public static function config(): array
     {
-        $fa = self::adminLanguage() === 'farsi';
+        $adminLang = self::adminLanguage();
+        $fa = $adminLang === 'farsi'
+            || $adminLang === 'persian' || $adminLang === 'fa';
         return [
             'name' => self::menuLabel(),
             'description' => $fa

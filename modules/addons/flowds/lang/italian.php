@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'Gestione FlowDS',
+    'module_title' => 'Gestione del flusso di traffico dei server dedicati',
 
     'tab_dashboard' => 'Pannello',
     'tab_customers' => 'Clienti',

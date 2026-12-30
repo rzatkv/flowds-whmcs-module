@@ -141,7 +141,7 @@ final class PageController
             'about' => $L('tab_about', 'About Us', 'درباره ما'),
         ];
         $html = '<div dir="' . $dir . '"><p style="font-weight:700;margin:0 0 8px">'
-            . View::e($L('module_title', 'FlowDS Management', 'مدیریت جریان ترافیک سرورهای اختصاصی'))
+            . View::e($L('module_title', 'Dedicated Server Traffic Flow Management', 'مدیریت جریان ترافیک سرورهای اختصاصی'))
             . '</p><ul style="list-style:none;margin:0;padding:0">';
         foreach ($tabs as $tab => $label) {
             $html .= '<li style="margin:4px 0"><a href="'

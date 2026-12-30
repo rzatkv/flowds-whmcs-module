@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS haldus',
+    'module_title' => 'Pühendatud serverite liiklusvoo haldus',
 
     'tab_dashboard' => 'Töölaud',
     'tab_customers' => 'Kliendid',

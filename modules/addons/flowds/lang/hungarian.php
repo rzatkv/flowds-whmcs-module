@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS kezelése',
+    'module_title' => 'Dedikált szerverek forgalomáramlásának kezelése',
     'tab_dashboard' => 'Irányítópult',
     'tab_customers' => 'Ügyfelek',
     'tab_services' => 'Szolgáltatások',

@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS Yönetimi',
+    'module_title' => 'Özel Sunucu Trafik Akışı Yönetimi',
     'tab_dashboard' => 'Kontrol Paneli',
     'tab_customers' => 'Müşteriler',
     'tab_services' => 'Hizmetler',

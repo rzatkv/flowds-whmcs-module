@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS 管理',
+    'module_title' => '专用服务器流量管理',
     'tab_dashboard' => '仪表盘',
     'tab_customers' => '客户',
     'tab_services' => '服务',

@@ -35,7 +35,7 @@ data-initial-tab="<?= $e($initialTab) ?>">
 <?php endif; ?>
 <script type="application/json" class="fd-i18n"><?= $i18nJson ?></script>
 <div class="fd-head"><div class="fd-logo"><?= $logo ?></div><div class="fd-title"><h2><?= $e($L('module_title',
-'FlowDS Management', 'مدیریت جریان ترافیک سرورهای اختصاصی')) ?></h2><p><?= $e($L('module_subtitle', 'Dedicated server traffic management',
+'Dedicated Server Traffic Flow Management', 'مدیریت جریان ترافیک سرورهای اختصاصی')) ?></h2><p><?= $e($L('module_subtitle', 'Dedicated server traffic management',
 'مدیریت ترافیک سرورهای اختصاصی')) ?> &middot; v<?= $e($version) ?></p></div><div class="fd-head-actions"><span
 class="fd-updated" id="fd-updated"><span class="fd-live-dot" id="fd-live-dot"></span><?= $e($L('last_refresh',
 'Last Refresh', 'آخرین به‌روزرسانی')) ?>: —</span><button type="button" class="fd-btn" id="fd-refresh-btn">

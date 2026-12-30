@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'FlowDS-beheer',
+    'module_title' => 'Beheer van verkeersstroom voor dedicated servers',
     'tab_dashboard' => 'Dashboard',
     'tab_customers' => 'Klanten',
     'tab_services' => 'Diensten',
