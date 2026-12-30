@@ -35,7 +35,6 @@ final class Config
             isset($vars['base_url']) ? $vars['base_url'] : null,
             isset($vars['api_key']) ? $vars['api_key'] : null,
             isset($vars['refresh_minutes']) ? $vars['refresh_minutes'] : null,
-            isset($vars['language']) ? $vars['language'] : null,
         ]));
         if (isset($cache[$cacheKey])) {
             return $cache[$cacheKey];
@@ -55,7 +54,7 @@ final class Config
             // Keep defaults; the settings tab will show the API as down.
         }
         if (is_array($vars)) {
-            foreach (['base_url', 'api_key', 'language'] as $key) {
+            foreach (['base_url', 'api_key'] as $key) {
                 if (isset($vars[$key]) && trim((string) $vars[$key]) !== '') {
                     $settings[$key] = trim((string) $vars[$key]);
                 }
@@ -67,9 +66,10 @@ final class Config
         $settings['base_url'] = trim((string) $settings['base_url']);
         $settings['api_key'] = trim((string) $settings['api_key']);
         $settings['refresh_minutes'] = max(0, (int) $settings['refresh_minutes']);
-        $settings['language'] = strtolower(trim((string) $settings['language'])) === 'english'
-            ? 'english'
-            : 'farsi';
+        // Language is never a module setting: it follows the WHMCS
+        // user viewing the module (admin in admin area, client in
+        // client area). Any stored legacy value is ignored.
+        $settings['language'] = self::currentLanguage();
         $cache[$cacheKey] = $settings;
         return $settings;
     }
@@ -85,9 +85,95 @@ final class Config
         return Setting::phoneFieldSource();
     }
 
+
+    /** Normalize a WHMCS language name: Persian -> farsi, else english. */
+    private static function normalize($language): ?string
+    {
+        $language = strtolower(trim((string) $language));
+        if ($language === '') {
+            return null;
+        }
+        return in_array($language, ['farsi', 'persian', 'fa'], true)
+            ? 'farsi' : 'english';
+    }
+
+    /** Language of the WHMCS admin viewing the module. */
+    public static function adminLanguage(): string
+    {
+        $candidates = [];
+        if (!empty($_SESSION['adminlang'])) {
+            $candidates[] = $_SESSION['adminlang'];
+        }
+        if (!empty($_SESSION['adminid'])) {
+            try {
+                if (class_exists('\WHMCS\\Database\\Capsule')) {
+                    $candidates[] = \WHMCS\Database\Capsule::table('tbladmins')
+                        ->where('id', (int) $_SESSION['adminid'])
+                        ->value('language');
+                }
+            } catch (\Throwable $e) {
+            }
+        }
+        $candidates[] = self::whmcsDefaultLanguage();
+        foreach ($candidates as $candidate) {
+            $language = self::normalize($candidate);
+            if ($language !== null) {
+                return $language;
+            }
+        }
+        return 'farsi';
+    }
+
+    /** Language of the WHMCS client viewing the module. */
+    public static function clientLanguage(): string
+    {
+        $candidates = [];
+        if (!empty($_SESSION['language'])) {
+            $candidates[] = $_SESSION['language'];
+        }
+        if (!empty($_SESSION['uid'])) {
+            try {
+                if (class_exists('\WHMCS\\Database\\Capsule')) {
+                    $candidates[] = \WHMCS\Database\Capsule::table('tblclients')
+                        ->where('id', (int) $_SESSION['uid'])
+                        ->value('language');
+                }
+            } catch (\Throwable $e) {
+            }
+        }
+        $candidates[] = self::whmcsDefaultLanguage();
+        foreach ($candidates as $candidate) {
+            $language = self::normalize($candidate);
+            if ($language !== null) {
+                return $language;
+            }
+        }
+        return 'farsi';
+    }
+
+    private static function whmcsDefaultLanguage(): ?string
+    {
+        try {
+            if (class_exists('\WHMCS\\Config\\Setting')) {
+                return \WHMCS\Config\Setting::getValue('Language');
+            }
+        } catch (\Throwable $e) {
+        }
+        return null;
+    }
+
+    /** Admin language in admin area, client language in client area. */
+    public static function currentLanguage(): string
+    {
+        return !empty($_SESSION['adminid'])
+            ? self::adminLanguage()
+            : self::clientLanguage();
+    }
+
     /** Text direction for the configured language: farsi RTL, english LTR. */
     public static function direction(string $language): string
     {
         return $language === 'farsi' ? 'rtl' : 'ltr';
     }
 }
+

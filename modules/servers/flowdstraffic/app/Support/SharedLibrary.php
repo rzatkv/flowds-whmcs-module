@@ -40,17 +40,14 @@ final class SharedLibrary
         }
     }
 
-    /** Module language from addon settings (farsi/english); governs all UI. */
+    /** Language of the WHMCS user viewing the module: admin language
+     * in admin area, client language in client area. Never a setting. */
     public static function language(): string
     {
         self::load();
         if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Support\\Config')) {
             try {
-                $settings = \WHMCS\Module\Addon\Flowds\Support\Config::settings(null);
-                if (!empty($settings['language'])) {
-                    return strtolower(trim((string) $settings['language'])) === 'english'
-                        ? 'english' : 'farsi';
-                }
+                return \WHMCS\Module\Addon\Flowds\Support\Config::currentLanguage();
             } catch (\Throwable $e) {
             }
         }

@@ -139,15 +139,6 @@ final class Base
                         ? 'تب‌های ادمین هر چند دقیقه یک‌بار خودشان به‌روز شوند.'
                         : 'How often the admin tabs refresh themselves via Ajax.',
                 ],
-                'language' => [
-                    'FriendlyName' => $fa ? 'زبان ماژول' : 'Module Language',
-                    'Type' => 'dropdown',
-                    'Options' => 'farsi,english',
-                    'Default' => 'farsi',
-                    'Description' => $fa
-                        ? 'زبان پنل ادمین و ناحیه کاربری FlowDS.'
-                        : 'Language of the FlowDS admin panel and client area.',
-                ],
             ],
         ];
     }

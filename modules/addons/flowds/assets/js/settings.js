@@ -73,10 +73,6 @@
             };
             setText('#fd-set-base', s.base_url);
             setText('#fd-set-refresh', s.refresh_minutes);
-            setText(
-                '#fd-set-language',
-                s.language === 'farsi' ? t('language_farsi', 'Persian') : t('language_english', 'English'),
-            );
             setText('#fd-set-key', s.api_key_set ? t('api_key_set', 'Set') : t('api_key_not_set', 'Not set'));
             renderQueueStats(data.queue);
             renderPhoneField(data.phone_field);
