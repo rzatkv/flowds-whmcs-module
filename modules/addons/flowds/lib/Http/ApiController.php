@@ -685,7 +685,7 @@ final class ApiController
                 'active_services' => $count,
                 // customer_code is the WHMCS client id (numeric, no prefix).
                 'whmcs_url' => ($code !== null && ctype_digit($code))
-                    ? 'clientsummary.php?userid=' . (int) $code
+                    ? 'clientssummary.php?userid=' . (int) $code
                     : null,
             ];
         }

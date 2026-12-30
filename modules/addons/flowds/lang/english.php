@@ -39,7 +39,8 @@ $_ADDONLANG = array(
     'col_product' => 'Product',
 
     'btn_view' => 'View',
-    'btn_open_whmcs' => 'Open in WHMCS',
+    'btn_client_profile' => 'Client Profile',
+    'btn_view_service' => 'View Service',
     'btn_add_fields' => 'Add Custom Fields',
     'btn_refresh_options' => 'Refresh Options',
     'btn_process_queue' => 'Process Queue',

@@ -46,7 +46,7 @@
         var pageRows = paginate('customers', rows);
         $('#fd-customers-body').innerHTML = pageRows.length ? pageRows.map(function (r) {
             var link = r.whmcs_url
-                ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_client', 'View client')) + '</a>'
+                ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_client', 'Client Profile')) + '</a>'
                 : '<span class="fd-muted">—</span>';
             return '<tr>' +
                 '<td class="fd-num">' + esc(r.customer_code || '—') + '</td>' +
@@ -74,7 +74,7 @@
         var pageRows = paginate('services', rows);
         $('#fd-services-body').innerHTML = pageRows.length ? pageRows.map(function (r) {
             var link = r.whmcs_url
-                ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_service', 'View service')) + '</a>'
+                ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) + '">' + esc(t('view_service', 'View Service')) + '</a>'
                 : '<span class="fd-muted">—</span>';
             return '<tr>' +
                 '<td class="fd-num">' + esc(r.service_code || '—') + '</td>' +

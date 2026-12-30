@@ -39,7 +39,8 @@ $_ADDONLANG = array(
     'col_product' => 'محصول',
 
     'btn_view' => 'مشاهده',
-    'btn_open_whmcs' => 'باز کردن در WHMCS',
+    'btn_client_profile' => 'پروفایل مشتری',
+    'btn_view_service' => 'مشاهده سرویس',
     'btn_add_fields' => 'افزودن فیلدهای سفارشی',
     'btn_refresh_options' => 'به‌روزرسانی گزینه‌ها',
     'btn_process_queue' => 'پردازش صف',
