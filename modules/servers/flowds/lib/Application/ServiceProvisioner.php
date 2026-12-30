@@ -448,11 +448,16 @@ final class ServiceProvisioner
             $esc = function ($value) {
                 return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             };
+            $faTab = SharedLibrary::language() === 'farsi';
+            $tabUnits = ApiResult::trafficUnits($faTab ? 'farsi' : 'english');
             $fields = array(
                 'FlowDS Status'    => $esc(ucfirst($usage['status'])),
-                'FlowDS Used'      => $esc(ApiResult::formatNumber($usage['used_gib']) . ' GiB'),
-                'FlowDS Remaining' => $esc(ApiResult::formatNumber($usage['remaining_gib']) . ' GiB'),
-                'FlowDS Total'     => $esc(ApiResult::formatNumber($usage['total_gib']) . ' GiB'),
+                ($faTab ? 'مصرف‌شده FlowDS' : 'FlowDS Used')
+                    => $esc(ApiResult::formatTraffic($usage['used_gib'], $tabUnits)),
+                ($faTab ? 'باقی‌مانده FlowDS' : 'FlowDS Remaining')
+                    => $esc(ApiResult::formatTraffic($usage['remaining_gib'], $tabUnits)),
+                ($faTab ? 'کل ترافیک FlowDS' : 'FlowDS Total')
+                    => $esc(ApiResult::formatTraffic($usage['total_gib'], $tabUnits)),
                 'FlowDS Usage'     => $esc(ApiResult::formatNumber($usage['percent']) . '%'),
             );
             if ($periodStart || $periodEnd) {

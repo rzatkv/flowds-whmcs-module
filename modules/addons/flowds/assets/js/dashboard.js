@@ -95,9 +95,9 @@
         if (!sc) { return; }
 
         ctx.font = '500 ' + (w < 480 ? 10 : 11) + 'px ' + (lang === 'english' ? 'Inter, Arial, sans-serif' : 'Vazirmatn, Tahoma, Arial, sans-serif');
-        /* GiB axis labels are numbers: always LTR, even in the fa panel. */
+        /* Axis labels are number + unit (fmtGbText, RLM-prefixed in fa). */
         ctx.direction = 'ltr';
-        /* horizontal grid + GiB axis (light theme) */
+        /* horizontal grid + traffic axis (light theme) */
         var rows = 5;
         for (var i = 0; i <= rows; i++) {
             var v = sc.maxV * i / rows;

@@ -40,22 +40,34 @@
         if (value === null || value === undefined || value === '' || !isFinite(Number(value))) { return '—'; }
         return Number(value).toLocaleString('en-US', { maximumFractionDigits: 6 });
     }
-    /* Traffic display: >=1 GiB in GiB, below that MiB, below 1 MiB bytes. */
+    /* Traffic display — mirror of the shared PHP formatter
+       (Support/TrafficFormat): decimal auto-scale by 1000 over
+       B/KB/MB/GB/TB/PB (3000 GB = 3 TB), max 2 decimals trimmed,
+       number before unit in reading order. The RLM prefix keeps a
+       Latin-digit number + Persian unit number-first in RTL pages
+       («100 گیگابایت», never «گیگابایت 100»). Display only. */
     function fmtGbParts(value) {
-        var gib = Number(value);
-        if (value === null || value === undefined || value === '' || !isFinite(gib)) { return null; }
-        if (Math.abs(gib) >= 1) { return { n: gib, unit: isFa ? 'گیگابایت' : 'GiB' }; }
-        var mib = gib * 1024;
-        if (Math.abs(mib) >= 1) { return { n: mib, unit: isFa ? 'مگابایت' : 'MiB' }; }
-        return { n: Math.round(gib * 1073741824), unit: isFa ? 'بایت' : 'B' };
+        var v = Number(value);
+        if (value === null || value === undefined || value === '' || !isFinite(v)) { return null; }
+        var units = isFa
+            ? ['بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت', 'پتابایت']
+            : ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+        var idx = 3; /* GB */
+        while (Math.abs(v) >= 1000 && idx < 5) { v /= 1000; idx++; }
+        while (v !== 0 && Math.abs(v) < 1 && idx > 0) { v *= 1000; idx--; }
+        if (Math.abs(Math.round(v * 100) / 100) >= 1000 && idx < 5) {
+            v = Math.round(v * 100) / 100 / 1000; idx++;
+        }
+        return { n: Math.round(v * 100) / 100, unit: units[idx] };
     }
     function fmtGb(value) {
         var p = fmtGbParts(value);
-        return p ? fmtNum(Math.round(p.n * 100) / 100) + ' <span class="fd-unit">' + p.unit + '</span>' : '—';
+        return p ? (isFa ? '\u200F' : '') + fmtNum(p.n) +
+            ' <span class="fd-unit">' + p.unit + '</span>' : '—';
     }
     function fmtGbText(value) {
         var p = fmtGbParts(value);
-        return p ? fmtNum(Math.round(p.n * 100) / 100) + ' ' + p.unit : '—';
+        return p ? (isFa ? '\u200F' : '') + fmtNum(p.n) + ' ' + p.unit : '—';
     }
 
     var toastTimer = null;

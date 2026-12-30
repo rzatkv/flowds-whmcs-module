@@ -80,11 +80,7 @@ final class ClientAreaPresenter
                 $vars['flowds_used_gib'] = $usage['used_gib'] !== null ? $usage['used_gib'] : 0;
                 $vars['flowds_remaining_gib'] = $usage['remaining_gib'] !== null ? $usage['remaining_gib'] : 0;
                 $vars['flowds_total_gib'] = $usage['total_gib'] !== null ? $usage['total_gib'] : 0;
-                $units = array(
-                    isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB',
-                    isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
-                    isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B',
-                );
+                $units = ApiResult::trafficUnits($langName);
                 $vars['flowds_used_display'] = ApiResult::formatTraffic($usage['used_gib'], $units);
                 $vars['flowds_remaining_display'] = ApiResult::formatTraffic($usage['remaining_gib'], $units);
                 $vars['flowds_total_display'] = ApiResult::formatTraffic($usage['total_gib'], $units);
@@ -205,10 +201,8 @@ final class ClientAreaPresenter
                 }
                 usort($points, function ($a, $b) { return strcmp($a['day'], $b['day']); });
 
-                $unit = isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB';
-                $units = array($unit,
-                    isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
-                    isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B');
+                $units = ApiResult::trafficUnits($langName);
+                $unit = $units[3];
                 $displayDay = function ($day) use ($isRtl) {
                     return $isRtl ? SharedLibrary::jalali($day) : $day;
                 };
@@ -336,11 +330,7 @@ final class ClientAreaPresenter
                             ? SharedLibrary::jalali($date)
                             : (strtotime($date) !== false ? date('Y-m-d H:i', strtotime($date)) : $date)),
                         'gb'             => $gb !== null ? $gb : 0,
-                        'amount_display' => ApiResult::formatTraffic($gb, array(
-                            isset($lang['unit_gib']) ? $lang['unit_gib'] : 'GiB',
-                            isset($lang['unit_mib']) ? $lang['unit_mib'] : 'MiB',
-                            isset($lang['unit_bytes']) ? $lang['unit_bytes'] : 'B',
-                        )),
+                        'amount_display' => ApiResult::formatTraffic($gb, ApiResult::trafficUnits($langName)),
                         'applied'        => $applied,
                         'status_label'   => $applied === null ? '' : ($applied
                             ? (isset($lang['purchase_applied']) ? $lang['purchase_applied'] : 'Applied')

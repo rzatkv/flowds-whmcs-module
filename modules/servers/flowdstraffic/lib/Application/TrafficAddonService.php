@@ -236,9 +236,23 @@ final class TrafficAddonService
                 $gb = $amount * $resolved['qty'];
             }
         }
-        $gbText = $gb === null
-            ? '—'
-            : rtrim(rtrim(number_format($gb, 3, '.', ''), '0'), '.');
+        // Display via the one shared formatter (decimal auto-scale by
+        // 1000, number before unit): 3000 GB reads «3 ترابایت» / "3 TB".
+        $gbText = null;
+        if ($gb !== null) {
+            SharedLibrary::load();
+            if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Support\\TrafficFormat')) {
+                $gbText = \WHMCS\Module\Addon\Flowds\Support\TrafficFormat::formatGb(
+                    $gb, Translator::language($params)
+                );
+            }
+        }
+        if ($gbText === null) {
+            $gbText = $gb === null
+                ? '—'
+                : rtrim(rtrim(number_format($gb, 3, '.', ''), '0'), '.')
+                    . ' ' . Translator::translate($params, 'client_gigabytes');
+        }
 
         $status = $row && isset($row->status) ? strtolower((string) $row->status) : '';
         $statusKeys = [
@@ -313,8 +327,7 @@ final class TrafficAddonService
         $html .= '<div class="flowdstraffic-grid">';
         $html .= '<div class="flowdstraffic-stat">'
             . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_amount')) . '</div>'
-            . '<div class="flowdstraffic-amount"><span class="flowdstraffic-num">' . $escape($gbText) . '</span> '
-            . $escape(Translator::translate($params, 'client_gigabytes')) . '</div>'
+            . '<div class="flowdstraffic-amount">' . $escape($gbText) . '</div>'
             . '</div>';
         $html .= '<div class="flowdstraffic-stat flowdstraffic-stat-status">'
             . '<div class="flowdstraffic-label">' . $escape(Translator::translate($params, 'client_status')) . '</div>'

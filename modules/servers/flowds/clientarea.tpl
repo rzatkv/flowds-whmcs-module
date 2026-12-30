@@ -408,13 +408,26 @@
     renderPurchases();
 
 
-    function fmtTraffic(gib) {
-        var units = flowdsChartData.units || [flowdsChartData.unit || 'GiB', 'MiB', 'B'];
-        var v = Number(gib) || 0;
-        if (Math.abs(v) >= 1) { return (Math.round(v * 100) / 100) + ' ' + units[0]; }
-        var mib = v * 1024;
-        if (Math.abs(mib) >= 1) { return (Math.round(mib * 100) / 100) + ' ' + units[1]; }
-        return Math.round(v * 1073741824).toLocaleString('en-US') + ' ' + units[2];
+    /* Mirror of the shared PHP formatter (Support/TrafficFormat):
+       decimal auto-scale by 1000 over B/KB/MB/GB/TB/PB, number
+       before unit; RLM keeps Persian units number-first in RTL. */
+    function trafficUnits() {
+        var u = flowdsChartData.units;
+        return (u && u.length >= 6) ? u : ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+    }
+    function fmtTraffic(gb) {
+        var units = trafficUnits();
+        var v = Number(gb) || 0;
+        var idx = 3; /* GB */
+        while (Math.abs(v) >= 1000 && idx < 5) { v /= 1000; idx++; }
+        while (v !== 0 && Math.abs(v) < 1 && idx > 0) { v *= 1000; idx--; }
+        if (Math.abs(Math.round(v * 100) / 100) >= 1000 && idx < 5) {
+            v = Math.round(v * 100) / 100 / 1000; idx++;
+        }
+        var n = Math.round(v * 100) / 100;
+        var text = n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        var rlm = /[\u0600-\u06FF]/.test(units[idx]) ? '\u200F' : '';
+        return rlm + text + ' ' + units[idx];
     }
     var canvas = root.querySelector('#flowds-chart-canvas');
     var tooltip = root.querySelector('#flowds-chart-tooltip');
@@ -434,13 +447,14 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
 
-        // Pick ONE display unit for the whole axis (same rule as the
-        // cards): >= 1 GiB in GiB, below that MiB, below 1 MiB bytes.
-        var units = flowdsChartData.units || [flowdsChartData.unit || 'GiB', 'MiB', 'B'];
+        // Pick ONE display unit for the whole axis (same decimal
+        // ladder as the cards): scale the GB maximum by 1000 steps.
+        var units = trafficUnits();
         var rawMax = Math.max.apply(null, values.concat([0]));
-        var axisScale = 1, axisUnit = units[0];
-        if (rawMax > 0 && rawMax < 1 / 1024) { axisScale = 1073741824; axisUnit = units[2]; }
-        else if (rawMax < 1) { axisScale = 1024; axisUnit = units[1]; }
+        var axisIdx = 3, axisProbe = rawMax;
+        while (axisProbe >= 1000 && axisIdx < 5) { axisProbe /= 1000; axisIdx++; }
+        while (axisProbe > 0 && axisProbe < 1 && axisIdx > 0) { axisProbe *= 1000; axisIdx--; }
+        var axisScale = Math.pow(1000, 3 - axisIdx), axisUnit = units[axisIdx];
         // Nice ticks in display units: step of 1/2/2.5/5 x 10^n so the
         // labels read 0, 100, 200 ... instead of 102.4, 204.8, 409.6.
         var dispMax = rawMax * axisScale;
@@ -453,7 +467,8 @@
         var max = axisMaxDisp / axisScale;
         function fmtTick(v) {
             var t = Math.round(v * 100) / 100;
-            return (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit;
+            var rlm = /[\u0600-\u06FF]/.test(axisUnit) ? '\u200F' : '';
+            return rlm + (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit;
         }
         ctx.font = '11.5px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
         var padL = Math.ceil(ctx.measureText(fmtTick(axisMaxDisp)).width) + 16;

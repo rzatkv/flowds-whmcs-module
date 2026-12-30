@@ -94,22 +94,33 @@ final class ApiResult
 
 
     /**
-     * Traffic display from a GiB value: >=1 GiB in GiB, below that MiB,
-     * below 1 MiB exact bytes. $units = [gib, mib, bytes] labels.
+     * Traffic display from a GB value, via the one shared formatter
+     * (addon lib Support\TrafficFormat): decimal auto-scale by 1000
+     * over B/KB/MB/GB/TB/PB, number before unit in reading order.
+     * $units is the six labels [B, KB, MB, GB, TB, PB] (a legacy
+     * [GB, MB, B] list still works). Display only, never calculation.
      */
-    public static function formatTraffic($gib, array $units)
-    {        if ($gib === null || !is_numeric($gib)) {
+    public static function formatTraffic($gb, array $units)
+    {        SharedLibrary::load();
+        if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Support\\TrafficFormat')) {
+            return \WHMCS\Module\Addon\Flowds\Support\TrafficFormat::formatGbWithUnits($gb, $units);
+        }
+        // Addon lib missing: keep the value readable, never fatal.
+        if ($gb === null || !is_numeric($gb)) {
             return '—';
         }
-        $gib = (float) $gib;
-        if (abs($gib) >= 1) {
-            return self::formatNumber($gib) . ' ' . $units[0];
+        return self::formatNumber($gb) . ' ' . (isset($units[3]) ? $units[3] : 'GB');
+    }
+
+    /** Six unit labels [B, KB, MB, GB, TB, PB] for a module language. */
+    public static function trafficUnits($language)
+    {        SharedLibrary::load();
+        if (class_exists('WHMCS\\Module\\Addon\\Flowds\\Support\\TrafficFormat')) {
+            return \WHMCS\Module\Addon\Flowds\Support\TrafficFormat::units((string) $language);
         }
-        $mib = $gib * 1024;
-        if (abs($mib) >= 1) {
-            return self::formatNumber($mib) . ' ' . $units[1];
-        }
-        return number_format(round($gib * 1073741824), 0, '.', ',') . ' ' . $units[2];
+        return strtolower((string) $language) === 'english'
+            ? array('B', 'KB', 'MB', 'GB', 'TB', 'PB')
+            : array('بایت', 'کیلوبایت', 'مگابایت', 'گیگابایت', 'ترابایت', 'پتابایت');
     }
 
     /** Extract a plain list from the shapes list endpoints return. */
