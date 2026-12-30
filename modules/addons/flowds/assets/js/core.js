@@ -90,11 +90,14 @@
     }
     function fmtGb(value) {
         var p = fmtGbParts(value);
-        return p ? (isFa ? '\u200F' : '') + fmtNum(p.n) + ' <span class="fd-unit">' + p.unit + '</span>' : '—';
+        return p
+            ? '<span class="fd-traffic" dir="ltr">' + fmtNum(p.n)
+                + ' <span class="fd-unit">' + p.unit + '</span></span>'
+            : '—';
     }
     function fmtGbText(value) {
         var p = fmtGbParts(value);
-        return p ? (isFa ? '\u200F' : '') + fmtNum(p.n) + ' ' + p.unit : '—';
+        return p ? '\u2066' + fmtNum(p.n) + ' ' + p.unit + '\u2069' : '—';
     }
 
     var toastTimer = null;

@@ -426,8 +426,7 @@
         }
         var n = Math.round(v * 100) / 100;
         var text = n.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        var rlm = /[\u0600-\u06FF]/.test(units[idx]) ? '\u200F' : '';
-        return rlm + text + ' ' + units[idx];
+        return '\u2066' + text + ' ' + units[idx] + '\u2069';
     }
     var canvas = root.querySelector('#flowds-chart-canvas');
     var tooltip = root.querySelector('#flowds-chart-tooltip');
@@ -467,8 +466,7 @@
         var max = axisMaxDisp / axisScale;
         function fmtTick(v) {
             var t = Math.round(v * 100) / 100;
-            var rlm = /[\u0600-\u06FF]/.test(axisUnit) ? '\u200F' : '';
-            return rlm + (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit;
+            return '\u2066' + (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit + '\u2069';
         }
         ctx.font = '11.5px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
         var padL = Math.ceil(ctx.measureText(fmtTick(axisMaxDisp)).width) + 16;

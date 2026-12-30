@@ -79,8 +79,8 @@ final class TrafficFormat
             $number = '0';
         }
         $unit = $units[$index];
-        $prefix = preg_match('/\p{Arabic}/u', $unit) ? "\xE2\x80\x8F" : '';
-        return $prefix . $number . ' ' . $unit;
+        // LTR isolate: visually number first, then unit («20 ترابایت»).
+        return "\xE2\x81\xA6" . $number . ' ' . $unit . "\xE2\x81\xA9";
     }
 
     /** Complete a legacy [GB, MB, B] label list to the six-unit ladder. */

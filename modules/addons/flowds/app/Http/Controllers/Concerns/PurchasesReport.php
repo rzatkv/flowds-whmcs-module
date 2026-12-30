@@ -164,8 +164,27 @@ trait PurchasesReport
             ];
         }
 
+        // One real dataset for all three tabs: a purchase is listed
+        // only when its service exists in BOTH FlowDS and WHMCS and
+        // its customer is that WHMCS service's owner in tblclients.
+        // The FlowDS purchase customer field is an internal id, never
+        // a WHMCS userid, so it is never used for name/email.
+        $flowdsServices = [];
+        $api = $this->api();
+        list($apiServices) = $this->all($api, 'services');
+        foreach ((array) $apiServices as $svc) {
+            if (!is_array($svc)) {
+                continue;
+            }
+            $code = self::pick($svc, ['service_code', 'code']);
+            if ($code !== null && ctype_digit((string) $code)) {
+                $flowdsServices[(string) (int) $code] = self::label(
+                    self::pick($svc, ['server_name', 'name', 'hostname'])
+                );
+            }
+        }
+
         if ($filter !== 'not_applied') {
-            $api = $this->api();
             list($purchases, $error) = $this->all($api, 'purchases');
             if ($error !== null) {
                 $errors[] = $error;
@@ -204,9 +223,20 @@ trait PurchasesReport
                         $price = $priceByQueueKey[$key][0]['price'];
                     }
                 }
+                if ($serviceCode === null
+                    || !ctype_digit((string) $serviceCode)
+                    || !isset($flowdsServices[(string) (int) $serviceCode])
+                    || !isset($services[(string) (int) $serviceCode])) {
+                    continue; // Not in both FlowDS and WHMCS.
+                }
+                $serviceCode = (string) (int) $serviceCode;
                 $rows[] = $this->enrichPurchase([
                     'id' => self::pick($purchase, ['id']),
                     'source' => 'api',
+                    'server_name' => self::label(self::pick(
+                        $purchase,
+                        ['server_name']
+                    )) ?? $flowdsServices[$serviceCode],
                     'service_code' => $serviceCode,
                     'customer_code' => $customerCode,
                     'customer_name' => self::label(self::pick(
@@ -240,7 +270,13 @@ trait PurchasesReport
                 $created = self::pick($row, ['created_at', 'updated_at']);
                 $addonId = isset($row['hostingaddon_id'])
                     ? (string) (int) $row['hostingaddon_id'] : '';
+                $queueService = isset($row['serviceid'])
+                    ? (string) (int) $row['serviceid'] : '';
+                if (!isset($services[$queueService])) {
+                    continue; // Not a WHMCS service — never listed.
+                }
                 $rows[] = $this->enrichPurchase([
+                    'server_name' => $flowdsServices[$queueService] ?? null,
                     'id' => isset($row['id']) ? 'Q-' . $row['id'] : null,
                     'source' => 'queue',
                     'service_code' => isset($row['serviceid'])
@@ -261,6 +297,13 @@ trait PurchasesReport
                 ], $clients, $services);
             }
         }
+
+        // Same intersection as customers/services tabs: the WHMCS
+        // client must exist too.
+        $rows = array_values(array_filter($rows, static function ($row) use ($clients) {
+            return isset($clients[(string) $row['customer_code']]);
+        }));
+        $allValidRows = $rows;
 
         // Date / customer / service filters.
         $rows = array_values(array_filter($rows, static function ($row) use ($params) {
@@ -299,7 +342,7 @@ trait PurchasesReport
                 : $b['_ts'] <=> $a['_ts'];
         });
 
-        $options = $this->purchaseOptions($clients, $services);
+        $options = $this->purchaseOptions($allValidRows);
         foreach ($rows as $i => $row) {
             $rows[$i]['created_display'] = self::dateDisplay(
                 $row['created_at'],
@@ -312,50 +355,56 @@ trait PurchasesReport
 
     private function enrichPurchase(array $row, array $clients, array $services): array
     {
-        $customerCode = (string) ($row['customer_code'] ?? '');
         $serviceCode = (string) ($row['service_code'] ?? '');
-        if ($customerCode === '' && isset($services[$serviceCode])) {
-            $customerCode = $services[$serviceCode]['userid'];
-            $row['customer_code'] = $customerCode;
+        // Customer is always the WHMCS owner of the service; name and
+        // email always come from WHMCS, exactly like the other tabs.
+        $customerCode = isset($services[$serviceCode])
+            ? $services[$serviceCode]['userid'] : '';
+        $row['customer_code'] = $customerCode;
+        $row['customer_name'] = $clients[$customerCode]['name'] ?? null;
+        $row['customer_email'] = $clients[$customerCode]['email'] ?? null;
+        $serviceName = trim((string) ($row['server_name'] ?? ''));
+        if ($serviceName === '' && isset($services[$serviceCode])) {
+            $serviceName = $services[$serviceCode]['domain'];
         }
-        if (empty($row['customer_name']) && isset($clients[$customerCode])) {
-            $row['customer_name'] = $clients[$customerCode]['name'];
-        }
-        if (empty($row['customer_email']) && isset($clients[$customerCode])) {
-            $row['customer_email'] = $clients[$customerCode]['email'];
-        }
-        $row['service_label'] = isset($services[$serviceCode])
-            && $services[$serviceCode]['domain'] !== ''
-            ? $services[$serviceCode]['domain'] . ' (#' . $serviceCode . ')'
+        $row['service_label'] = $serviceName !== ''
+            ? $serviceName . ' (#' . $serviceCode . ')'
             : ($serviceCode !== '' ? '#' . $serviceCode : null);
+        unset($row['server_name']);
         return $row;
     }
 
-    /** Dropdown options: WHMCS customers and services. */
-    private function purchaseOptions(array $clients, array $services): array
+    /** Dropdown options from the same valid purchase rows. */
+    private function purchaseOptions(array $validRows): array
     {
-        $customerOptions = [];
-        foreach ($clients as $id => $client) {
-            $label = $client['name'] !== '' ? $client['name'] : ('#' . $id);
-            if ($client['email'] !== '') {
-                $label .= ' — ' . $client['email'];
+        $customers = [];
+        $services = [];
+        foreach ($validRows as $row) {
+            $cid = (string) $row['customer_code'];
+            if (!isset($customers[$cid])) {
+                $label = (string) ($row['customer_name'] ?? '');
+                if ($label === '') {
+                    $label = '#' . $cid;
+                }
+                if (!empty($row['customer_email'])) {
+                    $label .= ' — ' . $row['customer_email'];
+                }
+                $customers[$cid] = ['id' => $cid, 'label' => $label];
             }
-            $customerOptions[] = ['id' => $id, 'label' => $label];
+            $sid = (string) $row['service_code'];
+            if (!isset($services[$sid])) {
+                $services[$sid] = [
+                    'id' => $sid,
+                    'label' => (string) ($row['service_label'] ?? ('#' . $sid)),
+                    'customer_id' => $cid,
+                ];
+            }
         }
+        $customerOptions = array_values($customers);
         usort($customerOptions, static function ($a, $b) {
             return strcmp($a['label'], $b['label']);
         });
-        $serviceOptions = [];
-        foreach ($services as $id => $service) {
-            $label = $service['domain'] !== ''
-                ? $service['domain'] . ' (#' . $id . ')'
-                : '#' . $id;
-            $serviceOptions[] = [
-                'id' => $id,
-                'label' => $label,
-                'customer_id' => $service['userid'],
-            ];
-        }
+        $serviceOptions = array_values($services);
         usort($serviceOptions, static function ($a, $b) {
             return (int) $a['id'] <=> (int) $b['id'];
         });

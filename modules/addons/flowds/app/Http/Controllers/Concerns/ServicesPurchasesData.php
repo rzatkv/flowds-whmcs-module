@@ -72,7 +72,8 @@ trait ServicesPurchasesData
                 }
                 $itemName = self::label(self::pick(
                     $item,
-                    ['name', 'title', 'label', 'hostname']
+                    ['name', 'device_name', 'title', 'label', 'hostname',
+                        'nfsen_domain', 'nfsen_ip']
                 ));
                 foreach (['id', 'code', 'device_code', 'monitor_code'] as $key) {
                     $itemId = self::pick($item, [$key]);

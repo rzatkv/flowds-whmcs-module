@@ -192,7 +192,7 @@
                           esc(r.customer_email || '—') +
                           '</td>' +
                           '<td class="fd-num">' +
-                          esc(fmtGbText(r.gb)) +
+                          fmtGb(r.gb) +
                           '</td>' +
                           '<td class="fd-num">' +
                           fmtPrice(r.price) +
