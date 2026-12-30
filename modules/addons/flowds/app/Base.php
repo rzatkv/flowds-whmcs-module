@@ -108,15 +108,7 @@ final class Base
                 . '%3Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%236D5DF6%22%2F%3E%0A%'
                 . '3C%2Fsvg%3E'
                 . '" alt="FlowDS" style="display:block;width:96px;height:96px;'
-                . 'margin:0 auto 8px"></a>'
-                . '<div style="text-align:center;white-space:nowrap;'
-                . 'font-weight:600">Reza Karimi</div>'
-                . '<div style="text-align:center;font-size:12px;color:#666;'
-                . 'margin-top:4px;line-height:1.8">'
-                . ($fa
-                    ? 'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi'
-                    : 'Designed and developed with ❤️ by Reza Karimi')
-                . '</div></div>',
+                . 'margin:0 auto"></a></div>',
             'language' => 'farsi',
             'fields' => [
                 'base_url' => [
