@@ -5,7 +5,7 @@ if (!defined("WHMCS")) {
 }
 
 $_ADDONLANG = array(
-    'module_title' => 'مدیریت FlowDS',
+    'module_title' => 'مدیریت جریان ترافیک سرورهای اختصاصی',
 
     'tab_dashboard' => 'پیشخوان',
     'tab_customers' => 'مشتریان',

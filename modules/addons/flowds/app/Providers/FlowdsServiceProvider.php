@@ -66,13 +66,21 @@ final class FlowdsServiceProvider
             try {
                 $label = Base::menuLabel();
                 $json = json_encode($label, JSON_UNESCAPED_UNICODE);
+                $fa = 'مدیریت جریان ترافیک سرورهای اختصاصی';
+                $faJson = json_encode($fa, JSON_UNESCAPED_UNICODE);
                 return '<script>(function(){var label=' . $json . ';'
+                    . 'var fa=' . $faJson . ';'
                     . 'var links=document.querySelectorAll('
-                    . '\'a[href*="addonmodules.php?module=flowds"]\');'
+                    . '\'a[href*="module=flowds"]\');'
                     . 'links.forEach(function(a){'
-                    . 'if(a.textContent.trim()==="FlowDS"'
-                    . '||a.textContent.trim()==="مدیریت جریان ترافیک سرورهای اختصاصی"){'
-                    . 'a.textContent=label;}});})();</script>';
+                    . 'var text=a.textContent.trim();'
+                    . 'if(text==="FlowDS"||text===fa){a.textContent=label;return;}'
+                    . 'if(text.length<=40&&(text.indexOf("FlowDS")>-1'
+                    . '||text.indexOf(fa)>-1)){'
+                    . 'a.childNodes.forEach(function(n){'
+                    . 'if(n.nodeType===3){'
+                    . 'n.textContent=n.textContent.replace("FlowDS",label)'
+                    . '.replace(fa,label);}});}});})();</script>';
             } catch (\Throwable $e) {
                 return '';
             }
