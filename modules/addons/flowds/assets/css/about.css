@@ -165,3 +165,8 @@
     line-height: 2;
     color: var(--fd-muted);
 }
+.flowds-admin .fd-about-logo a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}

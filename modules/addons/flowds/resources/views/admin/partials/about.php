@@ -50,7 +50,7 @@ $fdAboutCards = [
 <section class="fd-panel<?= $initialTab === 'about' ? ' fd-active' : '' ?>" data-panel="about">
   <div class="fd-about">
     <div class="fd-about-hero">
-      <div class="fd-about-logo"><?= $logo ?></div>
+      <div class="fd-about-logo"><a href="mailto:rzatkv@icloud.com" title="rzatkv@icloud.com"><?= $logo ?></a></div>
       <h3 class="fd-about-name">FlowDS</h3>
       <p class="fd-about-tagline"><?= $e($L(
           'about_tagline',
