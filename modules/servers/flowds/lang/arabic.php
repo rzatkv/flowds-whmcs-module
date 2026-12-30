@@ -1,0 +1,60 @@
+<?php
+/**
+ * FlowDS server module — Arabic language strings (client area).
+ */
+
+if (!defined('WHMCS')) {
+    die('لا يمكن الوصول إلى هذا الملف مباشرة');
+}
+
+$_FLOWDSLANG = array(
+    'title' => 'استخدام حركة البيانات',
+    'tab_overview' => 'نظرة عامة',
+    'tab_chart' => 'رسم بياني للاستخدام',
+    'tab_purchases' => 'مشتريات حركة البيانات',
+    'tab_detail' => 'تفاصيل الاستخدام',
+    'used' => 'المستخدم',
+    'remaining' => 'المتبقي',
+    'total' => 'الإجمالي',
+    'percent_used' => 'مستخدم',
+    'status' => 'الحالة',
+    'status_active' => 'نشط',
+    'status_blocked' => 'محظور',
+    'status_limited' => 'محدود',
+    'status_ended' => 'منتهٍ',
+    'status_unknown' => 'غير معروف',
+    'period' => 'الفترة الحالية',
+    'period_start' => 'بداية الفترة',
+    'period_end' => 'نهاية الفترة',
+    'unit_b' => 'بايت',
+    'unit_kb' => 'كيلوبايت',
+    'unit_mb' => 'ميغابايت',
+    'unit_gb' => 'غيغابايت',
+    'unit_tb' => 'تيرابايت',
+    'unit_pb' => 'بيتابايت',
+    'unit_gib' => 'غيغابايت',
+    'unit_mib' => 'ميغابايت',
+    'unit_bytes' => 'بايت',
+    'chart_title' => 'رسم بياني للاستخدام',
+    'chart_empty' => 'لا تتوفر بيانات استخدام لهذه الفترة بعد.',
+    'purchases_empty' => 'لم تشترِ أي حركة بيانات إضافية بعد.',
+    'detail_empty' => 'لا تتوفر تفاصيل استخدام يومية بعد.',
+    'col_date' => 'التاريخ',
+    'col_usage' => 'الاستخدام',
+    'col_amount' => 'المقدار',
+    'col_status' => 'الحالة',
+    'purchase_applied' => 'مُطبق',
+    'purchase_pending' => 'قيد الانتظار',
+    'error_unavailable' => 'معلومات حركة البيانات غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.',
+    'range_daily' => 'يومي',
+    'range_weekly' => 'أسبوعي',
+    'range_monthly' => 'شهري',
+    'range_yearly' => 'سنوي',
+    'range_label' => 'نطاق الاستخدام',
+    'pager_prev' => 'السابق',
+    'pager_next' => 'التالي',
+    'pager_per_page' => 'الصفوف في الصفحة',
+    'pager_all' => 'الكل',
+    'pager_showing' => 'عرض {from} إلى {to} من {total}',
+    'sync_usage' => 'مزامنة الاستخدام',
+);

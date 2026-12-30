@@ -1,0 +1,60 @@
+<?php
+/**
+ * FlowDS server module — Turkish language strings (client area).
+ */
+
+if (!defined('WHMCS')) {
+    die('Bu dosyaya doğrudan erişilemez');
+}
+
+$_FLOWDSLANG = array(
+    'title' => 'Trafik Kullanımı',
+    'tab_overview' => 'Genel Bakış',
+    'tab_chart' => 'Kullanım Grafiği',
+    'tab_purchases' => 'Trafik Satın Almaları',
+    'tab_detail' => 'Kullanım Ayrıntısı',
+    'used' => 'Kullanılan',
+    'remaining' => 'Kalan',
+    'total' => 'Toplam',
+    'percent_used' => 'kullanıldı',
+    'status' => 'Durum',
+    'status_active' => 'Aktif',
+    'status_blocked' => 'Engellendi',
+    'status_limited' => 'Sınırlı',
+    'status_ended' => 'Sona Erdi',
+    'status_unknown' => 'Bilinmiyor',
+    'period' => 'Geçerli Dönem',
+    'period_start' => 'Dönem Başlangıcı',
+    'period_end' => 'Dönem Bitişi',
+    'unit_b' => 'bayt',
+    'unit_kb' => 'kilobayt',
+    'unit_mb' => 'megabayt',
+    'unit_gb' => 'gigabayt',
+    'unit_tb' => 'terabayt',
+    'unit_pb' => 'petabayt',
+    'unit_gib' => 'gigabayt',
+    'unit_mib' => 'megabayt',
+    'unit_bytes' => 'bayt',
+    'chart_title' => 'Kullanım Grafiği',
+    'chart_empty' => 'Bu dönem için henüz kullanım verisi yok.',
+    'purchases_empty' => 'Henüz ek trafik satın almadınız.',
+    'detail_empty' => 'Henüz günlük kullanım ayrıntısı yok.',
+    'col_date' => 'Tarih',
+    'col_usage' => 'Kullanım',
+    'col_amount' => 'Miktar',
+    'col_status' => 'Durum',
+    'purchase_applied' => 'Uygulandı',
+    'purchase_pending' => 'Bekliyor',
+    'error_unavailable' => 'Trafik bilgisi geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.',
+    'range_daily' => 'Günlük',
+    'range_weekly' => 'Haftalık',
+    'range_monthly' => 'Aylık',
+    'range_yearly' => 'Yıllık',
+    'range_label' => 'Kullanım aralığı',
+    'pager_prev' => 'Önceki',
+    'pager_next' => 'Sonraki',
+    'pager_per_page' => 'Sayfa başına satır',
+    'pager_all' => 'Tümü',
+    'pager_showing' => '{total} kayıttan {from}–{to} arası gösteriliyor',
+    'sync_usage' => 'Kullanımı Senkronize Et',
+);

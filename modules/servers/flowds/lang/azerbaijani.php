@@ -1,0 +1,60 @@
+<?php
+/**
+ * FlowDS server module — Azerbaijani language strings (client area).
+ */
+
+if (!defined('WHMCS')) {
+    die('Bu fayla birbaşa giriş mümkün deyil');
+}
+
+$_FLOWDSLANG = array(
+    'title' => 'Trafik İstifadəsi',
+    'tab_overview' => 'Ümumi Baxış',
+    'tab_chart' => 'İstifadə Qrafiki',
+    'tab_purchases' => 'Trafik Alışları',
+    'tab_detail' => 'İstifadə Təfərrüatı',
+    'used' => 'İstifadə olunub',
+    'remaining' => 'Qalan',
+    'total' => 'Cəmi',
+    'percent_used' => 'istifadə olunub',
+    'status' => 'Status',
+    'status_active' => 'Aktiv',
+    'status_blocked' => 'Bloklanıb',
+    'status_limited' => 'Məhdudlaşdırılıb',
+    'status_ended' => 'Bitib',
+    'status_unknown' => 'Naməlum',
+    'period' => 'Cari Dövr',
+    'period_start' => 'Dövrün Başlanğıcı',
+    'period_end' => 'Dövrün Sonu',
+    'unit_b' => 'bayt',
+    'unit_kb' => 'kilobayt',
+    'unit_mb' => 'meqabayt',
+    'unit_gb' => 'giqabayt',
+    'unit_tb' => 'terabayt',
+    'unit_pb' => 'petabayt',
+    'unit_gib' => 'giqabayt',
+    'unit_mib' => 'meqabayt',
+    'unit_bytes' => 'bayt',
+    'chart_title' => 'İstifadə Qrafiki',
+    'chart_empty' => 'Bu dövr üçün hələ istifadə məlumatı yoxdur.',
+    'purchases_empty' => 'Hələ əlavə trafik almamısınız.',
+    'detail_empty' => 'Hələ gündəlik istifadə təfərrüatı yoxdur.',
+    'col_date' => 'Tarix',
+    'col_usage' => 'İstifadə',
+    'col_amount' => 'Miqdar',
+    'col_status' => 'Status',
+    'purchase_applied' => 'Tətbiq edilib',
+    'purchase_pending' => 'Gözləyir',
+    'error_unavailable' => 'Trafik məlumatı müvəqqəti əlçatan deyil. Zəhmət olmasa sonra yenidən cəhd edin.',
+    'range_daily' => 'Gündəlik',
+    'range_weekly' => 'Həftəlik',
+    'range_monthly' => 'Aylıq',
+    'range_yearly' => 'İllik',
+    'range_label' => 'İstifadə aralığı',
+    'pager_prev' => 'Əvvəlki',
+    'pager_next' => 'Növbəti',
+    'pager_per_page' => 'Səhifə başına sətir',
+    'pager_all' => 'Hamısı',
+    'pager_showing' => '{total} qeyddən {from}–{to} arası göstərilir',
+    'sync_usage' => 'İstifadəni Sinxronlaşdır',
+);

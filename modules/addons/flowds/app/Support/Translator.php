@@ -33,7 +33,8 @@ final class Translator
     public function __construct($vars, string $language)
     {
         $this->vars = is_array($vars) ? $vars : [];
-        $this->language = $language === 'english' ? 'english' : 'farsi';
+        $this->language = in_array($language, Config::LANGUAGES, true)
+            ? $language : 'english';
         $this->strings = null;
     }
 
@@ -138,7 +139,7 @@ final class Translator
         $language = $this->language;
         $vars = $this->vars;
         $lang = [];
-        $file = Config::basePath() . '/lang/' . ($language === 'english' ? 'english' : 'farsi') . '.php';
+        $file = Config::basePath() . '/lang/' . $language . '.php';
         if (is_file($file)) {
             $loader = static function ($path) {
                 $_ADDONLANG = [];

@@ -1,0 +1,60 @@
+<?php
+/**
+ * FlowDS server module — Hebrew language strings (client area).
+ */
+
+if (!defined('WHMCS')) {
+    die('לא ניתן לגשת לקובץ זה ישירות');
+}
+
+$_FLOWDSLANG = array(
+    'title' => 'שימוש בתעבורה',
+    'tab_overview' => 'סקירה',
+    'tab_chart' => 'גרף שימוש',
+    'tab_purchases' => 'רכישות תעבורה',
+    'tab_detail' => 'פירוט שימוש',
+    'used' => 'בשימוש',
+    'remaining' => 'נותר',
+    'total' => 'סך הכול',
+    'percent_used' => 'בשימוש',
+    'status' => 'מצב',
+    'status_active' => 'פעיל',
+    'status_blocked' => 'חסום',
+    'status_limited' => 'מוגבל',
+    'status_ended' => 'הסתיים',
+    'status_unknown' => 'לא ידוע',
+    'period' => 'תקופה נוכחית',
+    'period_start' => 'תחילת התקופה',
+    'period_end' => 'סיום התקופה',
+    'unit_b' => 'בייט',
+    'unit_kb' => 'קילובייט',
+    'unit_mb' => 'מגה־בייט',
+    'unit_gb' => 'גיגה־בייט',
+    'unit_tb' => 'טרה־בייט',
+    'unit_pb' => 'פטה־בייט',
+    'unit_gib' => 'גיגה־בייט',
+    'unit_mib' => 'מגה־בייט',
+    'unit_bytes' => 'בייט',
+    'chart_title' => 'גרף שימוש',
+    'chart_empty' => 'עדיין אין נתוני שימוש זמינים לתקופה זו.',
+    'purchases_empty' => 'עדיין לא רכשת תעבורה נוספת.',
+    'detail_empty' => 'עדיין אין פירוט שימוש יומי זמין.',
+    'col_date' => 'תאריך',
+    'col_usage' => 'שימוש',
+    'col_amount' => 'כמות',
+    'col_status' => 'מצב',
+    'purchase_applied' => 'הוחל',
+    'purchase_pending' => 'ממתין',
+    'error_unavailable' => 'מידע התעבורה אינו זמין זמנית. נסה שוב מאוחר יותר.',
+    'range_daily' => 'יומי',
+    'range_weekly' => 'שבועי',
+    'range_monthly' => 'חודשי',
+    'range_yearly' => 'שנתי',
+    'range_label' => 'טווח שימוש',
+    'pager_prev' => 'הקודם',
+    'pager_next' => 'הבא',
+    'pager_per_page' => 'שורות בעמוד',
+    'pager_all' => 'הכול',
+    'pager_showing' => 'מציג {from} עד {to} מתוך {total}',
+    'sync_usage' => 'סנכרון שימוש',
+);

@@ -20,7 +20,7 @@ final class ClientAreaPresenter
     /** @return array WHMCS client-area output (template + variables). */
     public static function present(array $params)
     {        list($lang, $langName) = Translator::load($params);
-        $isRtl = ($langName === 'farsi');
+        $isRtl = in_array($langName, ['farsi', 'arabic', 'hebrew'], true);
         $code = (string) (isset($params['serviceid']) ? (int) $params['serviceid'] : 0);
 
         $vars = array(

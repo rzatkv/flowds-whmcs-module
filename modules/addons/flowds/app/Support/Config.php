@@ -86,15 +86,38 @@ final class Config
     }
 
 
-    /** Normalize a WHMCS language name: Persian -> farsi, else english. */
+    /** WHMCS languages the module ships translations for. */
+    public const LANGUAGES = [
+        'arabic', 'azerbaijani', 'catalan', 'chinese', 'croatian',
+        'czech', 'danish', 'dutch', 'english', 'estonian', 'farsi',
+        'french', 'german', 'hebrew', 'hungarian', 'italian',
+        'macedonian', 'norwegian', 'portuguese-br', 'portuguese-pt',
+        'romanian', 'russian', 'spanish', 'swedish', 'turkish',
+        'ukranian',
+    ];
+
+    /** Normalize a WHMCS language name to a shipped translation. */
     private static function normalize($language): ?string
     {
         $language = strtolower(trim((string) $language));
         if ($language === '') {
             return null;
         }
-        return in_array($language, ['farsi', 'persian', 'fa'], true)
-            ? 'farsi' : 'english';
+        $aliases = [
+            'persian' => 'farsi', 'fa' => 'farsi',
+            'portugues' => 'portuguese-pt',
+            'portugues-br' => 'portuguese-br',
+            'portuguese' => 'portuguese-pt',
+            'ukrainian' => 'ukranian',
+        ];
+        $language = $aliases[$language] ?? $language;
+        return in_array($language, self::LANGUAGES, true)
+            ? $language : 'english';
+    }
+
+    public static function isRtl(string $language): bool
+    {
+        return in_array($language, ['farsi', 'arabic', 'hebrew'], true);
     }
 
     /** Language of the WHMCS admin viewing the module. */
@@ -173,7 +196,7 @@ final class Config
     /** Text direction for the configured language: farsi RTL, english LTR. */
     public static function direction(string $language): string
     {
-        return $language === 'farsi' ? 'rtl' : 'ltr';
+        return self::isRtl($language) ? 'rtl' : 'ltr';
     }
 }
 
