@@ -17,6 +17,18 @@ $_ADDONLANG = array(
     'about_body' => 'FlowDS is a dedicated-server traffic management panel. This WHMCS module connects WHMCS to ' .
         'FlowDS: live dashboard, customers, services, traffic purchases and product field setup, in Persian and ' .
         'English.',
+    'about_tagline' => 'Dedicated-server traffic management, connected to WHMCS',
+    'about_card1_title' => 'Live Traffic Monitoring',
+    'about_card1_body' => 'Dedicated-server traffic is measured exactly, byte by byte, ' .
+        'with no rounding, and shown live in WHMCS.',
+    'about_card2_title' => 'Always Counting',
+    'about_card2_body' => 'Usage keeps accumulating safely in the database, so a gap or ' .
+        'a deleted raw file never loses a customer counter.',
+    'about_card3_title' => 'Full WHMCS Integration',
+    'about_card3_body' => 'Dashboard, customers, services, traffic purchases, alerts and ' .
+        'product setup, in Persian and English.',
+    'about_foot' => 'Made for exact traffic accounting: every byte counted, every ' .
+        'customer counter safe.',
     'tab_help' => 'Help',
 
     'card_active_services' => 'Active Services',
