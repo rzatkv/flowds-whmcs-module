@@ -71,13 +71,12 @@ final class Base
     {
         $fa = self::adminLanguage() === 'farsi';
         return [
-            'name' => 'FlowDS',
+            'name' => $fa ? 'مدیریت جریان ترافیک سرورهای اختصاصی' : 'FlowDS',
             'description' => $fa
-                ? 'اتصال FlowDS به WHMCS برای محاسبه، پایش و فروش ترافیک سرورهای '
-                    . 'اختصاصی و کولوکیشن؛ با داشبورد زنده، مدیریت مشتریان و سرویس‌ها، '
-                    . 'صف خرید ترافیک و ساخت خودکار فیلدهای محصول.'
-                : 'FlowDS traffic management integration for WHMCS: live dashboard, '
-                    . 'customers, services, purchase queue and product field setup.',
+                ? 'با استفاده از این ماژول قادر به محاسبه، پایش و فروش ترافیک '
+                    . 'سرورهای اختصاصی و کولوکیشن خواهید بود.'
+                : 'With this module you can calculate, monitor and sell traffic '
+                    . 'for dedicated servers and colocation.',
             'version' => Version::CURRENT,
             'author' => '<div style="text-align:center">'
                 . '<a href="mailto:rzatkv@icloud.com" title="rzatkv@icloud.com">'
@@ -107,7 +106,7 @@ final class Base
                 . 'Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%227%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20'
                 . '%3Ccircle%20cx%3D%2292%22%20cy%3D%2242%22%20r%3D%223%22%20fill%3D%22%236D5DF6%22%2F%3E%0A%'
                 . '3C%2Fsvg%3E'
-                . '" alt="FlowDS" style="display:block;width:96px;height:96px;'
+                . '" alt="FlowDS" style="display:block;width:48px;height:48px;'
                 . 'margin:0 auto"></a></div>',
             'language' => 'farsi',
             'fields' => [
