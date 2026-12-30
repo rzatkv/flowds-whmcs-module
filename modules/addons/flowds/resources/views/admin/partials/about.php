@@ -83,10 +83,5 @@ $fdAboutCards = [
         'Made for exact traffic accounting: every byte counted, every customer counter safe.',
         'ساخته شده برای حساب‌وکتاب دقیق ترافیک: هر بایت شمرده می‌شود و شمارنده هر مشتری امن است.'
     )) ?></p>
-    <p class="fd-about-credit"><?= $e($L(
-        'about_credit',
-        'Designed and developed with ❤️ by Reza Karimi',
-        'طراحی و برنامه‌نویسی شده با ❤️ توسط Reza Karimi'
-    )) ?></p>
   </div>
 </section>
