@@ -1,10 +1,12 @@
 /* FlowDS WHMCS addon — About tab. Centered hero, logo, feature cards. */
 
 .flowds-admin .fd-about {
-    max-width: 880px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
     text-align: center;
     padding: 8px 0 4px;
+    box-sizing: border-box;
 }
 .flowds-admin .fd-about-hero {
     position: relative;
@@ -159,4 +161,42 @@
     display: block;
     width: 100%;
     height: 100%;
+}
+
+/* Responsive: full-width like other tabs, no overflow anywhere. */
+.flowds-admin .fd-about-hero,
+.flowds-admin .fd-about-grid,
+.flowds-admin .fd-about-card {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.flowds-admin .fd-about-name,
+.flowds-admin .fd-about-tagline,
+.flowds-admin .fd-about-credit,
+.flowds-admin .fd-about-card h4,
+.flowds-admin .fd-about-card p,
+.flowds-admin .fd-about-foot {
+    overflow-wrap: break-word;
+}
+@media (max-width: 900px) {
+    .flowds-admin .fd-about-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .flowds-admin .fd-about-hero {
+        padding: 36px 22px 30px;
+    }
+}
+@media (max-width: 560px) {
+    .flowds-admin .fd-about-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .flowds-admin .fd-about-card {
+        padding: 20px 16px;
+    }
+    .flowds-admin .fd-about-tagline,
+    .flowds-admin .fd-about-credit {
+        font-size: 14px;
+    }
 }
