@@ -19,12 +19,64 @@ use WHMCS\Module\Addon\Flowds\Support\Version;
 
 final class Base
 {
+    /**
+     * Language of the WHMCS admin viewing the module list, so the
+     * module name/description follow each admin's own WHMCS language:
+     * session language first, then the admin record, then the WHMCS
+     * default language. Persian admins get Persian, others English.
+     */
+    private static function adminLanguage(): string
+    {
+        $candidates = [];
+        if (!empty($_SESSION['adminlang'])) {
+            $candidates[] = (string) $_SESSION['adminlang'];
+        }
+        if (!empty($_SESSION['adminid'])) {
+            try {
+                if (class_exists('\WHMCS\Database\Capsule')) {
+                    $language = \WHMCS\Database\Capsule::table('tbladmins')
+                        ->where('id', (int) $_SESSION['adminid'])
+                        ->value('language');
+                    if ($language) {
+                        $candidates[] = (string) $language;
+                    }
+                }
+            } catch (\Throwable $e) {
+                // Fall through to the WHMCS default language.
+            }
+        }
+        try {
+            if (class_exists('\WHMCS\Config\Setting')) {
+                $language = \WHMCS\Config\Setting::getValue('Language');
+                if ($language) {
+                    $candidates[] = (string) $language;
+                }
+            }
+        } catch (\Throwable $e) {
+            // Fall through to the module default below.
+        }
+        foreach ($candidates as $candidate) {
+            $candidate = strtolower(trim($candidate));
+            if ($candidate === 'farsi' || $candidate === 'persian' || $candidate === 'fa') {
+                return 'farsi';
+            }
+            if ($candidate !== '') {
+                return 'english';
+            }
+        }
+        return 'farsi';
+    }
+
     public static function config(): array
     {
+        $fa = self::adminLanguage() === 'farsi';
         return [
             'name' => 'FlowDS',
-            'description' => 'FlowDS traffic management integration for WHMCS: live dashboard, '
-                . 'customers, services, purchase queue and product field setup.',
+            'description' => $fa
+                ? 'یکپارچه‌سازی مدیریت ترافیک FlowDS با WHMCS: داشبورد زنده، مشتریان، '
+                    . 'سرویس‌ها، صف خرید ترافیک و ساخت فیلدهای محصول.'
+                : 'FlowDS traffic management integration for WHMCS: live dashboard, '
+                    . 'customers, services, purchase queue and product field setup.',
             'version' => Version::CURRENT,
             'author' => '<img src="'
                 . 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20view'
@@ -57,33 +109,42 @@ final class Base
             'language' => 'farsi',
             'fields' => [
                 'base_url' => [
-                    'FriendlyName' => 'FlowDS API Base URL',
+                    'FriendlyName' => $fa ? 'آدرس پایه API فلو دی‌اس' : 'FlowDS API Base URL',
                     'Type' => 'text',
                     'Size' => '60',
                     'Default' => '',
-                    'Description' => 'Base URL of your FlowDS panel web service, including /api/v1/ (for example ' .
-                        'https://panel.example.com/api/v1/).',
+                    'Description' => $fa
+                        ? 'آدرس پایه وب‌سرویس پنل FlowDS همراه با /api/v1/ '
+                            . '(مثلاً https://panel.example.com/api/v1/).'
+                        : 'Base URL of your FlowDS panel web service, including /api/v1/ '
+                            . '(for example https://panel.example.com/api/v1/).',
                 ],
                 'api_key' => [
-                    'FriendlyName' => 'FlowDS API Key',
+                    'FriendlyName' => $fa ? 'کلید API فلو دی‌اس' : 'FlowDS API Key',
                     'Type' => 'password',
                     'Size' => '60',
                     'Default' => '',
-                    'Description' => 'Bearer API key of the FlowDS web service. Never shown in the panel.',
+                    'Description' => $fa
+                        ? 'کلید API وب‌سرویس FlowDS. هرگز در پنل نمایش داده نمی‌شود.'
+                        : 'Bearer API key of the FlowDS web service. Never shown in the panel.',
                 ],
                 'refresh_minutes' => [
-                    'FriendlyName' => 'Admin Refresh Interval (minutes)',
+                    'FriendlyName' => $fa ? 'بازه به‌روزرسانی ادمین (دقیقه)' : 'Admin Refresh Interval (minutes)',
                     'Type' => 'text',
                     'Size' => '10',
                     'Default' => '2',
-                    'Description' => 'How often the admin tabs refresh themselves via Ajax.',
+                    'Description' => $fa
+                        ? 'تب‌های ادمین هر چند دقیقه یک‌بار خودشان به‌روز شوند.'
+                        : 'How often the admin tabs refresh themselves via Ajax.',
                 ],
                 'language' => [
-                    'FriendlyName' => 'Module Language',
+                    'FriendlyName' => $fa ? 'زبان ماژول' : 'Module Language',
                     'Type' => 'dropdown',
                     'Options' => 'farsi,english',
                     'Default' => 'farsi',
-                    'Description' => 'Language of the FlowDS admin panel and client area.',
+                    'Description' => $fa
+                        ? 'زبان پنل ادمین و ناحیه کاربری FlowDS.'
+                        : 'Language of the FlowDS admin panel and client area.',
                 ],
             ],
         ];
