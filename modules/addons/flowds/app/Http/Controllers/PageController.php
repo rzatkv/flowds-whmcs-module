@@ -52,7 +52,7 @@ final class PageController
         $version = Version::CURRENT; // code version, not the stale installed-version var
         $token = function_exists('generate_token') ? (string) generate_token('plain', 'WHMCS.admin.default') : '';
         $initialTab = isset($_GET['tab']) ? (string) $_GET['tab'] : 'dashboard';
-        if (!in_array($initialTab, ['dashboard', 'customers', 'services', 'settings', 'purchases', 'help', 'about'],
+        if (!in_array($initialTab, ['dashboard', 'customers', 'services', 'purchases', 'settings', 'help', 'about'],
             true)) {
             $initialTab = 'dashboard';
         }
@@ -63,11 +63,11 @@ final class PageController
         };
 
         $tabs = [
-            'dashboard' => $L('tab_dashboard', 'Dashboard', 'داشبورد'),
+            'dashboard' => $L('tab_dashboard', 'Dashboard', 'پیشخوان'),
             'customers' => $L('tab_customers', 'Customers', 'مشتریان'),
             'services' => $L('tab_services', 'Services', 'سرویس‌ها'),
-            'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'purchases' => $L('tab_purchases', 'Purchases', 'خریدها'),
+            'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'help' => $L('tab_help', 'Help', 'راهنما'),
             'about' => $L('tab_about', 'About Us', 'درباره ما'),
         ];
@@ -132,11 +132,11 @@ final class PageController
             return $translator->get($key, $en, $fa);
         };
         $tabs = [
-            'dashboard' => $L('tab_dashboard', 'Dashboard', 'داشبورد'),
+            'dashboard' => $L('tab_dashboard', 'Dashboard', 'پیشخوان'),
             'customers' => $L('tab_customers', 'Customers', 'مشتریان'),
             'services' => $L('tab_services', 'Services', 'سرویس‌ها'),
-            'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'purchases' => $L('tab_purchases', 'Purchases', 'خریدها'),
+            'settings' => $L('tab_settings', 'Settings', 'تنظیمات'),
             'help' => $L('tab_help', 'Help', 'راهنما'),
             'about' => $L('tab_about', 'About Us', 'درباره ما'),
         ];
