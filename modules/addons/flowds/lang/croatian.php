@@ -244,4 +244,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Sve',
     'pager_showing' => 'Prikazano {from}–{to} od {total}',
     'total' => 'Ukupno',
+
+    'export_excel' => 'Izvoz u Excel',
+    'export_pdf' => 'Izvoz u PDF',
+    'filter_date_from' => 'Od datuma',
+    'filter_date_to' => 'Do datuma',
+    'filter_customer' => 'Kupac',
+    'filter_service' => 'Usluga',
+    'filter_all_customers' => 'Svi kupci',
+    'filter_all_services' => 'Sve usluge',
+    'filter_apply' => 'Primijeni filtar',
+    'filter_clear' => 'Očisti',
+    'col_email' => 'E-pošta kupca',
+    'col_price' => 'Iznos',
+    'col_purchase_datetime' => 'Datum i vrijeme kupnje prometa',
+    'col_traffic_amount' => 'Količina kupljenog prometa',
+    'report_title' => 'Izvješće o kupnjama prometa',
+    'report_generated' => 'Datum izrade izvješća',
+    'report_period' => 'Razdoblje izvješća',
+    'report_total_rows' => 'Broj kupnji',
+    'report_total_traffic' => 'Ukupno kupljenog prometa',
+    'report_total_amount' => 'Ukupan iznos',
+    'help_purchases_title' => 'Kartica Kupnje: filtri i izvoz u Excel i PDF',
+    'help_purchases_body' => 'Na kartici Kupnje kupnje prometa možete filtrirati prema početnom i završnom datumu u ' .
+        'džalalijskom kalendaru te prema kupcu i usluzi s padajućih popisa. Primijenite filtar da suzite popis ili ' .
+        'ga očistite da ponovno prikažete sve. Izvozi u Excel i PDF sadrže ime i e-poštu kupca, uslugu, datum i ' .
+        'vrijeme kupnje prometa, količinu kupljenog prometa i iznos. Izvoz slijedi odabrane filtre i trenutni jezik ' .
+        'modula. Izvozi na perzijskom i arapskom su zdesna nalijevo i s perzijskim fontom; svi ostali jezici su ' .
+        'slijeva nadesno.',
+    'help_language_title' => 'Jezik i smjer prikaza',
+    'help_language_body' => 'Unutar modula nema postavke jezika. U administratorskom području jezik dolazi iz jezika ' .
+        'WHMCS administratora, a u području klijenta iz jezika klijenta. Prijevodi za sve WHMCS jezike isporučuju se ' .
+        'kao datoteke u mapi lang/ modula. Perzijski, arapski i hebrejski prikazuju se zdesna nalijevo; ostali ' .
+        'jezici slijeva nadesno. Izvozi u Excel i PDF slijede trenutni jezik.',
+    'page_title' => 'Upravljanje FlowDS-om',
+    'filter_sort' => 'Sortiranje',
+    'col_id' => 'ID',
+    'language_name' => 'Hrvatski',
+    'settings_language' => 'Jezik modula',
 );

@@ -278,4 +278,44 @@ $_ADDONLANG = array(
     'pager_all' => 'Alle',
     'pager_showing' => '{from}–{to} von {total} werden angezeigt',
     'total' => 'Gesamt',
+
+    'export_excel' => 'Nach Excel exportieren',
+    'export_pdf' => 'Nach PDF exportieren',
+    'filter_date_from' => 'Von Datum',
+    'filter_date_to' => 'Bis Datum',
+    'filter_customer' => 'Kunde',
+    'filter_service' => 'Dienst',
+    'filter_all_customers' => 'Alle Kunden',
+    'filter_all_services' => 'Alle Dienste',
+    'filter_apply' => 'Filter anwenden',
+    'filter_clear' => 'Löschen',
+    'col_email' => 'E-Mail des Kunden',
+    'col_price' => 'Betrag',
+    'col_purchase_datetime' => 'Datum und Uhrzeit des Traffic-Kaufs',
+    'col_traffic_amount' => 'Gekaufte Traffic-Menge',
+    'report_title' => 'Bericht über Traffic-Käufe',
+    'report_generated' => 'Erstellungsdatum des Berichts',
+    'report_period' => 'Berichtszeitraum',
+    'report_total_rows' => 'Anzahl der Käufe',
+    'report_total_traffic' => 'Gesamter gekaufter Traffic',
+    'report_total_amount' => 'Gesamtbetrag',
+    'help_purchases_title' => 'Registerkarte Käufe: Filter und Excel-/PDF-Export',
+    'help_purchases_body' => 'Auf der Registerkarte Käufe können Sie Traffic-Käufe nach einem Start- und Enddatum im ' .
+        'Dschalali-Kalender sowie über die Dropdown-Listen nach Kunde und Dienst filtern. Wenden Sie den Filter an, ' .
+        'um die Liste einzugrenzen, oder löschen Sie ihn, um wieder alles anzuzeigen. Die Excel- und PDF-Exporte ' .
+        'enthalten Name und E-Mail des Kunden, den Dienst, Datum und Uhrzeit des Traffic-Kaufs, die gekaufte ' .
+        'Traffic-Menge und den Betrag. Der Export folgt den von Ihnen gewählten Filtern und der aktuellen Sprache ' .
+        'des Moduls. Exporte auf Persisch und Arabisch sind von rechts nach links und mit persischer Schrift; alle ' .
+        'anderen Sprachen sind von links nach rechts.',
+    'help_language_title' => 'Sprache und Anzeigerichtung',
+    'help_language_body' => 'Es gibt keine Spracheinstellung innerhalb des Moduls. Im Admin-Bereich kommt die ' .
+        'Sprache von der WHMCS-Admin-Sprache, im Kundenbereich von der Sprache des Kunden. Übersetzungen für alle ' .
+        'WHMCS-Sprachen werden als Dateien im Ordner lang/ des Moduls mitgeliefert. Persisch, Arabisch und Hebräisch ' .
+        'werden von rechts nach links angezeigt; die anderen Sprachen von links nach rechts. Excel- und PDF-Exporte ' .
+        'folgen der aktuellen Sprache.',
+    'page_title' => 'FlowDS-Verwaltung',
+    'filter_sort' => 'Sortierung',
+    'col_id' => 'ID',
+    'language_name' => 'Deutsch',
+    'settings_language' => 'Modulsprache',
 );

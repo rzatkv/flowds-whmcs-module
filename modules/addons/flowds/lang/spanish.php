@@ -274,4 +274,44 @@ $_ADDONLANG = array(
     'pager_all' => 'Todo',
     'pager_showing' => 'Mostrando {from}–{to} de {total}',
     'total' => 'Total',
+
+    'export_excel' => 'Exportar a Excel',
+    'export_pdf' => 'Exportar a PDF',
+    'filter_date_from' => 'Fecha desde',
+    'filter_date_to' => 'Fecha hasta',
+    'filter_customer' => 'Cliente',
+    'filter_service' => 'Servicio',
+    'filter_all_customers' => 'Todos los clientes',
+    'filter_all_services' => 'Todos los servicios',
+    'filter_apply' => 'Aplicar filtro',
+    'filter_clear' => 'Borrar',
+    'col_email' => 'Correo electrónico del cliente',
+    'col_price' => 'Importe',
+    'col_purchase_datetime' => 'Fecha y hora de compra de tráfico',
+    'col_traffic_amount' => 'Cantidad de tráfico comprada',
+    'report_title' => 'Informe de compras de tráfico',
+    'report_generated' => 'Fecha de elaboración del informe',
+    'report_period' => 'Período del informe',
+    'report_total_rows' => 'Número de compras',
+    'report_total_traffic' => 'Total de tráfico comprado',
+    'report_total_amount' => 'Importe total',
+    'help_purchases_title' => 'Pestaña Compras: filtros y exportación a Excel y PDF',
+    'help_purchases_body' => 'En la pestaña Compras puede filtrar las compras de tráfico por fecha inicial y final ' .
+        'del calendario jalalí y por cliente y servicio en las listas desplegables. Aplique el filtro para reducir ' .
+        'la lista o bórrelo para mostrarlo todo de nuevo. Las exportaciones a Excel y PDF contienen el nombre y el ' .
+        'correo electrónico del cliente, el servicio, la fecha y hora de compra de tráfico, la cantidad de tráfico ' .
+        'comprada y el importe. La exportación sigue los filtros seleccionados y el idioma actual del módulo. Las ' .
+        'exportaciones en persa y árabe son de derecha a izquierda con una fuente persa; todos los demás idiomas son ' .
+        'de izquierda a derecha.',
+    'help_language_title' => 'Idioma y dirección de visualización',
+    'help_language_body' => 'No hay ningún ajuste de idioma dentro del módulo. En el área de administración, el ' .
+        'idioma procede del idioma del administrador de WHMCS, y en el área de cliente, del idioma del cliente. Las ' .
+        'traducciones de todos los idiomas de WHMCS se incluyen como archivos en la carpeta lang/ del módulo. El ' .
+        'persa, el árabe y el hebreo se muestran de derecha a izquierda; los demás idiomas, de izquierda a derecha. ' .
+        'Las exportaciones a Excel y PDF siguen el idioma actual.',
+    'page_title' => 'Gestión de FlowDS',
+    'filter_sort' => 'Ordenar',
+    'col_id' => 'ID',
+    'language_name' => 'Español',
+    'settings_language' => 'Idioma del módulo',
 );

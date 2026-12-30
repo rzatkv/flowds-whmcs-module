@@ -252,4 +252,43 @@ $_ADDONLANG = array(
     'pager_all' => 'All',
     'pager_showing' => 'Showing {from}–{to} of {total}',
     'total' => 'Total',
+
+    'export_excel' => 'Export to Excel',
+    'export_pdf' => 'Export to PDF',
+    'filter_date_from' => 'From date',
+    'filter_date_to' => 'To date',
+    'filter_customer' => 'Customer',
+    'filter_service' => 'Service',
+    'filter_all_customers' => 'All customers',
+    'filter_all_services' => 'All services',
+    'filter_apply' => 'Apply filter',
+    'filter_clear' => 'Clear',
+    'col_email' => 'Customer email',
+    'col_price' => 'Price',
+    'col_purchase_datetime' => 'Traffic purchase date and time',
+    'col_traffic_amount' => 'Purchased traffic amount',
+    'report_title' => 'Traffic Purchase Report',
+    'report_generated' => 'Report generation date',
+    'report_period' => 'Report period',
+    'report_total_rows' => 'Number of purchases',
+    'report_total_traffic' => 'Total purchased traffic',
+    'report_total_amount' => 'Total amount',
+    'help_purchases_title' => 'Purchases tab: filters and Excel/PDF export',
+    'help_purchases_body' => 'On the Purchases tab you can filter traffic purchases by a Jalali start and end date ' .
+        'and by customer and service using the dropdown lists. Apply the filter to narrow the list, or clear it to ' .
+        'show everything again. The Excel and PDF exports contain the customer name and email, the service, the ' .
+        'traffic purchase date and time, the purchased traffic amount and the price. The export follows the filters ' .
+        'you have selected and the current module language. Persian and Arabic exports are right-to-left with a ' .
+        'Persian font; all other languages are left-to-right.',
+    'help_language_title' => 'Language and display direction',
+    'help_language_body' => 'There is no language setting inside the module. In the admin area the language comes ' .
+        'from the WHMCS admin language, and in the client area it comes from the client\'s language. Translations ' .
+        'for all WHMCS languages are shipped as files in the module lang/ folder. Persian, Arabic and Hebrew are ' .
+        'shown right-to-left; the other languages are left-to-right. Excel and PDF exports follow the current ' .
+        'language.',
+    'page_title' => 'FlowDS Management',
+    'filter_sort' => 'Sort',
+    'col_id' => 'ID',
+    'language_name' => 'English',
+    'settings_language' => 'Module Language',
 );

@@ -252,4 +252,44 @@ $_ADDONLANG = array(
     'pager_all' => 'Totes',
     'pager_showing' => 'Mostrant {from}–{to} de {total}',
     'total' => 'Total',
+
+    'export_excel' => 'Exporta a Excel',
+    'export_pdf' => 'Exporta a PDF',
+    'filter_date_from' => 'Des de la data',
+    'filter_date_to' => 'Fins a la data',
+    'filter_customer' => 'Client',
+    'filter_service' => 'Servei',
+    'filter_all_customers' => 'Tots els clients',
+    'filter_all_services' => 'Tots els serveis',
+    'filter_apply' => 'Aplica el filtre',
+    'filter_clear' => 'Esborra',
+    'col_email' => 'Correu electrònic del client',
+    'col_price' => 'Import',
+    'col_purchase_datetime' => 'Data i hora de compra de trànsit',
+    'col_traffic_amount' => 'Quantitat de trànsit comprada',
+    'report_title' => 'Informe de compres de trànsit',
+    'report_generated' => 'Data d\'elaboració de l\'informe',
+    'report_period' => 'Període de l\'informe',
+    'report_total_rows' => 'Nombre de compres',
+    'report_total_traffic' => 'Total de trànsit comprat',
+    'report_total_amount' => 'Import total',
+    'help_purchases_title' => 'Pestanya de compres: filtres i exportació a Excel i PDF',
+    'help_purchases_body' => 'A la pestanya de compres podeu filtrar les compres de trànsit per una data inicial i ' .
+        'final del calendari jalalí i pel client i el servei mitjançant les llistes desplegables. Apliqueu el filtre ' .
+        'per reduir la llista o esborreu-lo per tornar a mostrar-ho tot. Les exportacions a Excel i PDF contenen el ' .
+        'nom i el correu electrònic del client, el servei, la data i l\'hora de compra de trànsit, la quantitat de ' .
+        'trànsit comprada i l\'import. L\'exportació segueix els filtres que hàgiu seleccionat i l\'idioma actual ' .
+        'del mòdul. Les exportacions en persa i àrab són de dreta a esquerra amb una font persa; totes les altres ' .
+        'llengües són d\'esquerra a dreta.',
+    'help_language_title' => 'Idioma i direcció de visualització',
+    'help_language_body' => 'No hi ha cap configuració d\'idioma dins del mòdul. A l\'àrea d\'administració, ' .
+        'l\'idioma prové de l\'idioma de l\'administrador de WHMCS, i a l\'àrea de client, de l\'idioma del client. ' .
+        'Les traduccions de tots els idiomes de WHMCS s\'inclouen com a fitxers a la carpeta lang/ del mòdul. El ' .
+        'persa, l\'àrab i l\'hebreu es mostren de dreta a esquerra; les altres llengües, d\'esquerra a dreta. Les ' .
+        'exportacions a Excel i PDF segueixen l\'idioma actual.',
+    'page_title' => 'Gestió de FlowDS',
+    'filter_sort' => 'Ordena',
+    'col_id' => 'ID',
+    'language_name' => 'Català',
+    'settings_language' => 'Idioma del mòdul',
 );

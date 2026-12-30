@@ -288,4 +288,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Hamısı',
     'pager_showing' => '{total} qeyddən {from}–{to} arası göstərilir',
     'total' => 'Cəmi',
+
+    'export_excel' => 'Excel-ə ixrac',
+    'export_pdf' => 'PDF-ə ixrac',
+    'filter_date_from' => 'Tarixdən',
+    'filter_date_to' => 'Tarixə qədər',
+    'filter_customer' => 'Müştəri',
+    'filter_service' => 'Xidmət',
+    'filter_all_customers' => 'Bütün müştərilər',
+    'filter_all_services' => 'Bütün xidmətlər',
+    'filter_apply' => 'Süzgəci tətbiq et',
+    'filter_clear' => 'Təmizlə',
+    'col_email' => 'Müştəri e-poçtu',
+    'col_price' => 'Məbləğ',
+    'col_purchase_datetime' => 'Trafik alışının tarixi və vaxtı',
+    'col_traffic_amount' => 'Alınmış trafik miqdarı',
+    'report_title' => 'Trafik Alışları Hesabatı',
+    'report_generated' => 'Hesabatın hazırlanma tarixi',
+    'report_period' => 'Hesabat dövrü',
+    'report_total_rows' => 'Alışların sayı',
+    'report_total_traffic' => 'Alınmış trafikin cəmi',
+    'report_total_amount' => 'Ümumi məbləğ',
+    'help_purchases_title' => 'Alışlar nişanı: süzgəc və Excel/PDF ixracı',
+    'help_purchases_body' => 'Alışlar nişanında trafik alışlarını Cəlali təqvimi ilə başlanğıc və son tarixə, ' .
+        'həmçinin açılan siyahılardan müştəriyə və xidmətə görə süzgəcdən keçirə bilərsiniz. Siyahını daraltmaq üçün ' .
+        'süzgəci tətbiq edin, hər şeyi yenidən göstərmək üçün təmizləyin. Excel və PDF ixraclarında müştərinin adı ' .
+        'və e-poçtu, xidmət, trafik alışının tarixi və vaxtı, alınmış trafik miqdarı və məbləğ olur. İxrac ' .
+        'seçdiyiniz süzgəclərə və modulun cari dilinə uyğun hazırlanır. Fars və ərəb dillərində ixrac sağdan sola və ' .
+        'fars şrifti ilə, bütün digər dillərdə soldan sağadır.',
+    'help_language_title' => 'Dil və göstərmə istiqaməti',
+    'help_language_body' => 'Modulun daxilində dil ayarı yoxdur. İdarəetmə bölməsində dil WHMCS administratorunun ' .
+        'dilindən, müştəri bölməsində isə müştərinin dilindən götürülür. Bütün WHMCS dillərinin tərcümələri modulun ' .
+        'lang/ qovluğunda fayllar kimi verilir. Fars, ərəb və ivrit dilləri sağdan sola, digər dillər soldan sağa ' .
+        'göstərilir. Excel və PDF ixracları cari dilə uyğun hazırlanır.',
+    'page_title' => 'FlowDS İdarəetməsi',
+    'filter_sort' => 'Sıralama',
+    'col_id' => 'ID',
+    'language_name' => 'Azərbaycanca',
+    'settings_language' => 'Modul dili',
 );

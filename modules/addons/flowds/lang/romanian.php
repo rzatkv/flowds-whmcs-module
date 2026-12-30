@@ -257,4 +257,43 @@ $_ADDONLANG = array(
     'pager_all' => 'Toate',
     'pager_showing' => 'Se afișează {from}–{to} din {total}',
     'total' => 'Total',
+
+    'export_excel' => 'Exportă în Excel',
+    'export_pdf' => 'Exportă în PDF',
+    'filter_date_from' => 'De la data',
+    'filter_date_to' => 'Până la data',
+    'filter_customer' => 'Client',
+    'filter_service' => 'Serviciu',
+    'filter_all_customers' => 'Toți clienții',
+    'filter_all_services' => 'Toate serviciile',
+    'filter_apply' => 'Aplică filtrul',
+    'filter_clear' => 'Șterge',
+    'col_email' => 'E-mailul clientului',
+    'col_price' => 'Sumă',
+    'col_purchase_datetime' => 'Data și ora achiziției de trafic',
+    'col_traffic_amount' => 'Cantitatea de trafic achiziționată',
+    'report_title' => 'Raport privind achizițiile de trafic',
+    'report_generated' => 'Data întocmirii raportului',
+    'report_period' => 'Perioada raportului',
+    'report_total_rows' => 'Numărul achizițiilor',
+    'report_total_traffic' => 'Total trafic achiziționat',
+    'report_total_amount' => 'Sumă totală',
+    'help_purchases_title' => 'Fila Achiziții: filtre și export în Excel și PDF',
+    'help_purchases_body' => 'În fila Achiziții puteți filtra achizițiile de trafic după data de început și de ' .
+        'sfârșit din calendarul jalali și după client și serviciu din listele derulante. Aplicați filtrul pentru a ' .
+        'restrânge lista sau ștergeți-l pentru a afișa din nou totul. Exporturile în Excel și PDF conțin numele și ' .
+        'e-mailul clientului, serviciul, data și ora achiziției de trafic, cantitatea de trafic achiziționată și ' .
+        'suma. Exportul urmează filtrele selectate și limba curentă a modulului. Exporturile în persană și arabă ' .
+        'sunt de la dreapta la stânga, cu un font persan; toate celelalte limbi sunt de la stânga la dreapta.',
+    'help_language_title' => 'Limba și direcția de afișare',
+    'help_language_body' => 'Nu există nicio setare de limbă în interiorul modulului. În zona de administrare, limba ' .
+        'provine din limba administratorului WHMCS, iar în zona clientului, din limba clientului. Traducerile pentru ' .
+        'toate limbile WHMCS sunt furnizate ca fișiere în folderul lang/ al modulului. Persana, araba și ebraica ' .
+        'sunt afișate de la dreapta la stânga; celelalte limbi, de la stânga la dreapta. Exporturile în Excel și PDF ' .
+        'urmează limba curentă.',
+    'page_title' => 'Gestionare FlowDS',
+    'filter_sort' => 'Sortare',
+    'col_id' => 'ID',
+    'language_name' => 'Română',
+    'settings_language' => 'Limba modulului',
 );

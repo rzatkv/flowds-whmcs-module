@@ -1,23 +1,96 @@
 <?php
-/** Purchases tab: traffic purchase report with filter/sort. */
+/** Purchases tab: traffic purchase report with date/customer/service
+ *  filters and Excel/PDF export in the current module language. */
 
 if (!defined('WHMCS')) {
     die('This file cannot be accessed directly');
 }
 ?>
-<section class="fd-panel<?= $initialTab === 'purchases' ? ' fd-active' : '' ?>" data-panel="purchases">
-<div class="fd-box"><div class="fd-toolbar"><label for="fd-purchases-filter"><?= $e($L('col_state', 'Applied State',
-'وضعیت اعمال')) ?></label><select class="fd-select" id="fd-purchases-filter"><option value="all">
-<?= $e($L('filter_all', 'All', 'همه')) ?></option><option value="applied"><?= $e($L('filter_applied', 'Applied',
-'اعمال‌شده')) ?></option><option value="not_applied"><?= $e($L('filter_not_applied', 'Not Applied',
-'اعمال‌نشده')) ?></option></select><label for="fd-purchases-sort"><?= $e($L('filter_sort', 'Sort',
-'مرتب‌سازی')) ?></label><select class="fd-select" id="fd-purchases-sort"><option value="newest">
-<?= $e($L('filter_newest', 'Newest First', 'جدیدترین اول')) ?></option><option value="oldest">
-<?= $e($L('filter_oldest', 'Oldest First', 'قدیمی‌ترین اول')) ?></option></select></div><div class="fd-table-wrap">
-<table class="fd-table"><thead><tr><th><?= $e($L('col_date', 'Date', 'تاریخ')) ?></th><th><?= $e($L('col_service',
-'Service', 'سرویس')) ?></th><th><?= $e($L('col_customer', 'Customer', 'مشتری')) ?></th><th><?= $e($L('col_amount',
-'Amount', 'مقدار')) ?></th><th><?= $e($L('col_state', 'Applied State', 'وضعیت اعمال')) ?></th><th><?= $e($L('col_id',
-'ID', 'شناسه')) ?></th></tr></thead><tbody id="fd-purchases-body"><tr class="fd-empty-row"><td colspan="6">
-<?= $loading ?></td></tr></tbody></table></div><div class="fd-count" id="fd-purchases-count"></div><div
-class="fd-pager" id="fd-purchases-pager"></div></div>
+<section class="fd-panel<?= $initialTab === 'purchases' ? ' fd-active' : '' ?>"
+    data-panel="purchases">
+<div class="fd-box">
+<div class="fd-toolbar fd-purchases-toolbar">
+<div class="fd-field">
+<label for="fd-purchases-from"><?= $e($L('filter_date_from', 'From Date',
+    'از تاریخ')) ?></label>
+<input class="fd-input fd-date-input" id="fd-purchases-from" type="text"
+    inputmode="numeric" autocomplete="off" placeholder="1405/01/01">
+</div>
+<div class="fd-field">
+<label for="fd-purchases-to"><?= $e($L('filter_date_to', 'To Date',
+    'تا تاریخ')) ?></label>
+<input class="fd-input fd-date-input" id="fd-purchases-to" type="text"
+    inputmode="numeric" autocomplete="off" placeholder="1405/12/29">
+</div>
+<div class="fd-field fd-field-wide">
+<label for="fd-purchases-customer"><?= $e($L('filter_customer', 'Customer',
+    'مشتری')) ?></label>
+<select class="fd-select" id="fd-purchases-customer">
+<option value=""><?= $e($L('filter_all_customers', 'All Customers',
+    'همه مشتریان')) ?></option>
+</select>
+</div>
+<div class="fd-field fd-field-wide">
+<label for="fd-purchases-service"><?= $e($L('filter_service', 'Service',
+    'سرویس')) ?></label>
+<select class="fd-select" id="fd-purchases-service">
+<option value=""><?= $e($L('filter_all_services', 'All Services',
+    'همه سرویس‌ها')) ?></option>
+</select>
+</div>
+<div class="fd-field">
+<label for="fd-purchases-filter"><?= $e($L('col_state', 'Applied State',
+    'وضعیت اعمال')) ?></label>
+<select class="fd-select" id="fd-purchases-filter">
+<option value="all"><?= $e($L('filter_all', 'All', 'همه')) ?></option>
+<option value="applied"><?= $e($L('filter_applied', 'Applied',
+    'اعمال‌شده')) ?></option>
+<option value="not_applied"><?= $e($L('filter_not_applied', 'Not Applied',
+    'اعمال‌نشده')) ?></option>
+</select>
+</div>
+<div class="fd-field">
+<label for="fd-purchases-sort"><?= $e($L('filter_sort', 'Sort',
+    'مرتب‌سازی')) ?></label>
+<select class="fd-select" id="fd-purchases-sort">
+<option value="newest"><?= $e($L('filter_newest', 'Newest First',
+    'جدیدترین اول')) ?></option>
+<option value="oldest"><?= $e($L('filter_oldest', 'Oldest First',
+    'قدیمی‌ترین اول')) ?></option>
+</select>
+</div>
+<div class="fd-field fd-field-actions">
+<button type="button" class="fd-btn fd-btn-primary"
+    id="fd-purchases-apply"><?= $e($L('filter_apply', 'Apply Filter',
+    'اعمال فیلتر')) ?></button>
+<button type="button" class="fd-btn" id="fd-purchases-clear">
+<?= $e($L('filter_clear', 'Clear', 'پاک کردن')) ?></button>
+</div>
+<div class="fd-field fd-field-actions">
+<button type="button" class="fd-btn fd-btn-export"
+    id="fd-purchases-export-xlsx"><?= $e($L('export_excel', 'Excel Export',
+    'خروجی اکسل')) ?></button>
+<button type="button" class="fd-btn fd-btn-export"
+    id="fd-purchases-export-pdf"><?= $e($L('export_pdf', 'PDF Export',
+    'خروجی PDF')) ?></button>
+</div>
+</div>
+<div class="fd-table-wrap">
+<table class="fd-table"><thead><tr>
+<th><?= $e($L('col_purchase_datetime', 'Purchase Date & Time',
+    'تاریخ و ساعت خرید ترافیک')) ?></th>
+<th><?= $e($L('col_service', 'Service', 'سرویس')) ?></th>
+<th><?= $e($L('col_name', 'Customer Name', 'نام مشتری')) ?></th>
+<th><?= $e($L('col_email', 'Customer Email', 'ایمیل مشتری')) ?></th>
+<th><?= $e($L('col_traffic_amount', 'Purchased Traffic',
+    'مقدار ترافیک خریداری‌شده')) ?></th>
+<th><?= $e($L('col_price', 'Amount', 'مبلغ')) ?></th>
+<th><?= $e($L('col_state', 'Applied State', 'وضعیت اعمال')) ?></th>
+<th><?= $e($L('col_id', 'ID', 'شناسه')) ?></th>
+</tr></thead><tbody id="fd-purchases-body">
+<tr class="fd-empty-row"><td colspan="8"><?= $loading ?></td></tr>
+</tbody></table></div>
+<div class="fd-count" id="fd-purchases-count"></div>
+<div class="fd-pager" id="fd-purchases-pager"></div>
+</div>
 </section>

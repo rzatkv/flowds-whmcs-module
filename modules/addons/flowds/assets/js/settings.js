@@ -73,6 +73,7 @@
             };
             setText('#fd-set-base', s.base_url);
             setText('#fd-set-refresh', s.refresh_minutes);
+            setText('#fd-set-language', t('language_name', s.language || '—'));
             setText('#fd-set-key', s.api_key_set ? t('api_key_set', 'Set') : t('api_key_not_set', 'Not set'));
             renderQueueStats(data.queue);
             renderPhoneField(data.phone_field);
@@ -222,9 +223,14 @@
     /* ---------------- events ---------------- */
     var custSearch = $('#fd-customers-search');
     if (custSearch) {
+        var custSearchTimer = null;
         custSearch.addEventListener('input', function () {
             resetPage('customers');
             renderCustomers();
+            clearTimeout(custSearchTimer);
+            custSearchTimer = setTimeout(function () {
+                loadTab('customers', true);
+            }, 350);
         });
     }
     var svcSearch = $('#fd-services-search');
@@ -247,6 +253,54 @@
         purchSort.addEventListener('change', function () {
             resetPage('purchases');
             loadTab('purchases', true);
+        });
+    }
+
+    ['#fd-purchases-customer', '#fd-purchases-service'].forEach(function (sel) {
+        var el = $(sel);
+        if (el) {
+            el.addEventListener('change', function () {
+                resetPage('purchases');
+                loadTab('purchases', true);
+            });
+        }
+    });
+    var purchApply = $('#fd-purchases-apply');
+    if (purchApply) {
+        purchApply.addEventListener('click', function () {
+            resetPage('purchases');
+            loadTab('purchases', true);
+        });
+    }
+    var purchClear = $('#fd-purchases-clear');
+    if (purchClear) {
+        purchClear.addEventListener('click', function () {
+            ['#fd-purchases-from', '#fd-purchases-to',
+             '#fd-purchases-customer', '#fd-purchases-service'].forEach(
+                function (sel) {
+                    var el = $(sel);
+                    if (el) {
+                        el.value = '';
+                    }
+                });
+            var f = $('#fd-purchases-filter');
+            if (f) {
+                f.value = 'all';
+            }
+            resetPage('purchases');
+            loadTab('purchases', true);
+        });
+    }
+    var exportXlsx = $('#fd-purchases-export-xlsx');
+    if (exportXlsx) {
+        exportXlsx.addEventListener('click', function () {
+            exportPurchases('xlsx');
+        });
+    }
+    var exportPdf = $('#fd-purchases-export-pdf');
+    if (exportPdf) {
+        exportPdf.addEventListener('click', function () {
+            exportPurchases('pdf');
         });
     }
 

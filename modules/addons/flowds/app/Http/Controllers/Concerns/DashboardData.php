@@ -145,6 +145,44 @@ trait DashboardData
             }
         }
 
+        // Service search index: service id/name per customer, so the
+        // customers search also finds a customer by their service.
+        $serviceIndex = [];
+        foreach ($services as $service) {
+            if (!is_array($service)) {
+                continue;
+            }
+            $svcCode = self::pick($service, ['service_code', 'code', 'id']);
+            $svcName = self::label(self::pick(
+                $service,
+                ['name', 'server_name', 'hostname', 'title', 'domain']
+            ));
+            $owner = self::pick($service, ['customer_code']);
+            if ($owner === null && isset($service['customer'])
+                && is_array($service['customer'])) {
+                $owner = self::pick($service['customer'], ['customer_code', 'code']);
+            }
+            if ($owner !== null && $owner !== '') {
+                $serviceIndex[(string) $owner][] = trim(
+                    ((string) ($svcCode ?? '')) . ' ' . ((string) ($svcName ?? ''))
+                );
+            }
+        }
+        if (self::capsuleAvailable()) {
+            try {
+                foreach (HostingService::query()
+                    ->select('id', 'userid', 'domain')
+                    ->get() as $row) {
+                    $serviceIndex[(string) (int) $row->userid][] = trim(
+                        ((string) (int) $row->id) . ' '
+                        . ((string) ($row->domain ?? ''))
+                    );
+                }
+            } catch (\Throwable $e) {
+                // API index above still applies.
+            }
+        }
+
         // Dedupe by customer_code (fallback: internal id, then email).
         $deduped = [];
         foreach ($customers as $customer) {
@@ -252,6 +290,11 @@ trait DashboardData
             }
             $out[] = [
                 'customer_code' => $code,
+                'company' => $client['company'],
+                'services_search' => implode(' ', array_merge(
+                    $serviceIndex[$code] ?? [],
+                    $apiCode !== null ? ($serviceIndex[(string) $apiCode] ?? []) : []
+                )),
                 'name' => $client['name'] !== '' ? $client['name'] : $customer['name'],
                 'email' => $client['email'] !== '' ? $client['email'] : $customer['email'],
                 'phone' => $client['phone'] !== '' ? $client['phone'] : Phone::normalize((string) $customer['phone']),
@@ -266,6 +309,34 @@ trait DashboardData
             $cmp = strcasecmp((string) $a['name'], (string) $b['name']);
             return $cmp !== 0 ? $cmp : strcmp((string) $a['customer_code'], (string) $b['customer_code']);
         });
+
+        // Ajax search: id, name, email, company, phone, service id/name.
+        $query = trim((string) ($_POST['q'] ?? ''));
+        if ($query !== '') {
+            $needle = mb_strtolower($query);
+            $digits = preg_replace('/\D+/', '', $query);
+            $out = array_values(array_filter(
+                $out,
+                static function ($row) use ($needle, $digits) {
+                    $haystack = mb_strtolower(implode(' ', [
+                        (string) ($row['customer_code'] ?? ''),
+                        (string) ($row['name'] ?? ''),
+                        (string) ($row['email'] ?? ''),
+                        (string) ($row['company'] ?? ''),
+                        (string) ($row['phone'] ?? ''),
+                        (string) ($row['services_search'] ?? ''),
+                    ]));
+                    if (strpos($haystack, $needle) !== false) {
+                        return true;
+                    }
+                    return $digits !== ''
+                        && strpos(
+                            preg_replace('/\D+/', '', $haystack),
+                            $digits
+                        ) !== false;
+                }
+            ));
+        }
 
         return ['customers' => $out, 'errors' => array_values(array_unique($errors))];
     }

@@ -14,7 +14,9 @@ id="fd-set-base">—</div></div><div class="fd-kv-item"><div class="fd-kv-label"
 'API Key', 'کلید API')) ?></div><div class="fd-kv-value" id="fd-set-key">—</div></div><div class="fd-kv-item"><div
 class="fd-kv-label"><?= $e($L('settings_refresh_interval', 'Automatic Refresh Interval',
 'فاصله به‌روزرسانی خودکار')) ?></div><div class="fd-kv-value"><span id="fd-set-refresh">—</span> <?= $e($L('minutes',
-'minutes', 'دقیقه')) ?></div></div></div><p
+'minutes', 'دقیقه')) ?></div></div><div class="fd-kv-item"><div class="fd-kv-label"><?= $e($L('settings_language',
+'Module Language', 'زبان ماژول')) ?></div><div class="fd-kv-value"
+id="fd-set-language">—</div></div></div><p
 class="fd-note"><?= $e($refreshNote) ?></p></div>
 <div class="fd-box"><h3><?= $e($L('settings_phone_field', 'Mobile Phone Field', 'فیلد شماره تلفن همراه')) ?></h3><div
 class="fd-toolbar"><label for="fd-phone-field-select"><?= $e($L('settings_phone_field', 'Mobile Phone Field',

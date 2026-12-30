@@ -35,6 +35,7 @@ final class ApiController
     use Concerns\ApiHelpers;
     use Concerns\DashboardData;
     use Concerns\ServicesPurchasesData;
+    use Concerns\PurchasesReport;
     use Concerns\SettingsFieldsData;
     /** @var array{base_url:string,api_key:string,refresh_minutes:int,language:string} */
     private array $settings;
@@ -125,7 +126,7 @@ final class ApiController
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
         $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases',
-            'queue_stats', 'phone_fields'];
+            'queue_stats', 'phone_fields', 'export_purchases'];
         $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
             JsonResponse::send(false, null, 'Unknown action.', 400, $secret);
@@ -144,6 +145,10 @@ final class ApiController
                     break;
                 case 'purchases':
                     $data = $this->dataPurchases();
+                    break;
+                case 'export_purchases':
+                    $this->exportPurchases(); // sends the file and dies
+                    $data = null;
                     break;
                 case 'settings_status':
                     $data = $this->dataSettingsStatus();

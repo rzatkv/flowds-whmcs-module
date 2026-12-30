@@ -254,4 +254,44 @@ $_ADDONLANG = array(
     'pager_all' => 'Alle',
     'pager_showing' => '{from}–{to} van {total} weergegeven',
     'total' => 'Totaal',
+
+    'export_excel' => 'Exporteren naar Excel',
+    'export_pdf' => 'Exporteren naar PDF',
+    'filter_date_from' => 'Van datum',
+    'filter_date_to' => 'Tot datum',
+    'filter_customer' => 'Klant',
+    'filter_service' => 'Dienst',
+    'filter_all_customers' => 'Alle klanten',
+    'filter_all_services' => 'Alle diensten',
+    'filter_apply' => 'Filter toepassen',
+    'filter_clear' => 'Wissen',
+    'col_email' => 'E-mailadres van klant',
+    'col_price' => 'Bedrag',
+    'col_purchase_datetime' => 'Datum en tijd van verkeersaankoop',
+    'col_traffic_amount' => 'Gekochte hoeveelheid verkeer',
+    'report_title' => 'Rapport verkeersaankopen',
+    'report_generated' => 'Datum rapport opgesteld',
+    'report_period' => 'Rapportperiode',
+    'report_total_rows' => 'Aantal aankopen',
+    'report_total_traffic' => 'Totaal gekocht verkeer',
+    'report_total_amount' => 'Totaalbedrag',
+    'help_purchases_title' => 'Tabblad Aankopen: filters en export naar Excel en PDF',
+    'help_purchases_body' => 'Op het tabblad Aankopen kunt u verkeersaankopen filteren op een begin- en einddatum in ' .
+        'de Jalali-kalender en op klant en dienst via de keuzelijsten. Pas het filter toe om de lijst te beperken, ' .
+        'of wis het om alles weer te tonen. De Excel- en PDF-export bevatten de naam en het e-mailadres van de ' .
+        'klant, de dienst, de datum en tijd van de verkeersaankoop, de gekochte hoeveelheid verkeer en het bedrag. ' .
+        'De export volgt de filters die u hebt geselecteerd en de huidige taal van de module. Export in het Perzisch ' .
+        'en Arabisch is van rechts naar links met een Perzisch lettertype; alle andere talen zijn van links naar ' .
+        'rechts.',
+    'help_language_title' => 'Taal en weergaverichting',
+    'help_language_body' => 'Er is geen taalinstelling in de module. In het beheerdersgebied komt de taal van de ' .
+        'WHMCS-beheerderstaal en in het klantgebied van de taal van de klant. Vertalingen voor alle WHMCS-talen ' .
+        'worden als bestanden meegeleverd in de map lang/ van de module. Perzisch, Arabisch en Hebreeuws worden van ' .
+        'rechts naar links weergegeven; de andere talen van links naar rechts. Excel- en PDF-export volgen de ' .
+        'huidige taal.',
+    'page_title' => 'FlowDS-beheer',
+    'filter_sort' => 'Sorteren',
+    'col_id' => 'ID',
+    'language_name' => 'Nederlands',
+    'settings_language' => 'Moduletaal',
 );

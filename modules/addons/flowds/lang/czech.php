@@ -244,4 +244,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Vše',
     'pager_showing' => 'Zobrazeno {from}–{to} z {total}',
     'total' => 'Celkem',
+
+    'export_excel' => 'Export do Excelu',
+    'export_pdf' => 'Export do PDF',
+    'filter_date_from' => 'Od data',
+    'filter_date_to' => 'Do data',
+    'filter_customer' => 'Zákazník',
+    'filter_service' => 'Služba',
+    'filter_all_customers' => 'Všichni zákazníci',
+    'filter_all_services' => 'Všechny služby',
+    'filter_apply' => 'Použít filtr',
+    'filter_clear' => 'Vymazat',
+    'col_email' => 'E-mail zákazníka',
+    'col_price' => 'Částka',
+    'col_purchase_datetime' => 'Datum a čas nákupu provozu',
+    'col_traffic_amount' => 'Množství zakoupeného provozu',
+    'report_title' => 'Zpráva o nákupech provozu',
+    'report_generated' => 'Datum vytvoření zprávy',
+    'report_period' => 'Období zprávy',
+    'report_total_rows' => 'Počet nákupů',
+    'report_total_traffic' => 'Celkem zakoupeného provozu',
+    'report_total_amount' => 'Celková částka',
+    'help_purchases_title' => 'Karta Nákupy: filtry a export do Excelu a PDF',
+    'help_purchases_body' => 'Na kartě Nákupy můžete nákupy provozu filtrovat podle počátečního a koncového data ' .
+        'džalálíjského kalendáře a podle zákazníka a služby v rozevíracích seznamech. Použijte filtr ke zúžení ' .
+        'seznamu, nebo jej vymažte a zobrazí se znovu vše. Exporty do Excelu a PDF obsahují jméno a e-mail ' .
+        'zákazníka, službu, datum a čas nákupu provozu, množství zakoupeného provozu a částku. Export se řídí ' .
+        'vybranými filtry a aktuálním jazykem modulu. Export v perštině a arabštině je zprava doleva a perzským ' .
+        'písmem; všechny ostatní jazyky jsou zleva doprava.',
+    'help_language_title' => 'Jazyk a směr zobrazení',
+    'help_language_body' => 'Uvnitř modulu není žádné nastavení jazyka. V administrátorské oblasti jazyk pochází z ' .
+        'jazyka správce WHMCS a v klientské oblasti z jazyka klienta. Překlady pro všechny jazyky WHMCS jsou ' .
+        'dodávány jako soubory ve složce lang/ modulu. Perština, arabština a hebrejština se zobrazují zprava doleva; ' .
+        'ostatní jazyky zleva doprava. Exporty do Excelu a PDF se řídí aktuálním jazykem.',
+    'page_title' => 'Správa FlowDS',
+    'filter_sort' => 'Řazení',
+    'col_id' => 'ID',
+    'language_name' => 'Čeština',
+    'settings_language' => 'Jazyk modulu',
 );

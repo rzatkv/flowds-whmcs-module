@@ -243,4 +243,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Alle',
     'pager_showing' => 'Viser {from}–{to} av {total}',
     'total' => 'Totalt',
+
+    'export_excel' => 'Eksporter til Excel',
+    'export_pdf' => 'Eksporter til PDF',
+    'filter_date_from' => 'Fra dato',
+    'filter_date_to' => 'Til dato',
+    'filter_customer' => 'Kunde',
+    'filter_service' => 'Tjeneste',
+    'filter_all_customers' => 'Alle kunder',
+    'filter_all_services' => 'Alle tjenester',
+    'filter_apply' => 'Bruk filter',
+    'filter_clear' => 'Tøm',
+    'col_email' => 'Kundens e-post',
+    'col_price' => 'Beløp',
+    'col_purchase_datetime' => 'Dato og tid for trafikkjøp',
+    'col_traffic_amount' => 'Kjøpt trafikkmengde',
+    'report_title' => 'Rapport over trafikkjøp',
+    'report_generated' => 'Dato rapporten ble laget',
+    'report_period' => 'Rapportperiode',
+    'report_total_rows' => 'Antall kjøp',
+    'report_total_traffic' => 'Samlet kjøpt trafikk',
+    'report_total_amount' => 'Totalbeløp',
+    'help_purchases_title' => 'Fanen Kjøp: filtre og eksport til Excel og PDF',
+    'help_purchases_body' => 'På fanen Kjøp kan du filtrere trafikkjøp etter start- og sluttdato i den jalaliske ' .
+        'kalenderen og etter kunde og tjeneste i rullegardinlistene. Bruk filteret for å snevre inn listen, eller ' .
+        'tøm det for å vise alt igjen. Excel- og PDF-eksportene inneholder kundens navn og e-post, tjenesten, dato ' .
+        'og tid for trafikkjøpet, den kjøpte trafikkmengden og beløpet. Eksporten følger filtrene du har valgt, og ' .
+        'modulets nåværende språk. Eksport på persisk og arabisk er høyre-til-venstre med en persisk skrifttype; ' .
+        'alle andre språk er venstre-til-høyre.',
+    'help_language_title' => 'Språk og visningsretning',
+    'help_language_body' => 'Det finnes ingen språkinnstilling i modulen. I administrasjonsområdet kommer språket ' .
+        'fra WHMCS-administratorens språk, og i kundeområdet kommer det fra kundens språk. Oversettelser for alle ' .
+        'WHMCS-språk leveres som filer i modulens lang/-mappe. Persisk, arabisk og hebraisk vises høyre-til-venstre; ' .
+        'de andre språkene vises venstre-til-høyre. Excel- og PDF-eksport følger det nåværende språket.',
+    'page_title' => 'FlowDS-administrasjon',
+    'filter_sort' => 'Sortering',
+    'col_id' => 'ID',
+    'language_name' => 'Norsk',
+    'settings_language' => 'Modulspråk',
 );

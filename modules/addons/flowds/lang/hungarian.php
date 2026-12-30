@@ -258,4 +258,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Mind',
     'pager_showing' => '{from}–{to} / {total} megjelenítve',
     'total' => 'Összesen',
+
+    'export_excel' => 'Exportálás Excelbe',
+    'export_pdf' => 'Exportálás PDF-be',
+    'filter_date_from' => 'Dátumtól',
+    'filter_date_to' => 'Dátumig',
+    'filter_customer' => 'Ügyfél',
+    'filter_service' => 'Szolgáltatás',
+    'filter_all_customers' => 'Minden ügyfél',
+    'filter_all_services' => 'Minden szolgáltatás',
+    'filter_apply' => 'Szűrő alkalmazása',
+    'filter_clear' => 'Törlés',
+    'col_email' => 'Ügyfél e-mail címe',
+    'col_price' => 'Összeg',
+    'col_purchase_datetime' => 'Forgalomvásárlás dátuma és ideje',
+    'col_traffic_amount' => 'Megvásárolt forgalom mennyisége',
+    'report_title' => 'Forgalomvásárlási jelentés',
+    'report_generated' => 'Jelentés készítésének dátuma',
+    'report_period' => 'Jelentési időszak',
+    'report_total_rows' => 'Vásárlások száma',
+    'report_total_traffic' => 'Megvásárolt forgalom összesen',
+    'report_total_amount' => 'Teljes összeg',
+    'help_purchases_title' => 'Vásárlások lap: szűrők és Excel-/PDF-exportálás',
+    'help_purchases_body' => 'A Vásárlások lapon a forgalomvásárlásokat a dzsaláli naptár szerinti kezdő és záró ' .
+        'dátum, valamint a legördülő listákban ügyfél és szolgáltatás szerint szűrheti. Alkalmazza a szűrőt a lista ' .
+        'szűkítéséhez, vagy törölje, hogy újra mindent megjelenítsen. Az Excel- és PDF-export az ügyfél nevét és ' .
+        'e-mail címét, a szolgáltatást, a forgalomvásárlás dátumát és idejét, a megvásárolt forgalom mennyiségét és ' .
+        'az összeget tartalmazza. Az export a kiválasztott szűrőket és a modul aktuális nyelvét követi. A perzsa és ' .
+        'arab export jobbról balra halad, perzsa betűtípussal; minden más nyelv balról jobbra halad.',
+    'help_language_title' => 'Nyelv és megjelenítési irány',
+    'help_language_body' => 'A modulon belül nincs nyelvi beállítás. Az adminisztrációs területen a nyelv a ' .
+        'WHMCS-adminisztrátor nyelvéből, az ügyfélterületen az ügyfél nyelvéből származik. Minden WHMCS-nyelv ' .
+        'fordítása fájlként szerepel a modul lang/ mappájában. A perzsa, az arab és a héber jobbról balra jelenik ' .
+        'meg; a többi nyelv balról jobbra. Az Excel- és PDF-export az aktuális nyelvet követi.',
+    'page_title' => 'FlowDS kezelése',
+    'filter_sort' => 'Rendezés',
+    'col_id' => 'ID',
+    'language_name' => 'Magyar',
+    'settings_language' => 'Modul nyelve',
 );

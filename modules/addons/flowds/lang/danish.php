@@ -245,4 +245,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Alle',
     'pager_showing' => 'Viser {from}–{to} af {total}',
     'total' => 'I alt',
+
+    'export_excel' => 'Eksportér til Excel',
+    'export_pdf' => 'Eksportér til PDF',
+    'filter_date_from' => 'Fra dato',
+    'filter_date_to' => 'Til dato',
+    'filter_customer' => 'Kunde',
+    'filter_service' => 'Tjeneste',
+    'filter_all_customers' => 'Alle kunder',
+    'filter_all_services' => 'Alle tjenester',
+    'filter_apply' => 'Anvend filter',
+    'filter_clear' => 'Ryd',
+    'col_email' => 'Kundens e-mail',
+    'col_price' => 'Beløb',
+    'col_purchase_datetime' => 'Dato og tid for trafikkøb',
+    'col_traffic_amount' => 'Købt trafikmængde',
+    'report_title' => 'Rapport over trafikkøb',
+    'report_generated' => 'Rapportens udarbejdelsesdato',
+    'report_period' => 'Rapportperiode',
+    'report_total_rows' => 'Antal køb',
+    'report_total_traffic' => 'Samlet købt trafik',
+    'report_total_amount' => 'Samlet beløb',
+    'help_purchases_title' => 'Fanen Køb: filtre og eksport til Excel og PDF',
+    'help_purchases_body' => 'På fanen Køb kan du filtrere trafikkøb efter start- og slutdato i den jalaliske ' .
+        'kalender samt efter kunde og tjeneste i rullemenuerne. Anvend filteret for at indsnævre listen, eller ryd ' .
+        'det for at vise alt igen. Excel- og PDF-eksporterne indeholder kundens navn og e-mail, tjenesten, dato og ' .
+        'tid for trafikkøbet, den købte trafikmængde og beløbet. Eksporten følger de filtre, du har valgt, og ' .
+        'modulets aktuelle sprog. Eksport på persisk og arabisk er højre-til-venstre med en persisk skrifttype; alle ' .
+        'andre sprog er venstre-til-højre.',
+    'help_language_title' => 'Sprog og visningsretning',
+    'help_language_body' => 'Der er ingen sprogindstilling i modulet. I administrationsområdet kommer sproget fra ' .
+        'WHMCS-administratorens sprog, og i kundeområdet kommer det fra kundens sprog. Oversættelser til alle ' .
+        'WHMCS-sprog leveres som filer i modulets lang/-mappe. Persisk, arabisk og hebraisk vises højre-til-venstre; ' .
+        'de øvrige sprog vises venstre-til-højre. Excel- og PDF-eksport følger det aktuelle sprog.',
+    'page_title' => 'FlowDS-administration',
+    'filter_sort' => 'Sortering',
+    'col_id' => 'ID',
+    'language_name' => 'Dansk',
+    'settings_language' => 'Modulsprog',
 );

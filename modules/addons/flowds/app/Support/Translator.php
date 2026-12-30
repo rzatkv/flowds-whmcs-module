@@ -110,6 +110,7 @@ final class Translator
             'fields_missing' => $L('fields_missing', 'No fields yet', 'هنوز فیلدی ندارد'),
             'api_key_set' => $L('api_key_set', 'Set', 'ثبت شده است'),
             'api_key_not_set' => $L('api_key_not_set', 'Not set', 'ثبت نشده است'),
+            'language_name' => $L('language_name', 'English', 'فارسی'),
             'language_farsi' => $L('language_farsi', 'Persian', 'فارسی'),
             'language_english' => $L('language_english', 'English', 'انگلیسی'),
             'last_processed' => $L('last_processed', 'Last processed', 'آخرین پردازش'),

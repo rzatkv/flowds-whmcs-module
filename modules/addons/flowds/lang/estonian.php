@@ -264,4 +264,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Kõik',
     'pager_showing' => 'Kuvatakse {from}–{to} / {total}',
     'total' => 'Kokku',
+
+    'export_excel' => 'Ekspordi Excelisse',
+    'export_pdf' => 'Ekspordi PDF-i',
+    'filter_date_from' => 'Kuupäevast',
+    'filter_date_to' => 'Kuupäevani',
+    'filter_customer' => 'Klient',
+    'filter_service' => 'Teenus',
+    'filter_all_customers' => 'Kõik kliendid',
+    'filter_all_services' => 'Kõik teenused',
+    'filter_apply' => 'Rakenda filter',
+    'filter_clear' => 'Tühjenda',
+    'col_email' => 'Kliendi e-post',
+    'col_price' => 'Summa',
+    'col_purchase_datetime' => 'Andmemahu ostu kuupäev ja kellaaeg',
+    'col_traffic_amount' => 'Ostetud andmemaht',
+    'report_title' => 'Andmemahu ostude aruanne',
+    'report_generated' => 'Aruande koostamise kuupäev',
+    'report_period' => 'Aruande periood',
+    'report_total_rows' => 'Ostude arv',
+    'report_total_traffic' => 'Ostetud andmemahu kokku',
+    'report_total_amount' => 'Kogusumma',
+    'help_purchases_title' => 'Ostude vahekaart: filtrid ning Exceli ja PDF-i eksport',
+    'help_purchases_body' => 'Ostude vahekaardil saate andmemahu oste filtreerida Jalali kalendri algus- ja ' .
+        'lõppkuupäeva ning rippmenüüdes kliendi ja teenuse järgi. Loendi kitsendamiseks rakendage filter või kõigi ' .
+        'uuesti kuvamiseks tühjendage see. Exceli ja PDF-i ekspordid sisaldavad kliendi nime ja e-posti, teenust, ' .
+        'andmemahu ostu kuupäeva ja kellaaega, ostetud andmemahtu ja summat. Eksport järgib teie valitud filtreid ja ' .
+        'mooduli praegust keelt. Pärsia- ja araabiakeelne eksport on paremalt vasakule ja pärsia fondiga; kõik ' .
+        'teised keeled on vasakult paremale.',
+    'help_language_title' => 'Keel ja kuvamissuund',
+    'help_language_body' => 'Mooduli sees keelesätet ei ole. Haldusalas tuleb keel WHMCS-i administraatori keelest ' .
+        'ja kliendialas kliendi keelest. Kõigi WHMCS-i keelte tõlked on mooduliga kaasas failidena mooduli kaustas ' .
+        'lang/. Pärsia, araabia ja heebrea keelt kuvatakse paremalt vasakule; teisi keeli vasakult paremale. Exceli ' .
+        'ja PDF-i eksport järgib praegust keelt.',
+    'page_title' => 'FlowDS-i haldus',
+    'filter_sort' => 'Sorteerimine',
+    'col_id' => 'ID',
+    'language_name' => 'Eesti',
+    'settings_language' => 'Mooduli keel',
 );

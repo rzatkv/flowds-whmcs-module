@@ -18,10 +18,10 @@ if (!defined('WHMCS')) {
 final class Assets
 {
     /** @var string[] CSS files in cascade order. */
-    private const CSS_FILES = ['fonts', 'base', 'dashboard', 'tables', 'settings', 'about'];
+    private const CSS_FILES = ['fonts', 'base', 'dashboard', 'tables', 'settings', 'about', 'purchases'];
 
     /** @var string[] JS files in execution order (one shared IIFE scope). */
-    private const JS_FILES = ['core', 'dashboard', 'tables', 'settings'];
+    private const JS_FILES = ['core', 'dashboard', 'tables', 'purchases', 'settings'];
 
     public static function css(): string
     {

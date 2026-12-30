@@ -275,4 +275,44 @@ $_ADDONLANG = array(
     'pager_all' => 'Tout',
     'pager_showing' => 'Affichage de {from} à {to} sur {total}',
     'total' => 'Total',
+
+    'export_excel' => 'Exporter vers Excel',
+    'export_pdf' => 'Exporter vers PDF',
+    'filter_date_from' => 'Date de début',
+    'filter_date_to' => 'Date de fin',
+    'filter_customer' => 'Client',
+    'filter_service' => 'Service',
+    'filter_all_customers' => 'Tous les clients',
+    'filter_all_services' => 'Tous les services',
+    'filter_apply' => 'Appliquer le filtre',
+    'filter_clear' => 'Effacer',
+    'col_email' => 'E-mail du client',
+    'col_price' => 'Montant',
+    'col_purchase_datetime' => 'Date et heure d’achat de trafic',
+    'col_traffic_amount' => 'Quantité de trafic achetée',
+    'report_title' => 'Rapport des achats de trafic',
+    'report_generated' => 'Date d’établissement du rapport',
+    'report_period' => 'Période du rapport',
+    'report_total_rows' => 'Nombre d’achats',
+    'report_total_traffic' => 'Total du trafic acheté',
+    'report_total_amount' => 'Montant total',
+    'help_purchases_title' => 'Onglet Achats : filtres et export Excel et PDF',
+    'help_purchases_body' => 'Dans l’onglet Achats, vous pouvez filtrer les achats de trafic par date de début et de ' .
+        'fin du calendrier jalali, ainsi que par client et par service à l’aide des listes déroulantes. Appliquez le ' .
+        'filtre pour restreindre la liste ou effacez-le pour tout afficher à nouveau. Les exports Excel et PDF ' .
+        'contiennent le nom et l’e-mail du client, le service, la date et l’heure d’achat de trafic, la quantité de ' .
+        'trafic achetée et le montant. L’export suit les filtres que vous avez sélectionnés et la langue actuelle du ' .
+        'module. Les exports en persan et en arabe sont de droite à gauche avec une police persane ; toutes les ' .
+        'autres langues sont de gauche à droite.',
+    'help_language_title' => 'Langue et sens d’affichage',
+    'help_language_body' => 'Il n’y a aucun réglage de langue dans le module. Dans l’espace d’administration, la ' .
+        'langue vient de la langue de l’administrateur WHMCS, et dans l’espace client, de la langue du client. Les ' .
+        'traductions de toutes les langues de WHMCS sont fournies sous forme de fichiers dans le dossier lang/ du ' .
+        'module. Le persan, l’arabe et l’hébreu s’affichent de droite à gauche ; les autres langues de gauche à ' .
+        'droite. Les exports Excel et PDF suivent la langue actuelle.',
+    'page_title' => 'Gestion FlowDS',
+    'filter_sort' => 'Tri',
+    'col_id' => 'ID',
+    'language_name' => 'Français',
+    'settings_language' => 'Langue du module',
 );

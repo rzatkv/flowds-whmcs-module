@@ -1,0 +1,108 @@
+/* ---------- purchases filters / export / Jalali calendar ---------- */
+.flowds-admin .fd-purchases-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+.flowds-admin .fd-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    flex: 1 1 150px;
+    min-width: 0;
+}
+.flowds-admin .fd-field-wide {
+    flex: 2 1 200px;
+}
+.flowds-admin .fd-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fd-muted);
+}
+.flowds-admin .fd-field .fd-input,
+.flowds-admin .fd-field .fd-select {
+    width: 100%;
+    min-width: 0;
+}
+.flowds-admin .fd-date-input {
+    direction: ltr;
+    text-align: center;
+}
+.flowds-admin .fd-field-actions {
+    flex-direction: row;
+    flex: 1 1 180px;
+    gap: 8px;
+}
+.flowds-admin .fd-field-actions .fd-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+}
+.flowds-admin .fd-btn-export {
+    border: 1px solid var(--fd-border-strong);
+    background: linear-gradient(180deg, #ffffff, #eef4fc);
+    color: var(--fd-accent);
+    font-weight: 700;
+}
+.flowds-admin .fd-calendar {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-start: 0;
+    z-index: 60;
+    width: 252px;
+    max-width: 86vw;
+    background: #fff;
+    border: 1px solid var(--fd-border-strong);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(15, 45, 80, 0.22);
+    padding: 12px;
+}
+.flowds-admin .fd-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+.flowds-admin .fd-calendar-head button {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--fd-border);
+    background: var(--fd-panel-soft);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+.flowds-admin .fd-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+.flowds-admin .fd-calendar-grid button {
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--fd-text);
+}
+.flowds-admin .fd-calendar-grid button:hover {
+    background: #eaf2fb;
+}
+.flowds-admin .fd-calendar-grid button.fd-calendar-selected {
+    background: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-3));
+    color: #fff;
+    font-weight: 800;
+}
+@media (max-width: 640px) {
+    .flowds-admin .fd-field,
+    .flowds-admin .fd-field-wide {
+        flex: 1 1 44%;
+    }
+    .flowds-admin .fd-field-actions {
+        flex: 1 1 100%;
+    }
+}

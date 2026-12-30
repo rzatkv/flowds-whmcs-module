@@ -49,7 +49,8 @@
     function renderCustomers() {
         var q = ($('#fd-customers-search') || {}).value || '';
         var rows = cache.customers.filter(function (r) {
-            return matches(r, q, ['customer_code', 'name', 'email', 'phone']);
+            return matches(r, q, ['customer_code', 'name', 'email', 'company',
+                'phone', 'services_search']);
         });
         var pageRows = paginate('customers', rows);
         $('#fd-customers-body').innerHTML = pageRows.length
@@ -64,8 +65,8 @@
                           : '<span class="fd-muted">—</span>';
                       return (
                           '<tr>' +
-                          '<td class="fd-num">' +
-                          esc(r.customer_code || '—') +
+                          '<td>' +
+                          esc(r.customer_name || r.customer_code || '—') +
                           '</td>' +
                           '<td>' +
                           esc(r.name || '—') +
@@ -86,7 +87,8 @@
         setCount('#fd-customers-count', rows.length);
     }
     function loadCustomers() {
-        return ajax('customers').then(function (data) {
+        var q = ($('#fd-customers-search') || {}).value || '';
+        return ajax('customers', { q: q }).then(function (data) {
             cache.customers = (data && data.customers) || [];
             renderCustomers();
             showAlert(data && data.errors && data.errors.length ? data.errors.join(' | ') : '');
@@ -97,7 +99,8 @@
     function renderServices() {
         var q = ($('#fd-services-search') || {}).value || '';
         var rows = cache.services.filter(function (r) {
-            return matches(r, q, ['service_code', 'customer_code', 'name', 'device', 'monitor', 'status']);
+            return matches(r, q, ['service_code', 'customer_code', 'customer_name', 'name',
+                'device', 'monitor', 'status']);
         });
         var pageRows = paginate('services', rows);
         $('#fd-services-body').innerHTML = pageRows.length
@@ -118,8 +121,8 @@
                           '<td>' +
                           esc(r.name || '—') +
                           '</td>' +
-                          '<td class="fd-num">' +
-                          esc(r.customer_code || '—') +
+                          '<td>' +
+                          esc(r.customer_name || r.customer_code || '—') +
                           '</td>' +
                           '<td>' +
                           esc(r.device || '—') +
@@ -157,6 +160,13 @@
     }
 
     /* ---------------- purchases ---------------- */
+    function fmtPrice(value) {
+        if (value === null || value === undefined || value === '') {
+            return '—';
+        }
+        var n = Number(value);
+        return isFinite(n) ? fmtNum(Math.round(n * 100) / 100) : esc(value);
+    }
     function renderPurchases() {
         var rows = cache.purchases;
         var pageRows = paginate('purchases', rows);
@@ -164,20 +174,28 @@
             ? pageRows
                   .map(function (r) {
                       var state = r.applied ? 'applied' : r.status || 'pending';
-                      var err = r.error ? '<div class="fd-muted">' + esc(r.error) + '</div>' : '';
+                      var err = r.error
+                          ? '<div class="fd-muted">' + esc(r.error) + '</div>'
+                          : '';
                       return (
                           '<tr>' +
                           '<td class="fd-num">' +
                           esc(r.created_display || r.created_at || '—') +
                           '</td>' +
                           '<td class="fd-num">' +
-                          esc(r.service_code || '—') +
+                          esc(r.service_label || r.service_code || '—') +
+                          '</td>' +
+                          '<td>' +
+                          esc(r.customer_name || r.customer_code || '—') +
                           '</td>' +
                           '<td class="fd-num">' +
-                          esc(r.customer_code || '—') +
+                          esc(r.customer_email || '—') +
                           '</td>' +
                           '<td class="fd-num">' +
                           esc(fmtGbText(r.gb)) +
+                          '</td>' +
+                          '<td class="fd-num">' +
+                          fmtPrice(r.price) +
                           '</td>' +
                           '<td>' +
                           statusBadge(state) +
@@ -189,16 +207,16 @@
                       );
                   })
                   .join('')
-            : emptyRow(6);
+            : emptyRow(8);
         setCount('#fd-purchases-count', rows.length);
     }
     function loadPurchases() {
-        var filter = ($('#fd-purchases-filter') || {}).value || 'all';
-        var sort = ($('#fd-purchases-sort') || {}).value || 'newest';
-        return ajax('purchases', { filter: filter, sort: sort }).then(function (data) {
+        return ajax('purchases', purchaseParams()).then(function (data) {
             cache.purchases = (data && data.purchases) || [];
+            fillPurchaseOptions(data && data.options);
             renderPurchases();
-            showAlert(data && data.errors && data.errors.length ? data.errors.join(' | ') : '');
+            showAlert(data && data.errors && data.errors.length
+                ? data.errors.join(' | ') : '');
         });
     }
 

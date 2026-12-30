@@ -285,4 +285,42 @@ $_ADDONLANG = array(
     'pager_all' => 'Tümü',
     'pager_showing' => '{total} kayıttan {from}–{to} arası gösteriliyor',
     'total' => 'Toplam',
+
+    'export_excel' => 'Excel\'e Aktar',
+    'export_pdf' => 'PDF\'e Aktar',
+    'filter_date_from' => 'Başlangıç tarihi',
+    'filter_date_to' => 'Bitiş tarihi',
+    'filter_customer' => 'Müşteri',
+    'filter_service' => 'Hizmet',
+    'filter_all_customers' => 'Tüm müşteriler',
+    'filter_all_services' => 'Tüm hizmetler',
+    'filter_apply' => 'Filtreyi uygula',
+    'filter_clear' => 'Temizle',
+    'col_email' => 'Müşteri e-postası',
+    'col_price' => 'Tutar',
+    'col_purchase_datetime' => 'Trafik satın alma tarih ve saati',
+    'col_traffic_amount' => 'Satın alınan trafik miktarı',
+    'report_title' => 'Trafik Satın Alma Raporu',
+    'report_generated' => 'Raporun hazırlanma tarihi',
+    'report_period' => 'Rapor dönemi',
+    'report_total_rows' => 'Satın alma sayısı',
+    'report_total_traffic' => 'Toplam satın alınan trafik',
+    'report_total_amount' => 'Toplam tutar',
+    'help_purchases_title' => 'Satın Almalar sekmesi: filtreler ve Excel/PDF dışa aktarma',
+    'help_purchases_body' => 'Satın Almalar sekmesinde trafik satın almalarını Celali takviminde başlangıç ve bitiş ' .
+        'tarihine göre, ayrıca açılır listelerden müşteri ve hizmete göre filtreleyebilirsiniz. Listeyi daraltmak ' .
+        'için filtreyi uygulayın, her şeyi yeniden göstermek için temizleyin. Excel ve PDF dışa aktarımları ' .
+        'müşterinin adını ve e-postasını, hizmeti, trafik satın alma tarih ve saatini, satın alınan trafik miktarını ' .
+        've tutarı içerir. Dışa aktarım, seçtiğiniz filtreleri ve modülün geçerli dilini izler. Farsça ve Arapça ' .
+        'dışa aktarım sağdan sola ve Farsça yazı tipiyle yapılır; diğer tüm diller soldan sağadır.',
+    'help_language_title' => 'Dil ve görüntüleme yönü',
+    'help_language_body' => 'Modülün içinde dil ayarı yoktur. Yönetim alanında dil WHMCS yöneticisinin dilinden, ' .
+        'müşteri alanında ise müşterinin dilinden alınır. Tüm WHMCS dillerinin çevirileri, modülün lang/ klasöründe ' .
+        'dosyalar hâlinde birlikte verilir. Farsça, Arapça ve İbranice sağdan sola; diğer diller soldan sağa ' .
+        'görüntülenir. Excel ve PDF dışa aktarımları geçerli dili izler.',
+    'page_title' => 'FlowDS Yönetimi',
+    'filter_sort' => 'Sıralama',
+    'col_id' => 'ID',
+    'language_name' => 'Türkçe',
+    'settings_language' => 'Modül dili',
 );

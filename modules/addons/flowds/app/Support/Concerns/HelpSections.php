@@ -245,6 +245,50 @@ trait HelpSections
                     . 'نمایش می‌دهد و خودش هیچ محاسبه یا گرد کردنی انجام نمی‌دهد.'),
             ],
             [
+                $L('help_purchases_title', 'Purchases Report and Excel/PDF Export',
+                    'گزارش خریدها و خروجی اکسل و PDF'),
+                $L('help_purchases_body',
+                    'On the Purchases tab set a Jalali start and end date '
+                    . '(calendar picker, for example 1405/01/01), choose one '
+                    . 'customer or one service from the dropdowns, and click '
+                    . 'Apply Filter. Excel Export and PDF Export download a '
+                    . 'formal report of exactly the filtered rows: customer '
+                    . 'name, customer email, purchase date and time, '
+                    . 'purchased traffic amount, price and applied state, '
+                    . 'with the FlowDS logo and totals. The report language '
+                    . 'and direction follow the current module language: '
+                    . 'Persian and Arabic are right-to-left with the Persian '
+                    . 'font, every other language is left-to-right.',
+                    'در تب خریدها تاریخ شروع و پایان را به شمسی وارد کنید '
+                    . '(با انتخابگر تقویم، مثلاً 1405/01/01)، یک مشتری یا یک '
+                    . 'سرویس را از فهرست‌ها انتخاب کنید و «اعمال فیلتر» را '
+                    . 'بزنید. «خروجی اکسل» و «خروجی PDF» گزارش رسمی دقیقاً '
+                    . 'همان ردیف‌های فیلترشده را دانلود می‌کنند: نام مشتری، '
+                    . 'ایمیل مشتری، تاریخ و ساعت خرید ترافیک، مقدار ترافیک '
+                    . 'خریداری‌شده، مبلغ و وضعیت اعمال، با لوگوی FlowDS و '
+                    . 'جمع کل. زبان و جهت گزارش از زبان جاری ماژول می‌آید: '
+                    . 'فارسی و عربی راست‌چین با فونت فارسی و بقیه زبان‌ها '
+                    . 'چپ‌چین هستند.'),
+            ],
+            [
+                $L('help_language_title', 'Language Structure',
+                    'ساختار زبان ماژول'),
+                $L('help_language_body',
+                    'There is no language setting inside the module. The '
+                    . 'admin area follows the WHMCS language of the signed-in '
+                    . 'admin and the client area follows the client language. '
+                    . 'Translations for every WHMCS language ship in the '
+                    . 'module lang folder; Persian, Arabic and Hebrew render '
+                    . 'right-to-left and all other languages left-to-right. '
+                    . 'Excel and PDF reports use the same current language.',
+                    'داخل ماژول هیچ تنظیم زبانی وجود ندارد. بخش ادمین از زبان '
+                    . 'WHMCS همان ادمین و ناحیه مشتری از زبان مشتری می‌آید. '
+                    . 'ترجمه همه زبان‌های WHMCS در پوشه lang ماژول قرار دارد؛ '
+                    . 'فارسی، عربی و عبری راست‌چین و بقیه زبان‌ها چپ‌چین '
+                    . 'نمایش داده می‌شوند. گزارش‌های اکسل و PDF هم با همان '
+                    . 'زبان جاری ساخته می‌شوند.'),
+            ],
+            [
                 $L('help_troubleshooting_title', 'Troubleshooting', 'رفع اشکال'),
                 $L('help_troubleshooting_body', 'API not connected: check the base URL (it must end with /api/v1/)' .
                     ', the API key and its permissions, then re-check the Settings tab status box. Fields missing ' .
