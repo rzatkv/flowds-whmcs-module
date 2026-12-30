@@ -1,0 +1,273 @@
+<?php
+/** DashboardData — extracted from ApiController; same methods, same behavior. */
+
+namespace WHMCS\Module\Addon\Flowds\Http\Controllers\Concerns;
+
+use WHMCS\Module\Addon\Flowds\Models\Client;
+use WHMCS\Module\Addon\Flowds\Models\CustomField;
+use WHMCS\Module\Addon\Flowds\Models\HostingService;
+use WHMCS\Module\Addon\Flowds\Models\Product;
+use WHMCS\Module\Addon\Flowds\Models\ProductGroup;
+use WHMCS\Module\Addon\Flowds\Http\JsonResponse;
+use WHMCS\Module\Addon\Flowds\Services\ApiClient;
+use WHMCS\Module\Addon\Flowds\Services\FieldService;
+use WHMCS\Module\Addon\Flowds\Models\Queue;
+use WHMCS\Module\Addon\Flowds\Models\Setting;
+use WHMCS\Module\Addon\Flowds\Support\Phone;
+use WHMCS\Module\Addon\Flowds\Support\ShamsiDate;
+use WHMCS\Module\Addon\Flowds\Support\Translator;
+
+trait DashboardData
+{
+    private function dataDashboard(): array
+    {
+        $api = $this->api();
+        $errors = [];
+
+        $series = [];
+        if ($api !== null) {
+            try {
+                $charts = $api->charts(['kind' => 'monitor', 'range' => '30d']);
+                if (is_array($charts) && !empty($charts['ok'])) {
+                    $series = self::chartSeries(
+                        isset($charts['data']) ? $charts['data'] : null,
+                        $this->settings['language']
+                    );
+                } else {
+                    $errors[] = self::resultError($charts, 'Chart data could not be loaded.');
+                }
+            } catch (\Throwable $e) {
+                $errors[] = $e->getMessage();
+            }
+        } else {
+            $errors[] = 'FlowDS API client is not available.';
+        }
+
+        list($services, $servicesError) = $this->all($api, 'services');
+        if ($servicesError !== null) {
+            $errors[] = $servicesError;
+        }
+        list($purchases, $purchasesError) = $this->all($api, 'purchases');
+        if ($purchasesError !== null) {
+            $errors[] = $purchasesError;
+        }
+
+        $activeServices = null;
+        $usedGb = null;
+        if ($servicesError === null) {
+            $activeServices = 0;
+            $usedGb = 0.0;
+            foreach ($services as $service) {
+                if (!is_array($service)) {
+                    continue;
+                }
+                if (self::isActiveService($service)) {
+                    $activeServices++;
+                }
+                $used = self::serviceUsedGb($service);
+                if ($used !== null) {
+                    $usedGb += $used;
+                }
+            }
+        }
+        // Purchased = extra traffic actually on services (extra_traffic_bytes);
+        // purchases list is fallback only (its permission may be absent).
+        $purchasedGb = null;
+        if ($servicesError === null) {
+            $purchasedGb = 0.0;
+            foreach ($services as $service) {
+                if (is_array($service)) {
+                    $extra = self::gb($service, ['extra_traffic_gb', 'purchased_gb'], ['extra_traffic_bytes',
+                        'purchased_bytes']);
+                    if ($extra !== null) { $purchasedGb += $extra; }
+                }
+            }
+        }
+        if ($purchasedGb === null && $purchasesError === null) {
+            $purchasedGb = 0.0;
+            foreach ($purchases as $purchase) {
+                if (!is_array($purchase)) {
+                    continue;
+                }
+                $gb = self::gb($purchase, ['gb', 'amount_gb', 'traffic_gb', 'purchased_gb', 'extra_traffic_gb'],
+                    ['bytes', 'amount_bytes', 'extra_traffic_bytes']);
+                if ($gb !== null) {
+                    $purchasedGb += $gb;
+                }
+            }
+        }
+
+        return [
+            'cards' => [
+                'active_services' => $activeServices,
+                'purchased_gb' => $purchasedGb,
+                'used_gb' => $usedGb,
+            ],
+            'series' => $series,
+            'errors' => array_values(array_unique($errors)),
+        ];
+    }
+
+    private function dataCustomers(): array
+    {
+        $api = $this->api();
+        $errors = [];
+        list($customers, $customersError) = $this->all($api, 'customers');
+        if ($customersError !== null) {
+            $errors[] = $customersError;
+        }
+        list($services, $servicesError) = $this->all($api, 'services');
+        if ($servicesError !== null) {
+            $errors[] = $servicesError;
+        }
+
+        // Active service counts keyed by customer_code and by internal id.
+        $byCode = [];
+        $byId = [];
+        foreach ($services as $service) {
+            if (!is_array($service) || !self::isActiveService($service)) {
+                continue;
+            }
+            $code = self::pick($service, ['customer_code']);
+            if ($code === null && isset($service['customer']) && is_array($service['customer'])) {
+                $code = self::pick($service['customer'], ['customer_code', 'code']);
+            }
+            if ($code !== null && $code !== '') {
+                $byCode[(string) $code] = isset($byCode[(string) $code]) ? $byCode[(string) $code] + 1 : 1;
+            }
+            $customerId = self::pick($service, ['customer_id']);
+            if ($customerId === null && isset($service['customer']) && is_numeric($service['customer'])) {
+                $customerId = $service['customer'];
+            }
+            if ($customerId !== null && $customerId !== '') {
+                $byId[(string) $customerId] = isset($byId[(string) $customerId]) ? $byId[(string) $customerId] + 1
+                    : 1;
+            }
+        }
+
+        // Dedupe by customer_code (fallback: internal id, then email).
+        $deduped = [];
+        foreach ($customers as $customer) {
+            if (!is_array($customer)) {
+                continue;
+            }
+            $code = self::pick($customer, ['customer_code', 'code']);
+            $id = self::pick($customer, ['id']);
+            $email = self::pick($customer, ['email']);
+            $key = $code !== null && $code !== ''
+                ? 'code:' . $code
+                : ($id !== null ? 'id:' . $id : 'email:' . strtolower((string) $email));
+            if (!isset($deduped[$key])) {
+                $deduped[$key] = [
+                    'customer_code' => $code !== null ? (string) $code : null,
+                    'name' => self::label(self::pick($customer, ['name', 'full_name', 'company', 'company_name',
+                        'title'])),
+                    'email' => $email !== null ? (string) $email : null,
+                    'phone' => ($phone = self::pick($customer, ['phone', 'mobile', 'phonenumber'])) !== null
+                        ? (string) $phone : null,
+                    '_id' => $id,
+                ];
+            } else {
+                foreach (['name', 'email', 'phone'] as $field) {
+                    if (empty($deduped[$key][$field])) {
+                        $value = self::pick($customer, [$field, 'full_name', 'mobile']);
+                        if ($value !== null) {
+                            $deduped[$key][$field] = (string) $value;
+                        }
+                    }
+                }
+            }
+        }
+
+        // Intersection only: a customer is listed only when present in
+        // BOTH FlowDS (API list above) and WHMCS (tblclients). Primary
+        // match is customer_code = WHMCS userid; exact unique email or
+        // phone is only a fallback when the code does not match.
+        $whmcsById = [];
+        $whmcsByEmail = [];
+        $whmcsByPhone = [];
+        if (self::capsuleAvailable()) {
+            try {
+                $rows = Client::query()
+                    ->select('id', 'firstname', 'lastname', 'companyname', 'email', 'phonenumber')
+                    ->get();
+                foreach ($rows as $row) {
+                    $client = [
+                        'id' => (int) $row->id,
+                        'name' => trim(trim((string) ($row->firstname ?? '')) . ' ' . trim((string) (
+                            $row->lastname ?? ''))),
+                        'company' => trim((string) ($row->companyname ?? '')),
+                        'email' => trim((string) ($row->email ?? '')),
+                        'phone' => Phone::normalize((string) ($row->phonenumber ?? '')),
+                    ];
+                    if ($client['name'] === '') {
+                        $client['name'] = $client['company'];
+                    }
+                    $whmcsById[(string) $client['id']] = $client;
+                    $emailKey = strtolower($client['email']);
+                    if ($emailKey !== '') {
+                        $whmcsByEmail[$emailKey] = isset($whmcsByEmail[$emailKey]) ? null : $client;
+                    }
+                    $phoneKey = Phone::normalize($client['phone']);
+                    if ($phoneKey !== '' && $phoneKey !== null) {
+                        $whmcsByPhone[$phoneKey] = isset($whmcsByPhone[$phoneKey]) ? null : $client;
+                    }
+                }
+            } catch (\Throwable $e) {
+                $whmcsById = [];
+            }
+        }
+
+        $out = [];
+        $seenWhmcs = [];
+        foreach ($deduped as $customer) {
+            $code = $customer['customer_code'];
+            $client = ($code !== null && ctype_digit($code) && isset($whmcsById[$code]))
+                ? $whmcsById[$code] : null;
+            if ($client === null && !empty($customer['email'])) {
+                $emailKey = strtolower(trim((string) $customer['email']));
+                $client = $whmcsByEmail[$emailKey] ?? null;
+            }
+            if ($client === null && !empty($customer['phone'])) {
+                $phoneKey = Phone::normalize((string) $customer['phone']);
+                $client = ($phoneKey !== '' && $phoneKey !== null)
+                    ? ($whmcsByPhone[$phoneKey] ?? null) : null;
+            }
+            if ($client === null || isset($seenWhmcs[$client['id']])) {
+                continue; // API-only (or duplicate) — never listed.
+            }
+            $seenWhmcs[$client['id']] = true;
+            $apiCode = $code;
+            $code = (string) $client['id'];
+            $count = null;
+            if ($servicesError === null) {
+                $count = 0;
+                if ($apiCode !== null && isset($byCode[$apiCode])) {
+                    $count = $byCode[$apiCode];
+                } elseif (isset($byCode[$code])) {
+                    $count = $byCode[$code];
+                } elseif ($customer['_id'] !== null && isset($byId[(string) $customer['_id']])) {
+                    $count = $byId[(string) $customer['_id']];
+                }
+            }
+            $out[] = [
+                'customer_code' => $code,
+                'name' => $client['name'] !== '' ? $client['name'] : $customer['name'],
+                'email' => $client['email'] !== '' ? $client['email'] : $customer['email'],
+                'phone' => $client['phone'] !== '' ? $client['phone'] : Phone::normalize((string) $customer['phone']),
+                'active_services' => $count,
+                // customer_code is the WHMCS client id (numeric, no prefix).
+                'whmcs_url' => ($code !== null && ctype_digit($code))
+                    ? 'clientssummary.php?userid=' . (int) $code
+                    : null,
+            ];
+        }
+        usort($out, static function ($a, $b) {
+            $cmp = strcasecmp((string) $a['name'], (string) $b['name']);
+            return $cmp !== 0 ? $cmp : strcmp((string) $a['customer_code'], (string) $b['customer_code']);
+        });
+
+        return ['customers' => $out, 'errors' => array_values(array_unique($errors))];
+    }
+
+}

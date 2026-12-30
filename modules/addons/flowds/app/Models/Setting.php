@@ -19,8 +19,10 @@ if (!defined("WHMCS")) {
 use WHMCS\Database\Capsule;
 use WHMCS\Module\Addon\Flowds\Support\Phone;
 
-final class Setting
+final class Setting extends \WHMCS\Module\Addon\Flowds\Database\Model
 {
+    protected $table = 'mod_flowds_settings';
+
     /**
      * @return array{base_url:string, api_key:string, refresh_minutes:int, language:string}
      */
@@ -34,7 +36,7 @@ final class Setting
         ];
 
         try {
-            $rows = Capsule::table('tbladdonmodules')
+            $rows = AddonModule::query()
                 ->where('module', 'flowds')
                 ->pluck('value', 'setting');
             $values = is_object($rows) && method_exists($rows, 'toArray')
@@ -113,7 +115,7 @@ final class Setting
         }
         Schema::ensure();
         $now = date('Y-m-d H:i:s');
-        Capsule::table('mod_flowds_settings')->updateOrInsert(
+        Setting::query()->updateOrInsert(
             ['setting' => 'phone_field'],
             ['value' => $value, 'updated_at' => $now, 'created_at' => $now]
         );
@@ -129,7 +131,7 @@ final class Setting
      */
     public static function clientFields(string $language): array
     {
-        $rows = Capsule::table('tblcustomfields')
+        $rows = CustomField::query()
             ->select('id', 'fieldname')
             ->where('type', 'client')
             ->orderBy('sortorder')
@@ -156,12 +158,12 @@ final class Setting
         try {
             $source = self::phoneFieldSource();
             if ($source['type'] === 'client_field' && $source['field_id'] !== null) {
-                $value = Capsule::table('tblcustomfieldsvalues')
+                $value = CustomFieldValue::query()
                     ->where('fieldid', $source['field_id'])
                     ->where('relid', $userId)
                     ->value('value');
             } else {
-                $value = Capsule::table('tblclients')
+                $value = Client::query()
                     ->where('id', $userId)
                     ->value('phonenumber');
             }
@@ -177,7 +179,7 @@ final class Setting
     private static function isClientField(int $fieldId): bool
     {
         try {
-            return Capsule::table('tblcustomfields')
+            return CustomField::query()
                 ->where('type', 'client')
                 ->where('id', $fieldId)
                 ->exists();
@@ -191,7 +193,7 @@ final class Setting
     {
         try {
             Schema::ensure();
-            $value = Capsule::table('mod_flowds_settings')
+            $value = Setting::query()
                 ->where('setting', $setting)
                 ->value('value');
             return $value === null ? null : (string) $value;

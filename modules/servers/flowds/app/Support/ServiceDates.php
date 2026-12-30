@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace WHMCS\Module\Server\Flowds\Support;
 
+use WHMCS\Module\Addon\Flowds\Models\HostingService;
 use WHMCS\Database\Capsule;
 
 /** WHMCS billing-period dates (regdate / nextduedate) for a service. */
@@ -29,7 +30,7 @@ final class ServiceDates
 
         if ((empty($regdate) || empty($nextDueDate)) && !empty($params['serviceid'])) {
             try {
-                $row = Capsule::table('tblhosting')
+                $row = HostingService::query()
                     ->where('id', (int) $params['serviceid'])
                     ->first(array('regdate', 'nextduedate'));
                 if ($row) {

@@ -19,8 +19,10 @@ if (!defined("WHMCS")) {
 use WHMCS\Database\Capsule;
 use WHMCS\Module\Addon\Flowds\Services\ApiClient;
 
-final class Queue
+final class Queue extends \WHMCS\Module\Addon\Flowds\Database\Model
 {
+    protected $table = 'mod_flowds_queue';
+
     private const MAX_ATTEMPTS = 8;
 
     /** Create the queue/link tables when missing (see Schema). */
@@ -47,7 +49,7 @@ final class Queue
         self::ensureTables();
         $now = date('Y-m-d H:i:s');
         try {
-            $inserted = Capsule::table('mod_flowds_queue')->insertOrIgnore([
+            $inserted = Queue::query()->insertOrIgnore([
                 'type' => 'traffic',
                 'hostingaddon_id' => $hostingAddonId,
                 'serviceid' => $serviceId,
@@ -86,7 +88,7 @@ final class Queue
 
         // A worker that died mid-claim must not strand a row forever.
         try {
-            Capsule::table('mod_flowds_queue')
+            Queue::query()
                 ->where('status', 'processing')
                 ->where('updated_at', '<', date('Y-m-d H:i:s', time() - 1800))
                 ->update(['status' => 'pending', 'updated_at' => $now]);
@@ -95,7 +97,7 @@ final class Queue
         }
 
         try {
-            $ids = Capsule::table('mod_flowds_queue')
+            $ids = Queue::query()
                 ->where('status', 'pending')
                 ->where(static function ($query) use ($now) {
                     $query->whereNull('next_attempt_at')
@@ -119,7 +121,7 @@ final class Queue
 
             // Atomic claim: only one runner wins the pending row.
             try {
-                $claimed = Capsule::table('mod_flowds_queue')
+                $claimed = Queue::query()
                     ->where('id', $id)
                     ->where('status', 'pending')
                     ->update([
@@ -134,7 +136,7 @@ final class Queue
                 continue;
             }
 
-            $row = Capsule::table('mod_flowds_queue')->where('id', $id)->first();
+            $row = Queue::query()->where('id', $id)->first();
             if (!$row) {
                 continue;
             }
@@ -156,7 +158,7 @@ final class Queue
                 && (string) $response['data']['service_code'] === (string) $row->serviceid
                 && abs(((float) $response['data']['bytes']) - ((float) $row->gb * 1073741824)) < 1;
             if ($verified) {
-                Capsule::table('mod_flowds_queue')
+                Queue::query()
                     ->where('id', $id)
                     ->update([
                         'status' => 'done',
@@ -188,7 +190,7 @@ final class Queue
                     time() + $backoffMinutes * 60
                 );
             }
-            Capsule::table('mod_flowds_queue')->where('id', $id)->update($update);
+            Queue::query()->where('id', $id)->update($update);
             $result['failed']++;
             $result['errors'][] = 'Queue #' . $id . ': ' . $error;
         }
@@ -201,7 +203,7 @@ final class Queue
     {
         self::ensureTables();
         try {
-            $id = Capsule::table('mod_flowds_queue')
+            $id = Queue::query()
                 ->where('hostingaddon_id', $hostingAddonId)
                 ->where('status', 'pending')
                 ->orderBy('id')->value('id');
@@ -209,7 +211,7 @@ final class Queue
         if (!$id) return ['processed'=>0,'done'=>0,'failed'=>0,'errors'=>[]];
         // Temporarily make due, then reuse atomic batch claim on this row only
         // by clearing backoff; processBatch claims oldest due rows, so scope:
-        try { Capsule::table('mod_flowds_queue')->where('id',(int)$id)->update(['next_attempt_at'=>null]); } catch (
+        try { Queue::query()->where('id',(int)$id)->update(['next_attempt_at'=>null]); } catch (
             \Throwable $e) {}
         return self::processBatch(5);
     }
@@ -230,7 +232,7 @@ final class Queue
             'last_processed_at' => null,
         ];
         try {
-            $rows = Capsule::table('mod_flowds_queue')
+            $rows = Queue::query()
                 ->select('status', Capsule::raw('COUNT(*) as total'))
                 ->groupBy('status')
                 ->get();
@@ -241,7 +243,7 @@ final class Queue
                 }
                 $stats['total'] += (int) $row->total;
             }
-            $last = Capsule::table('mod_flowds_queue')
+            $last = Queue::query()
                 ->whereIn('status', ['done', 'failed'])
                 ->max('updated_at');
             $stats['last_processed_at'] = $last !== null ? (string) $last : null;
@@ -256,7 +258,7 @@ final class Queue
     {
         self::ensureTables();
         try {
-            $rows = Capsule::table('mod_flowds_queue')
+            $rows = Queue::query()
                 ->orderBy('id', 'desc')
                 ->limit(max(1, $limit))
                 ->get();

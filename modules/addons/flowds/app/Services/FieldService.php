@@ -19,6 +19,7 @@ if (!defined("WHMCS")) {
     die("This file cannot be accessed directly");
 }
 
+use WHMCS\Module\Addon\Flowds\Models\CustomField;
 use WHMCS\Database\Capsule;
 
 final class FieldService
@@ -144,7 +145,7 @@ final class FieldService
             $name = $definition['name'];
             $options = $dynamicOptions[$name] ?? $definition['options'];
 
-            $existing = Capsule::table('tblcustomfields')
+            $existing = CustomField::query()
                 ->where('type', 'product')
                 ->where('relid', $productId)
                 ->where(static function ($query) use ($name) {
@@ -156,7 +157,7 @@ final class FieldService
             if ($existing) {
                 if (isset($dynamicOptions[$name])
                     && (string) $existing->fieldoptions !== $options) {
-                    Capsule::table('tblcustomfields')
+                    CustomField::query()
                         ->where('id', $existing->id)
                         ->update(['fieldoptions' => $options]);
                     $results[$name] = 'updated';
@@ -166,7 +167,7 @@ final class FieldService
                 continue;
             }
 
-            Capsule::table('tblcustomfields')->insert([
+            CustomField::query()->insert([
                 'type' => 'product',
                 'relid' => $productId,
                 'fieldname' => $name . '|' . $definition['label_fa'],
