@@ -22,37 +22,77 @@
 
     function renderLegend() {
         var el = $('#fd-chart-legend');
-        if (!el) { return; }
-        el.innerHTML = cache.chart.map(function (s, i) {
-            return '<span class="fd-legend-item"><span class="fd-legend-swatch" style="background:' +
-                palette[i % palette.length] + '"></span>' + esc(s.name || ('#' + (i + 1))) + '</span>';
-        }).join('');
+        if (!el) {
+            return;
+        }
+        el.innerHTML = cache.chart
+            .map(function (s, i) {
+                return (
+                    '<span class="fd-legend-item"><span class="fd-legend-swatch" style="background:' +
+                    palette[i % palette.length] +
+                    '"></span>' +
+                    esc(s.name || '#' + (i + 1)) +
+                    '</span>'
+                );
+            })
+            .join('');
     }
 
     function chartScales(w, h) {
-        var padL = w < 480 ? 76 : 88, padR = 16, padT = 14, padB = 34;
-        var minT = Infinity, maxT = -Infinity, maxV = 0;
+        var padL = w < 480 ? 76 : 88,
+            padR = 16,
+            padT = 14,
+            padB = 34;
+        var minT = Infinity,
+            maxT = -Infinity,
+            maxV = 0;
         cache.chart.forEach(function (s) {
             (s.points || []).forEach(function (p) {
                 if (p.t !== null && p.t !== undefined) {
-                    if (p.t < minT) { minT = p.t; }
-                    if (p.t > maxT) { maxT = p.t; }
+                    if (p.t < minT) {
+                        minT = p.t;
+                    }
+                    if (p.t > maxT) {
+                        maxT = p.t;
+                    }
                 }
-                if (isFinite(p.v) && p.v > maxV) { maxV = p.v; }
+                if (isFinite(p.v) && p.v > maxV) {
+                    maxV = p.v;
+                }
             });
         });
-        if (!isFinite(minT)) { return null; }
-        if (maxT === minT) { minT -= 3600000; maxT += 3600000; }
-        if (maxV <= 0) { maxV = 1; }
+        if (!isFinite(minT)) {
+            return null;
+        }
+        if (maxT === minT) {
+            minT -= 3600000;
+            maxT += 3600000;
+        }
+        if (maxV <= 0) {
+            maxV = 1;
+        }
         var pow = Math.pow(10, Math.floor(Math.log10(maxV)));
-        var nice = Math.ceil(maxV / pow * 2) / 2 * pow;
-        if (nice <= maxV) { nice = maxV * 1.1; }
+        var nice = (Math.ceil((maxV / pow) * 2) / 2) * pow;
+        if (nice <= maxV) {
+            nice = maxV * 1.1;
+        }
         return {
-            padL: padL, padR: padR, padT: padT, padB: padB,
-            minT: minT, maxT: maxT, maxV: nice,
-            x: function (time) { return padL + (time - minT) / (maxT - minT) * (w - padL - padR); },
-            y: function (v) { return h - padB - (v / nice) * (h - padT - padB); },
-            timeAt: function (px) { return minT + (px - padL) / (w - padL - padR) * (maxT - minT); }
+            padL: padL,
+            padR: padR,
+            padT: padT,
+            padB: padB,
+            minT: minT,
+            maxT: maxT,
+            maxV: nice,
+            x: function (time) {
+                return padL + ((time - minT) / (maxT - minT)) * (w - padL - padR);
+            },
+            y: function (v) {
+                return h - padB - (v / nice) * (h - padT - padB);
+            },
+            timeAt: function (px) {
+                return minT + ((px - padL) / (w - padL - padR)) * (maxT - minT);
+            },
         };
     }
 
@@ -67,8 +107,13 @@
     function fmtTipDate(ms) {
         var d = new Date(ms);
         try {
-            return new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'en-GB',
-                { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
+            return new Intl.DateTimeFormat(isFa ? 'fa-IR' : 'en-GB', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+            }).format(d);
         } catch (e) {
             return d.toISOString().slice(0, 16).replace('T', ' ');
         }
@@ -80,11 +125,20 @@
         var canvas = $('#fd-chart');
         var wrap = $('#fd-chart-wrap');
         var empty = $('#fd-chart-empty');
-        if (!canvas || !wrap) { return; }
-        var hasPoints = cache.chart.some(function (s) { return s.points && s.points.length; });
-        if (empty) { empty.style.display = hasPoints ? 'none' : 'flex'; }
-        var w = wrap.clientWidth, h = wrap.clientHeight;
-        if (!w || !h) { return; }
+        if (!canvas || !wrap) {
+            return;
+        }
+        var hasPoints = cache.chart.some(function (s) {
+            return s.points && s.points.length;
+        });
+        if (empty) {
+            empty.style.display = hasPoints ? 'none' : 'flex';
+        }
+        var w = wrap.clientWidth,
+            h = wrap.clientHeight;
+        if (!w || !h) {
+            return;
+        }
         var dpr = window.devicePixelRatio || 1;
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
@@ -92,19 +146,28 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
         var sc = chartScales(w, h);
-        if (!sc) { return; }
+        if (!sc) {
+            return;
+        }
 
-        ctx.font = '500 ' + (w < 480 ? 10 : 11) + 'px ' + (lang === 'english' ? 'Inter, Arial, sans-serif' : 'Vazirmatn, Tahoma, Arial, sans-serif');
+        ctx.font =
+            '500 ' +
+            (w < 480 ? 10 : 11) +
+            'px ' +
+            (lang === 'english' ? 'Inter, Arial, sans-serif' : 'Vazirmatn, Tahoma, Arial, sans-serif');
         /* Axis labels are number + unit (fmtGbText, RLM-prefixed in fa). */
         ctx.direction = 'ltr';
         /* horizontal grid + traffic axis (light theme) */
         var rows = 5;
         for (var i = 0; i <= rows; i++) {
-            var v = sc.maxV * i / rows;
+            var v = (sc.maxV * i) / rows;
             var y = sc.y(v);
             ctx.strokeStyle = i === 0 ? '#c9d8ec' : '#e2eaf5';
             ctx.lineWidth = 1;
-            ctx.beginPath(); ctx.moveTo(sc.padL, y); ctx.lineTo(w - sc.padR, y); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(sc.padL, y);
+            ctx.lineTo(w - sc.padR, y);
+            ctx.stroke();
             ctx.fillStyle = '#5b6b84';
             ctx.textAlign = 'right';
             ctx.fillText(fmtGbText(v), sc.padL - 8, y + 4);
@@ -114,10 +177,13 @@
         ctx.direction = isFa ? 'rtl' : 'ltr';
         ctx.textAlign = 'center';
         for (var c = 0; c <= cols; c++) {
-            var time = sc.minT + (sc.maxT - sc.minT) * c / cols;
+            var time = sc.minT + ((sc.maxT - sc.minT) * c) / cols;
             var x = sc.x(time);
             ctx.strokeStyle = 'rgba(226,234,245,.65)';
-            ctx.beginPath(); ctx.moveTo(x, sc.padT); ctx.lineTo(x, h - sc.padB); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, sc.padT);
+            ctx.lineTo(x, h - sc.padB);
+            ctx.stroke();
             ctx.fillStyle = '#5b6b84';
             /* Keep edge labels inside the plot area. */
             var labelX = Math.max(sc.padL + 20, Math.min(w - sc.padR - 20, x));
@@ -126,15 +192,28 @@
 
         /* series */
         cache.chart.forEach(function (s, idx) {
-            var pts = (s.points || []).filter(function (p) { return p.t !== null && p.t !== undefined && isFinite(p.v); })
-                .slice().sort(function (a, b) { return a.t - b.t; });
-            if (!pts.length) { return; }
+            var pts = (s.points || [])
+                .filter(function (p) {
+                    return p.t !== null && p.t !== undefined && isFinite(p.v);
+                })
+                .slice()
+                .sort(function (a, b) {
+                    return a.t - b.t;
+                });
+            if (!pts.length) {
+                return;
+            }
             var color = palette[idx % palette.length];
             /* area */
             ctx.beginPath();
             pts.forEach(function (p, j) {
-                var px = sc.x(p.t), py = sc.y(p.v);
-                if (j === 0) { ctx.moveTo(px, py); } else { ctx.lineTo(px, py); }
+                var px = sc.x(p.t),
+                    py = sc.y(p.v);
+                if (j === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
             });
             ctx.lineTo(sc.x(pts[pts.length - 1].t), h - sc.padB);
             ctx.lineTo(sc.x(pts[0].t), h - sc.padB);
@@ -147,8 +226,13 @@
             /* line */
             ctx.beginPath();
             pts.forEach(function (p, j) {
-                var px = sc.x(p.t), py = sc.y(p.v);
-                if (j === 0) { ctx.moveTo(px, py); } else { ctx.lineTo(px, py); }
+                var px = sc.x(p.t),
+                    py = sc.y(p.v);
+                if (j === 0) {
+                    ctx.moveTo(px, py);
+                } else {
+                    ctx.lineTo(px, py);
+                }
             });
             ctx.strokeStyle = color;
             ctx.lineWidth = 2.25;
@@ -180,11 +264,16 @@
             ctx.strokeStyle = 'rgba(14,127,214,.45)';
             ctx.lineWidth = 1;
             ctx.setLineDash([4, 4]);
-            ctx.beginPath(); ctx.moveTo(hx, sc.padT); ctx.lineTo(hx, h - sc.padB); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(hx, sc.padT);
+            ctx.lineTo(hx, h - sc.padB);
+            ctx.stroke();
             ctx.setLineDash([]);
             cache.chart.forEach(function (s, idx) {
                 var near = nearestPoint(s, hoverTime);
-                if (!near) { return; }
+                if (!near) {
+                    return;
+                }
                 ctx.fillStyle = palette[idx % palette.length];
                 ctx.beginPath();
                 ctx.arc(sc.x(near.t), sc.y(near.v), 4.5, 0, Math.PI * 2);
@@ -198,11 +287,17 @@
 
     function nearestPoint(series, time) {
         var pts = series.points || [];
-        var best = null, bestDiff = Infinity;
+        var best = null,
+            bestDiff = Infinity;
         pts.forEach(function (p) {
-            if (p.t === null || p.t === undefined) { return; }
+            if (p.t === null || p.t === undefined) {
+                return;
+            }
             var diff = Math.abs(p.t - time);
-            if (diff < bestDiff) { bestDiff = diff; best = p; }
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                best = p;
+            }
         });
         return best;
     }
@@ -211,31 +306,50 @@
         var canvas = $('#fd-chart');
         var wrap = $('#fd-chart-wrap');
         var tip = $('#fd-chart-tip');
-        if (!canvas || !wrap || !tip) { return; }
+        if (!canvas || !wrap || !tip) {
+            return;
+        }
         canvas.addEventListener('mousemove', function (ev) {
             var rect = canvas.getBoundingClientRect();
             var px = ev.clientX - rect.left;
             var sc = chartScales(wrap.clientWidth, wrap.clientHeight);
-            if (!sc) { return; }
+            if (!sc) {
+                return;
+            }
             hoverTime = sc.timeAt(px);
             if (hoverTime < sc.minT || hoverTime > sc.maxT) {
-                hoverTime = null; tip.style.display = 'none'; drawChart(); return;
+                hoverTime = null;
+                tip.style.display = 'none';
+                drawChart();
+                return;
             }
             drawChart();
-            var rowsHtml = cache.chart.map(function (s, idx) {
-                var near = nearestPoint(s, hoverTime);
-                if (!near) { return ''; }
-                return '<div class="fd-tip-row"><span><span class="fd-legend-swatch" style="background:' +
-                    palette[idx % palette.length] + '"></span> ' + esc(s.name || '') + '</span><strong>' +
-                    esc(fmtGbText(near.v)) + '</strong></div>';
-            }).join('');
+            var rowsHtml = cache.chart
+                .map(function (s, idx) {
+                    var near = nearestPoint(s, hoverTime);
+                    if (!near) {
+                        return '';
+                    }
+                    return (
+                        '<div class="fd-tip-row"><span><span class="fd-legend-swatch" style="background:' +
+                        palette[idx % palette.length] +
+                        '"></span> ' +
+                        esc(s.name || '') +
+                        '</span><strong>' +
+                        esc(fmtGbText(near.v)) +
+                        '</strong></div>'
+                    );
+                })
+                .join('');
             tip.innerHTML = '<div class="fd-tip-time">' + esc(fmtTipDate(hoverTime)) + '</div>' + rowsHtml;
             tip.style.display = 'block';
             var tipW = tip.offsetWidth;
             var left = px + 16;
-            if (left + tipW > wrap.clientWidth) { left = px - tipW - 16; }
+            if (left + tipW > wrap.clientWidth) {
+                left = px - tipW - 16;
+            }
             tip.style.left = Math.max(4, left) + 'px';
-            tip.style.top = Math.max(4, (ev.clientY - rect.top) - 10) + 'px';
+            tip.style.top = Math.max(4, ev.clientY - rect.top - 10) + 'px';
         });
         canvas.addEventListener('mouseleave', function () {
             hoverTime = null;
@@ -243,8 +357,15 @@
             drawChart();
         });
         if (window.ResizeObserver) {
-            new ResizeObserver(function () { if (currentTab === 'dashboard') { drawChart(); } }).observe(wrap);
+            new ResizeObserver(function () {
+                if (currentTab === 'dashboard') {
+                    drawChart();
+                }
+            }).observe(wrap);
         }
-        window.addEventListener('resize', function () { if (currentTab === 'dashboard') { drawChart(); } });
+        window.addEventListener('resize', function () {
+            if (currentTab === 'dashboard') {
+                drawChart();
+            }
+        });
     })();
-

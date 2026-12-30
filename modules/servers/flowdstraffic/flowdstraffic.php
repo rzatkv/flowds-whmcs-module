@@ -37,7 +37,7 @@ if (!defined('WHMCS')) {
 // autoloader is loaded lazily inside the lifecycle functions below.
 function flowdstraffic_load_lib()
 {
-    require_once __DIR__ . '/lib/autoload.php';
+    require_once __DIR__ . '/vendor/autoload.php';
 }
 
 function flowdstraffic_MetaData()
@@ -74,7 +74,7 @@ function flowdstraffic_ConfigOptions()
 function flowdstraffic_CreateAccount(array $params)
 {
     flowdstraffic_load_lib();
-    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::create($params);
+    return \WHMCS\Module\Server\FlowdsTraffic\Http\Controllers\TrafficAddonController::create($params);
 }
 
 /**
@@ -86,7 +86,7 @@ function flowdstraffic_CreateAccount(array $params)
 function flowdstraffic_TerminateAccount(array $params)
 {
     flowdstraffic_load_lib();
-    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::terminate($params);
+    return \WHMCS\Module\Server\FlowdsTraffic\Http\Controllers\TrafficAddonController::terminate($params);
 }
 
 /**
@@ -97,5 +97,5 @@ function flowdstraffic_TerminateAccount(array $params)
 function flowdstraffic_ClientArea(array $params)
 {
     flowdstraffic_load_lib();
-    return \WHMCS\Module\Server\FlowdsTraffic\Application\TrafficAddonService::clientArea($params);
+    return \WHMCS\Module\Server\FlowdsTraffic\Http\Controllers\TrafficAddonController::clientArea($params);
 }

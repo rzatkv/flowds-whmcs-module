@@ -36,10 +36,9 @@ if (!defined('WHMCS')) {
     die('This file cannot be accessed directly');
 }
 
-require_once __DIR__ . '/lib/autoload.php';
+require_once __DIR__ . '/vendor/autoload.php';
 
-use WHMCS\Module\Server\Flowds\Application\ClientAreaPresenter;
-use WHMCS\Module\Server\Flowds\Application\ServiceProvisioner;
+use WHMCS\Module\Server\Flowds\Http\Controllers\ServiceController;
 use WHMCS\Module\Server\Flowds\Support\Config;
 use WHMCS\Module\Server\Flowds\Support\SharedLibrary;
 
@@ -58,27 +57,27 @@ function flowds_ConfigOptions()
 
 function flowds_CreateAccount(array $params)
 {
-    return ServiceProvisioner::create($params);
+    return ServiceController::create($params);
 }
 
 function flowds_SuspendAccount(array $params)
 {
-    return ServiceProvisioner::suspend($params);
+    return ServiceController::suspend($params);
 }
 
 function flowds_UnsuspendAccount(array $params)
 {
-    return ServiceProvisioner::unsuspend($params);
+    return ServiceController::unsuspend($params);
 }
 
 function flowds_TerminateAccount(array $params)
 {
-    return ServiceProvisioner::terminate($params);
+    return ServiceController::terminate($params);
 }
 
 function flowds_Renew(array $params)
 {
-    return ServiceProvisioner::renew($params);
+    return ServiceController::renew($params);
 }
 
 function flowds_AdminCustomButtonArray()
@@ -91,12 +90,12 @@ function flowds_AdminCustomButtonArray()
 /** Admin custom button: pull usage from FlowDS and refresh the link row. */
 function flowds_syncusage(array $params)
 {
-    return ServiceProvisioner::syncUsage($params);
+    return ServiceController::syncUsage($params);
 }
 
 function flowds_AdminServicesTabFields(array $params)
 {
-    return ServiceProvisioner::adminTabFields($params);
+    return ServiceController::adminTabFields($params);
 }
 
 /**
@@ -105,5 +104,5 @@ function flowds_AdminServicesTabFields(array $params)
  */
 function flowds_ClientArea(array $params)
 {
-    return ClientAreaPresenter::present($params);
+    return ServiceController::clientArea($params);
 }

@@ -16,7 +16,7 @@ $root = dirname(__DIR__);
 $init = $root . '/init.php';
 if (!is_file($init)) { http_response_code(500); exit("WHMCS init.php not found\n"); }
 require_once $init;
-$autoload = $root . '/modules/addons/flowds/lib/autoload.php';
+$autoload = $root . '/modules/addons/flowds/vendor/autoload.php';
 if (!is_file($autoload)) { http_response_code(500); exit("FlowDS module not found\n"); }
 require_once $autoload;
 
@@ -29,5 +29,5 @@ if (!$isCli) {
     }
     header('Content-Type: text/plain; charset=utf-8');
 }
-\WHMCS\Module\Addon\Flowds\Application\QueueService::processCron();
+\WHMCS\Module\Addon\Flowds\Services\QueueService::processCron();
 echo "FlowDS queue processed\n";

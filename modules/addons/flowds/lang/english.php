@@ -177,6 +177,13 @@ $_ADDONLANG = array(
         'period end date (ends_at) in FlowDS is corrected at the same moment so both sides always agree; the sync ' .
         'is automatic and a FlowDS failure is only written to the WHMCS activity log, never breaking the service ' .
         'save.',
+    'help_calc_title' => 'How traffic is calculated',
+    'help_calc_body' => 'Counting is based on raw bytes and is never rounded: every byte the device reports is added '
+        . 'exactly as-is. Units are decimal and shown with the number before the unit, for example 100 GB '
+        . 'and 3 TB, where 1000 GB equals 1 TB. A service\'s total allowance is its monthly quota plus any '
+        . 'purchased traffic addon amount. Remaining traffic is the total allowance minus the used traffic. '
+        . 'All counting and calculation happens inside FlowDS; this module only displays the numbers FlowDS '
+        . 'reports and never recalculates or rounds them.',
     'help_troubleshooting_title' => 'Troubleshooting',
     'help_troubleshooting_body' => 'API not connected: check the base URL (it must end with /api/v1/), the API key' .
         ' and its permissions, then re-check the Settings tab status box. Fields missing on a product: select its ' .

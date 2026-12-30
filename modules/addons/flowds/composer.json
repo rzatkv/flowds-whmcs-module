@@ -1,0 +1,16 @@
+{
+    "name": "rzatkv/flowds-whmcs-module",
+    "description": "FlowDS WHMCS addon and server modules (Laravel-style structure: Models, Http/Controllers, Http/Router, Providers, Services, Views).",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "WHMCS\\Module\\Addon\\Flowds\\": "app/",
+            "WHMCS\\Module\\Server\\Flowds\\": "../../servers/flowds/app/",
+            "WHMCS\\Module\\Server\\FlowdsTraffic\\": "../../servers/flowdstraffic/app/"
+        }
+    }
+}
