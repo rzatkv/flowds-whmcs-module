@@ -92,6 +92,7 @@ aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
 </div>
 <div class="fd-table-wrap">
 <table class="fd-table"><thead><tr>
+<th><?= $e($L('col_id', 'ID', 'شناسه')) ?></th>
 <th><?= $e($L('col_purchase_datetime', 'Purchase Date & Time',
     'تاریخ و ساعت خرید ترافیک')) ?></th>
 <th><?= $e($L('col_service', 'Service', 'سرویس')) ?></th>
@@ -101,7 +102,6 @@ aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
     'مقدار ترافیک خریداری‌شده')) ?></th>
 <th><?= $e($L('col_price', 'Amount', 'مبلغ')) ?></th>
 <th><?= $e($L('col_state', 'Applied State', 'وضعیت اعمال')) ?></th>
-<th><?= $e($L('col_id', 'ID', 'شناسه')) ?></th>
 </tr></thead><tbody id="fd-purchases-body">
 <tr class="fd-empty-row"><td colspan="8"><?= $loading ?></td></tr>
 </tbody></table></div>

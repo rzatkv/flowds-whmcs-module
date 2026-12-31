@@ -337,3 +337,55 @@
         max-width: 100%;
     }
 }
+
+/* Popup table fits its dialog at every size: no horizontal scroll.
+   Columns wrap instead of forcing the table wider than the popup. */
+.flowds-admin .fd-modal-table {
+    overflow-x: hidden;
+}
+.flowds-admin .fd-modal-table .fd-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 12.5px;
+}
+.flowds-admin .fd-modal-table .fd-table th,
+.flowds-admin .fd-modal-table .fd-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    padding: 8px 7px;
+}
+.flowds-admin .fd-modal-table .fd-table .fd-num {
+    white-space: normal;
+}
+.flowds-admin .fd-modal-table .fd-btn {
+    white-space: normal;
+    padding: 6px 8px;
+    font-size: 12px;
+}
+@media (max-width: 900px) {
+    .flowds-admin .fd-modal-table .fd-table {
+        font-size: 11.5px;
+    }
+    .flowds-admin .fd-modal-table .fd-table th,
+    .flowds-admin .fd-modal-table .fd-table td {
+        padding: 6px 4px;
+    }
+    .flowds-admin .fd-modal-table .fd-btn-icon {
+        display: none;
+    }
+}
+@media (max-width: 560px) {
+    .flowds-admin .fd-modal-table .fd-table {
+        font-size: 10.5px;
+    }
+    .flowds-admin .fd-modal-table .fd-table th,
+    .flowds-admin .fd-modal-table .fd-table td {
+        padding: 5px 3px;
+    }
+    .flowds-admin .fd-modal-table .fd-badge {
+        padding: 2px 6px;
+        font-size: 10px;
+    }
+}

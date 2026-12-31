@@ -481,6 +481,9 @@
                       return (
                           '<tr>' +
                           '<td class="fd-num">' +
+                          esc(r.id === null || r.id === undefined ? '—' : r.id) +
+                          '</td>' +
+                          '<td class="fd-num">' +
                           esc(r.created_display || r.created_at || '—') +
                           '</td>' +
                           '<td class="fd-num">' +
@@ -501,9 +504,6 @@
                           '<td>' +
                           statusBadge(state) +
                           err +
-                          '</td>' +
-                          '<td class="fd-num">' +
-                          esc(r.id === null || r.id === undefined ? '—' : r.id) +
                           '</td></tr>'
                       );
                   })
