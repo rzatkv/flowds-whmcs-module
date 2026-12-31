@@ -210,3 +210,111 @@
         height: 34px;
     }
 }
+
+/* Purchases toolbar: responsive sizing + WHMCS theme-proofing.
+   Layout only — ids, DOM order and click behaviour are untouched. */
+.flowds-admin .fd-purchases-toolbar .fd-field label {
+    margin: 0;
+}
+.flowds-admin .fd-purchases-toolbar .fd-field .fd-input,
+.flowds-admin .fd-purchases-toolbar .fd-field .fd-select {
+    flex: none;
+    height: 40px;
+    margin: 0;
+}
+.flowds-admin .fd-purchases-toolbar button {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    line-height: 1.45;
+}
+
+/* Apply/Clear: reserve the real content width; wrap, never overflow. */
+.flowds-admin .fd-purchases-toolbar .fd-field-actions {
+    flex: 1 1 288px;
+    flex-wrap: wrap;
+}
+.flowds-admin .fd-purchases-toolbar .fd-field-actions .fd-btn {
+    flex: 1 1 140px;
+    min-width: 0;
+    justify-content: center;
+}
+
+/* Export cards: compact and transparent; colour lives on the icon. */
+.flowds-admin .fd-purchases-toolbar .fd-export-cards {
+    flex: 0 1 380px;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-card {
+    flex: 1 1 160px;
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px 10px;
+    background: transparent;
+    border-color: var(--fd-border);
+    box-shadow: none;
+    color: var(--fd-text);
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-xlsx,
+.flowds-admin .fd-purchases-toolbar .fd-export-pdf {
+    background: transparent;
+    box-shadow: none;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-card:hover {
+    background: transparent;
+    border-color: var(--fd-border-strong);
+    box-shadow: 0 6px 16px rgba(16, 42, 80, 0.08);
+    filter: none;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-icon {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    box-shadow: none;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-icon svg {
+    width: 24px;
+    height: 24px;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-xlsx .fd-export-icon {
+    color: #15803d;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-pdf .fd-export-icon {
+    color: #b91c1c;
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-text strong {
+    color: var(--fd-text);
+}
+.flowds-admin .fd-purchases-toolbar .fd-export-text small,
+.flowds-admin .fd-purchases-toolbar .fd-export-arrow {
+    color: var(--fd-muted);
+}
+
+@media (max-width: 640px) {
+    .flowds-admin .fd-purchases-toolbar .fd-field-actions {
+        flex-basis: 100%;
+    }
+    .flowds-admin .fd-purchases-toolbar .fd-export-cards {
+        flex: 0 1 100%;
+        max-width: 420px;
+    }
+    .flowds-admin .fd-purchases-toolbar .fd-export-card {
+        flex-basis: 124px;
+        gap: 8px;
+        padding: 8px;
+    }
+    .flowds-admin .fd-purchases-toolbar .fd-export-icon {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (max-width: 380px) {
+    .flowds-admin .fd-purchases-toolbar .fd-field-actions .fd-btn {
+        padding-inline: 10px;
+        white-space: normal;
+        text-align: center;
+    }
+}

@@ -50,7 +50,7 @@
         var q = ($('#fd-customers-search') || {}).value || '';
         var rows = cache.customers.filter(function (r) {
             return matches(r, q, ['customer_code', 'name', 'email', 'company',
-                'phone', 'services_search']);
+                'phone', 'services_search', 'active_service_names']);
         });
         var pageRows = paginate('customers', rows);
         $('#fd-customers-body').innerHTML = pageRows.length
@@ -63,6 +63,9 @@
                             esc(t('view_client', 'Client Profile')) +
                             '</a>'
                           : '<span class="fd-muted">—</span>';
+                      var serviceNames = Array.isArray(r.active_service_names)
+                          ? r.active_service_names.filter(Boolean)
+                          : [];
                       return (
                           '<tr>' +
                           '<td>' +
@@ -74,8 +77,10 @@
                           '<td class="fd-num">' +
                           esc(r.email || '—') +
                           '</td>' +
-                          '<td class="fd-num">' +
-                          fmtNum(r.active_services) +
+                          '<td>' +
+                          (serviceNames.length
+                              ? serviceNames.map(esc).join('<br>')
+                              : '<span class="fd-muted">—</span>') +
                           '</td>' +
                           '<td>' +
                           link +

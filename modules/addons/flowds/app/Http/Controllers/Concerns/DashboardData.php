@@ -121,19 +121,68 @@ trait DashboardData
             $errors[] = $servicesError;
         }
 
-        // Active service counts keyed by customer_code and by internal id.
+        // WHMCS services by id: owner + domain, used to name a
+        // customer's active dedicated servers (never just count them).
+        $whmcsServices = [];
+        if (self::capsuleAvailable()) {
+            try {
+                foreach (HostingService::query()
+                    ->select('id', 'userid', 'domain')
+                    ->get() as $row) {
+                    $whmcsServices[(string) (int) $row->id] = [
+                        'userid' => (string) (int) $row->userid,
+                        'domain' => trim((string) ($row->domain ?? '')),
+                    ];
+                }
+            } catch (\Throwable $e) {
+                $whmcsServices = [];
+            }
+        }
+
+        // Active service counts and names, keyed by customer_code
+        // and by internal id. The name is the dedicated server name
+        // from FlowDS, falling back to the WHMCS service domain.
         $byCode = [];
         $byId = [];
+        $namesByCode = [];
+        $namesById = [];
         foreach ($services as $service) {
             if (!is_array($service) || !self::isActiveService($service)) {
                 continue;
             }
+            $serviceCode = self::pick($service, ['service_code', 'code', 'id']);
+            $whmcsService = ($serviceCode !== null
+                && ctype_digit((string) $serviceCode))
+                ? ($whmcsServices[(string) (int) $serviceCode] ?? null)
+                : null;
+            $serviceName = self::label(self::pick(
+                $service,
+                ['name', 'server_name', 'hostname', 'title', 'domain']
+            ));
+            if ($serviceName === null && $whmcsService !== null
+                && $whmcsService['domain'] !== '') {
+                $serviceName = $whmcsService['domain'];
+            }
+            $nameKey = ($serviceCode !== null && $serviceCode !== '')
+                ? (string) $serviceCode : (string) $serviceName;
             $code = self::pick($service, ['customer_code']);
             if ($code === null && isset($service['customer']) && is_array($service['customer'])) {
                 $code = self::pick($service['customer'], ['customer_code', 'code']);
             }
+            $ownerCodes = [];
             if ($code !== null && $code !== '') {
-                $byCode[(string) $code] = isset($byCode[(string) $code]) ? $byCode[(string) $code] + 1 : 1;
+                $ownerCodes[] = (string) $code;
+            }
+            if ($whmcsService !== null
+                && !in_array($whmcsService['userid'], $ownerCodes, true)) {
+                $ownerCodes[] = $whmcsService['userid'];
+            }
+            foreach ($ownerCodes as $ownerCode) {
+                $byCode[$ownerCode] = isset($byCode[$ownerCode])
+                    ? $byCode[$ownerCode] + 1 : 1;
+                if ($serviceName !== null && $serviceName !== '') {
+                    $namesByCode[$ownerCode][$nameKey] = $serviceName;
+                }
             }
             $customerId = self::pick($service, ['customer_id']);
             if ($customerId === null && isset($service['customer']) && is_numeric($service['customer'])) {
@@ -142,6 +191,9 @@ trait DashboardData
             if ($customerId !== null && $customerId !== '') {
                 $byId[(string) $customerId] = isset($byId[(string) $customerId]) ? $byId[(string) $customerId] + 1
                     : 1;
+                if ($serviceName !== null && $serviceName !== '') {
+                    $namesById[(string) $customerId][$nameKey] = $serviceName;
+                }
             }
         }
 
@@ -168,19 +220,10 @@ trait DashboardData
                 );
             }
         }
-        if (self::capsuleAvailable()) {
-            try {
-                foreach (HostingService::query()
-                    ->select('id', 'userid', 'domain')
-                    ->get() as $row) {
-                    $serviceIndex[(string) (int) $row->userid][] = trim(
-                        ((string) (int) $row->id) . ' '
-                        . ((string) ($row->domain ?? ''))
-                    );
-                }
-            } catch (\Throwable $e) {
-                // API index above still applies.
-            }
+        foreach ($whmcsServices as $serviceId => $whmcsService) {
+            $serviceIndex[$whmcsService['userid']][] = trim(
+                $serviceId . ' ' . $whmcsService['domain']
+            );
         }
 
         // Dedupe by customer_code (fallback: internal id, then email).
@@ -278,14 +321,20 @@ trait DashboardData
             $apiCode = $code;
             $code = (string) $client['id'];
             $count = null;
+            $serviceNames = [];
             if ($servicesError === null) {
                 $count = 0;
                 if ($apiCode !== null && isset($byCode[$apiCode])) {
                     $count = $byCode[$apiCode];
+                    $serviceNames = array_values($namesByCode[$apiCode] ?? []);
                 } elseif (isset($byCode[$code])) {
                     $count = $byCode[$code];
+                    $serviceNames = array_values($namesByCode[$code] ?? []);
                 } elseif ($customer['_id'] !== null && isset($byId[(string) $customer['_id']])) {
                     $count = $byId[(string) $customer['_id']];
+                    $serviceNames = array_values(
+                        $namesById[(string) $customer['_id']] ?? []
+                    );
                 }
             }
             $out[] = [
@@ -299,6 +348,7 @@ trait DashboardData
                 'email' => $client['email'] !== '' ? $client['email'] : $customer['email'],
                 'phone' => $client['phone'] !== '' ? $client['phone'] : Phone::normalize((string) $customer['phone']),
                 'active_services' => $count,
+                'active_service_names' => $serviceNames,
                 // customer_code is the WHMCS client id (numeric, no prefix).
                 'whmcs_url' => ($code !== null && ctype_digit($code))
                     ? 'clientssummary.php?userid=' . (int) $code

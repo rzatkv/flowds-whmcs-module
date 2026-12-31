@@ -706,7 +706,16 @@ final class PdfWriter
 
         $out = array();
         foreach ($units as $unit) {
-            if ($unit['base'] === 0x200E || $unit['base'] === 0x200F) {
+            // Bidi marks/controls (LRM/RLM/ALM, embeddings, overrides
+            // and isolates such as the LRI/PDI pair TrafficFormat
+            // wraps around «10 ترابایت») steer ordering above but have
+            // no glyph in the bundled fonts; drawing them would
+            // print '?' on both sides of the amount.
+            if (in_array($unit['base'], array(
+                0x061C, 0x200E, 0x200F,
+                0x202A, 0x202B, 0x202C, 0x202D, 0x202E,
+                0x2066, 0x2067, 0x2068, 0x2069,
+            ), true)) {
                 continue;
             }
             $out[] = $unit;
@@ -956,10 +965,12 @@ final class PdfWriter
         if (self::isMark($cp)) {
             return 'NSM';
         }
-        if ($cp === 0x200E) {
+        if ($cp === 0x200E || $cp === 0x202A || $cp === 0x202D
+            || $cp === 0x2066) {
             return 'L';
         }
-        if ($cp === 0x200F) {
+        if ($cp === 0x200F || $cp === 0x061C || $cp === 0x202B
+            || $cp === 0x202E || $cp === 0x2067) {
             return 'R';
         }
         if ($cp >= 0x30 && $cp <= 0x39) {

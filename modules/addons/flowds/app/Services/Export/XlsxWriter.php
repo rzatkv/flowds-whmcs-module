@@ -299,11 +299,17 @@ final class XlsxWriter
             . ($labelMerge !== null
                 ? '<mergeCell ref="' . $labelMerge . '"/>' : '')
             . '</mergeCells>'
-            . '<pageSetup paperSize="9" orientation="landscape"'
-            . ' fitToWidth="1" fitToHeight="0"/>'
+            // Worksheet child order is fixed by the OOXML schema:
+            // printOptions, pageMargins, pageSetup, headerFooter,
+            // then drawing. Out-of-order elements (and a <C> element
+            // inside oddFooter, which takes plain &C/&P/&N text) make
+            // Excel/LibreOffice repair the file into an empty sheet.
+            . '<printOptions horizontalCentered="1"/>'
             . '<pageMargins left="0.35" right="0.35" top="0.45"'
             . ' bottom="0.45" header="0.25" footer="0.25"/>'
-            . '<headerFooter><oddFooter><C>&amp;P / &amp;N</C>'
+            . '<pageSetup paperSize="9" orientation="landscape"'
+            . ' fitToWidth="1" fitToHeight="0"/>'
+            . '<headerFooter><oddFooter>&amp;C&amp;P / &amp;N'
             . '</oddFooter></headerFooter>';
         if ($hasLogo) {
             $xml .= '<drawing r:id="rId1"/>';
@@ -836,6 +842,16 @@ final class XlsxWriter
     /** Escape text/attribute content and drop invalid XML chars. */
     private static function esc(string $text): string
     {
+        // Drop bidi marks/controls (e.g. TrafficFormat's LRI/PDI
+        // pair): spreadsheet readers apply their own bidi ordering,
+        // and some reject or blank cells containing the isolates.
+        $text = str_replace(array(
+            "\xD8\x9C", "\xE2\x80\x8E", "\xE2\x80\x8F",
+            "\xE2\x80\xAA", "\xE2\x80\xAB", "\xE2\x80\xAC",
+            "\xE2\x80\xAD", "\xE2\x80\xAE",
+            "\xE2\x81\xA6", "\xE2\x81\xA7", "\xE2\x81\xA8",
+            "\xE2\x81\xA9",
+        ), '', $text);
         $clean = preg_replace(
             '/[^\x09\x0A\x0D\x20-\x{D7FF}\x{E000}-\x{FFFD}]/u',
             '',
