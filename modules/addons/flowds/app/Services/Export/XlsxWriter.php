@@ -463,9 +463,14 @@ final class XlsxWriter
             . self::border('thin', 'D9D9D9')
             . self::border('medium', 'C9A227', '1F4E79')
             . '</borders>';
-        $align = static function ($horizontal) {
+        // readingOrder=2 makes Excel itself order mixed number/unit
+        // text right-to-left («100 گیگابایت»), so no bidi isolate
+        // characters are needed in the cells (Excel shows those as
+        // visible RLI/PDI glyph boxes).
+        $align = static function ($horizontal) use ($rtl) {
             return '<alignment horizontal="' . $horizontal
-                . '" vertical="center" wrapText="1"/>';
+                . '" vertical="center" wrapText="1"'
+                . ($rtl ? ' readingOrder="2"' : '') . '/>';
         };
         $xf = static function (
             $fontId,
@@ -860,14 +865,16 @@ final class XlsxWriter
     /** Escape text/attribute content and drop invalid XML chars. */
     private static function esc(string $text): string
     {
-        // Drop bidi marks/embedding controls, but KEEP the isolate
-        // pair (LRI/RLI + PDI) that TrafficFormat and the money
-        // formatter wrap amounts in: without it Excel reorders
-        // «100 گیگابایت» into «گیگابایت 100» on an RTL sheet.
+        // Drop bidi marks/controls including the isolate pair
+        // TrafficFormat wraps amounts in: Excel renders isolates as
+        // visible RLI/PDI glyph boxes. Cell readingOrder (styles)
+        // gives the correct number/unit order instead.
         $text = str_replace(array(
             "\xD8\x9C", "\xE2\x80\x8E", "\xE2\x80\x8F",
             "\xE2\x80\xAA", "\xE2\x80\xAB", "\xE2\x80\xAC",
-            "\xE2\x80\xAD", "\xE2\x80\xAE", "\xE2\x81\xA8",
+            "\xE2\x80\xAD", "\xE2\x80\xAE",
+            "\xE2\x81\xA6", "\xE2\x81\xA7", "\xE2\x81\xA8",
+            "\xE2\x81\xA9",
         ), '', $text);
         $clean = preg_replace(
             '/[^\x09\x0A\x0D\x20-\x{D7FF}\x{E000}-\x{FFFD}]/u',
