@@ -390,3 +390,25 @@
         transform: none;
     }
 }
+
+/* Small icons on the settings key/value cards. */
+.flowds-admin .fd-kv-item .fd-kv-label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.flowds-admin .fd-kv-icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--fd-accent-deep);
+    background: rgba(30, 155, 224, 0.12);
+}
+.flowds-admin .fd-kv-icon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}

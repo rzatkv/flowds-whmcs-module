@@ -276,3 +276,72 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* Card and box icons (inline SVG, same stroke style as the tabs). */
+.flowds-admin .fd-card {
+    padding-inline-end: 78px;
+}
+.flowds-admin .fd-card-icon {
+    position: absolute;
+    top: 16px;
+    inset-inline-end: 16px;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    color: var(--fd-accent-deep);
+    background: linear-gradient(150deg, rgba(30, 155, 224, 0.16), rgba(15, 181, 163, 0.14));
+    box-shadow: inset 0 0 0 1px rgba(30, 155, 224, 0.22);
+}
+.flowds-admin .fd-card:nth-child(2) .fd-card-icon {
+    color: #0a7d5c;
+    background: linear-gradient(150deg, rgba(15, 181, 163, 0.18), rgba(47, 191, 113, 0.14));
+    box-shadow: inset 0 0 0 1px rgba(15, 181, 163, 0.25);
+}
+.flowds-admin .fd-card:nth-child(3) .fd-card-icon {
+    color: #5b3df0;
+    background: linear-gradient(150deg, rgba(124, 92, 255, 0.16), rgba(30, 155, 224, 0.13));
+    box-shadow: inset 0 0 0 1px rgba(124, 92, 255, 0.24);
+}
+.flowds-admin .fd-card-icon svg {
+    width: 25px;
+    height: 25px;
+    display: block;
+}
+.flowds-admin .fd-box > h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.flowds-admin .fd-box-icon {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--fd-accent-deep);
+    background: linear-gradient(150deg, rgba(30, 155, 224, 0.15), rgba(15, 181, 163, 0.12));
+    box-shadow: inset 0 0 0 1px rgba(30, 155, 224, 0.2);
+}
+.flowds-admin .fd-box-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+@media (max-width: 480px) {
+    .flowds-admin .fd-card {
+        padding-inline-end: 68px;
+    }
+    .flowds-admin .fd-card-icon {
+        width: 40px;
+        height: 40px;
+        top: 14px;
+        inset-inline-end: 14px;
+    }
+    .flowds-admin .fd-card-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+}
