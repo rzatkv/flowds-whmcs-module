@@ -389,3 +389,12 @@
         font-size: 10px;
     }
 }
+
+/* Every admin table: all columns and data center-aligned. */
+.flowds-admin .fd-table th,
+.flowds-admin .fd-table td {
+    text-align: center;
+}
+.flowds-admin .fd-table .fd-num {
+    text-align: center;
+}

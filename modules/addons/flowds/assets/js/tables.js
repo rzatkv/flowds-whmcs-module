@@ -110,7 +110,8 @@
             ? pageRows
                   .map(function (r) {
                       var link = r.whmcs_url
-                          ? '<a class="fd-btn fd-btn-sm" href="' +
+                          ? '<a class="fd-btn fd-btn-sm" target="_blank" ' +
+                            'rel="noopener" href="' +
                             esc(r.whmcs_url) +
                             '">' + btnIcon('user') +
                             esc(t('view_client', 'Client Profile')) +
@@ -197,7 +198,8 @@
         $('#fd-services-modal-body').innerHTML = rows.length
             ? rows.map(function (r) {
                   var link = r.whmcs_url
-                      ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) +
+                      ? '<a class="fd-btn fd-btn-sm" target="_blank" ' +
+                        'rel="noopener" href="' + esc(r.whmcs_url) +
                         '">' + btnIcon('eye') +
                         esc(t('view_service', 'View Service')) + '</a>'
                       : '<span class="fd-muted">—</span>';
@@ -403,7 +405,8 @@
             ? pageRows
                   .map(function (r) {
                       var link = r.whmcs_url
-                          ? '<a class="fd-btn fd-btn-sm" href="' +
+                          ? '<a class="fd-btn fd-btn-sm" target="_blank" ' +
+                            'rel="noopener" href="' +
                             esc(r.whmcs_url) +
                             '">' + btnIcon('eyeGo') +
                             esc(t('view_service', 'View Service')) +
