@@ -24,23 +24,12 @@ trait DashboardData
         $api = $this->api();
         $errors = [];
 
-        $series = [];
-        if ($api !== null) {
-            try {
-                $charts = $api->charts(['kind' => 'monitor', 'range' => '30d']);
-                if (is_array($charts) && !empty($charts['ok'])) {
-                    $series = self::chartSeries(
-                        isset($charts['data']) ? $charts['data'] : null,
-                        $this->settings['language']
-                    );
-                } else {
-                    $errors[] = self::resultError($charts, 'Chart data could not be loaded.');
-                }
-            } catch (\Throwable $e) {
-                $errors[] = $e->getMessage();
-            }
-        } else {
-            $errors[] = 'FlowDS API client is not available.';
+        $trafficRange = self::trafficChartRange($_POST['traffic_range'] ?? '30d');
+        $purchasesRange = self::chartRange($_POST['purchases_range'] ?? '30d');
+        list($series, $trafficError) =
+            $this->trafficChartSeries($api, $trafficRange);
+        if ($trafficError !== null) {
+            $errors[] = $trafficError;
         }
 
         list($services, $servicesError) = $this->all($api, 'services');
@@ -104,7 +93,159 @@ trait DashboardData
                 'used_gb' => $usedGb,
             ],
             'series' => $series,
+            'traffic_range' => $trafficRange,
+            'purchases_series' => $purchasesError === null
+                ? self::purchasesChartSeries(
+                    $purchases, $purchasesRange, $this->settings['language'])
+                : [],
+            'purchases_range' => $purchasesRange,
             'errors' => array_values(array_unique($errors)),
+        ];
+    }
+
+
+    /**
+     * Purchases chart ranges: key => [window seconds, bucket seconds].
+     * Bucketed here from the purchases list the dashboard already
+     * reads, so every requested range works with the current API.
+     */
+    private static function chartRanges(): array
+    {
+        return [
+            '30m' => [1800, 60],
+            '1h' => [3600, 120],
+            '3h' => [10800, 300],
+            '6h' => [21600, 600],
+            '1d' => [86400, 1800],
+            '2d' => [172800, 3600],
+            '7d' => [604800, 10800],
+            '30d' => [2592000, 86400],
+            '180d' => [15552000, 259200],
+            '365d' => [31536000, 604800],
+            '730d' => [63072000, 1209600],
+        ];
+    }
+
+    private static function chartRange($value): string
+    {
+        $value = is_string($value) ? trim($value) : '';
+        return isset(self::chartRanges()[$value]) ? $value : '30d';
+    }
+
+    /**
+     * Traffic chart ranges the FlowDS charts API actually accepts
+     * (backend/core/stats.py chart_data + docs_data.py in rzatkv/FlowDS):
+     * 24h, 7d, month (current Jalali month) and 30d, all per-day
+     * points. Anything else silently falls back to 30d upstream, so
+     * no other range is ever offered or sent.
+     */
+    private static function trafficChartRange($value): string
+    {
+        $value = is_string($value) ? trim($value) : '';
+        return in_array($value, ['24h', '7d', 'month', '30d'], true)
+            ? $value : '30d';
+    }
+
+    /**
+     * Traffic (per-monitor) series for one API-supported range.
+     *
+     * @return array{0:array,1:?string} [series, error]
+     */
+    private function trafficChartSeries($api, string $range): array
+    {
+        if ($api === null) {
+            return [[], 'FlowDS API client is not available.'];
+        }
+        try {
+            $charts = $api->charts(['kind' => 'monitor', 'range' => $range]);
+            if (is_array($charts) && !empty($charts['ok'])) {
+                return [self::chartSeries(
+                    isset($charts['data']) ? $charts['data'] : null,
+                    $this->settings['language']
+                ), null];
+            }
+            return [[], self::resultError(
+                $charts, 'Chart data could not be loaded.')];
+        } catch (\Throwable $e) {
+            return [[], $e->getMessage()];
+        }
+    }
+
+    /** Purchases series: applied purchases summed into time buckets. */
+    private static function purchasesChartSeries(
+        array $purchases, string $range, string $language
+    ): array {
+        list($window, $bucket) = self::chartRanges()[$range];
+        $now = time();
+        $start = $now - $window;
+        // Align day-sized buckets to local midnight, finer ones to epoch.
+        $offset = $bucket >= 86400
+            ? (int) date('Z', $now) : 0;
+        $first = (int) (floor(($start + $offset) / $bucket) * $bucket) - $offset;
+        $points = [];
+        for ($t = $first; $t <= $now; $t += $bucket) {
+            $points[$t] = 0.0;
+        }
+        foreach ($purchases as $purchase) {
+            if (!is_array($purchase)) {
+                continue;
+            }
+            $ts = self::ts(self::pick($purchase, [
+                'created_at', 'purchased_at', 'date', 'timestamp',
+                'applied_at',
+            ]));
+            $gb = self::gb($purchase, [
+                'gb', 'amount_gb', 'traffic_gb', 'purchased_gb',
+                'extra_traffic_gb',
+            ], ['bytes', 'amount_bytes', 'extra_traffic_bytes']);
+            if ($ts === null || $gb === null || $gb < 0
+                || $ts < $start || $ts > $now) {
+                continue;
+            }
+            $key = (int) (floor(($ts + $offset) / $bucket) * $bucket) - $offset;
+            if (isset($points[$key])) {
+                $points[$key] += $gb;
+            }
+        }
+        $out = [];
+        foreach ($points as $t => $v) {
+            $out[] = ['t' => $t * 1000, 'v' => round($v, 6)];
+        }
+        return [[
+            'name' => $language === 'farsi'
+                ? 'خریدهای ترافیک' : 'Traffic purchases',
+            'points' => $out,
+        ]];
+    }
+
+    /**
+     * One dashboard chart only, so changing a range never re-reads
+     * the whole dashboard on the production system.
+     */
+    private function dataDashboardChart(): array
+    {
+        $api = $this->api();
+        $chart = (string) ($_POST['chart'] ?? '');
+        if ($chart === 'purchases') {
+            $range = self::chartRange($_POST['range'] ?? '30d');
+            list($purchases, $error) = $this->all($api, 'purchases');
+            return [
+                'chart' => 'purchases',
+                'range' => $range,
+                'series' => $error === null
+                    ? self::purchasesChartSeries(
+                        $purchases, $range, $this->settings['language'])
+                    : [],
+                'errors' => $error === null ? [] : [$error],
+            ];
+        }
+        $range = self::trafficChartRange($_POST['range'] ?? '30d');
+        list($series, $error) = $this->trafficChartSeries($api, $range);
+        return [
+            'chart' => 'traffic',
+            'range' => $range,
+            'series' => $series,
+            'errors' => $error === null ? [] : [$error],
         ];
     }
 
@@ -360,30 +501,48 @@ trait DashboardData
             return $cmp !== 0 ? $cmp : strcmp((string) $a['customer_code'], (string) $b['customer_code']);
         });
 
-        // Ajax search: id, name, email, company, phone, service id/name.
+        // Ajax search over the displayed table fields. The admin UI
+        // filters locally; this stays correct for any other caller:
+        // per-field matching with Persian/Arabic digit and letter
+        // normalisation, every query word required, and no
+        // digits-of-everything fallback (that matched «1» anywhere).
         $query = trim((string) ($_POST['q'] ?? ''));
         if ($query !== '') {
-            $needle = mb_strtolower($query);
-            $digits = preg_replace('/\D+/', '', $query);
+            $normalise = static function ($value) {
+                $text = is_array($value)
+                    ? implode(' ', $value) : (string) $value;
+                $text = strtr($text, [
+                    '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3',
+                    '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7',
+                    '۸' => '8', '۹' => '9',
+                    '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3',
+                    '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7',
+                    '٨' => '8', '٩' => '9',
+                    'ي' => 'ی', 'ك' => 'ک',
+                    "\xE2\x80\x8C" => '', "\xE2\x80\x8D" => '',
+                    ',' => '', '٬' => '',
+                ]);
+                return mb_strtolower(trim(preg_replace('/\s+/u', ' ', $text)));
+            };
+            $words = explode(' ', $normalise($query));
             $out = array_values(array_filter(
                 $out,
-                static function ($row) use ($needle, $digits) {
-                    $haystack = mb_strtolower(implode(' ', [
+                static function ($row) use ($words, $normalise) {
+                    $haystack = $normalise(implode(' ', [
                         (string) ($row['customer_code'] ?? ''),
                         (string) ($row['name'] ?? ''),
-                        (string) ($row['email'] ?? ''),
                         (string) ($row['company'] ?? ''),
-                        (string) ($row['phone'] ?? ''),
-                        (string) ($row['services_search'] ?? ''),
+                        (string) ($row['email'] ?? ''),
+                        (string) ($row['active_services'] ?? ''),
+                        implode(' ', $row['active_service_names'] ?? []),
                     ]));
-                    if (strpos($haystack, $needle) !== false) {
-                        return true;
+                    foreach ($words as $word) {
+                        if ($word !== ''
+                            && strpos($haystack, $word) === false) {
+                            return false;
+                        }
                     }
-                    return $digits !== ''
-                        && strpos(
-                            preg_replace('/\D+/', '', $haystack),
-                            $digits
-                        ) !== false;
+                    return true;
                 }
             ));
         }

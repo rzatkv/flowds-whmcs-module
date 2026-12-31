@@ -125,7 +125,7 @@ final class ApiController
         }
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
-        $readActions = ['dashboard', 'customers', 'services', 'settings_status', 'products', 'purchases',
+        $readActions = ['dashboard', 'dashboard_chart', 'customers', 'services', 'settings_status', 'products', 'purchases',
             'queue_stats', 'phone_fields', 'export_purchases'];
         $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
@@ -136,6 +136,9 @@ final class ApiController
             switch ($action) {
                 case 'dashboard':
                     $data = $this->dataDashboard();
+                    break;
+                case 'dashboard_chart':
+                    $data = $this->dataDashboardChart();
                     break;
                 case 'customers':
                     $data = $this->dataCustomers();

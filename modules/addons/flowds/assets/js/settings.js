@@ -223,14 +223,11 @@
     /* ---------------- events ---------------- */
     var custSearch = $('#fd-customers-search');
     if (custSearch) {
-        var custSearchTimer = null;
+        /* Local filter over the full cached list (see tables.js):
+           instant, complete, and no Ajax race can undo it. */
         custSearch.addEventListener('input', function () {
             resetPage('customers');
             renderCustomers();
-            clearTimeout(custSearchTimer);
-            custSearchTimer = setTimeout(function () {
-                loadTab('customers', true);
-            }, 350);
         });
     }
     var svcSearch = $('#fd-services-search');

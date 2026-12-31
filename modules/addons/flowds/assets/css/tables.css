@@ -66,6 +66,10 @@
 .flowds-admin .fd-table .fd-muted {
     color: var(--fd-muted);
 }
+.flowds-admin .fd-traffic {
+    unicode-bidi: isolate;
+    white-space: nowrap;
+}
 .flowds-admin .fd-empty-row td {
     text-align: center;
     color: var(--fd-muted);

@@ -235,10 +235,16 @@ trait TrafficAddonActions
             }
         }
         if ($gbText === null) {
-            $gbText = $gb === null
-                ? '—'
-                : rtrim(rtrim(number_format($gb, 3, '.', ''), '0'), '.')
-                    . ' ' . Translator::translate($params, 'client_gigabytes');
+            if ($gb === null) {
+                $gbText = '—';
+            } else {
+                $unit = Translator::translate($params, 'client_gigabytes');
+                $open = preg_match('/\p{Arabic}|\p{Hebrew}/u', (string) $unit)
+                    ? "\xE2\x81\xA7" : "\xE2\x81\xA6";
+                $gbText = $open
+                    . rtrim(rtrim(number_format($gb, 3, '.', ''), '0'), '.')
+                    . ' ' . $unit . "\xE2\x81\xA9";
+            }
         }
 
         $status = $row && isset($row->status) ? strtolower((string) $row->status) : '';

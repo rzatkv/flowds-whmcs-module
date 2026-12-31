@@ -158,6 +158,10 @@
         var pop = document.createElement('div');
         pop.className = 'fd-calendar';
         function render() {
+            /* Seasonal scenery follows the displayed Jalali month. */
+            pop.dataset.season = view[1] <= 3 ? 'spring'
+                : view[1] <= 6 ? 'summer'
+                : view[1] <= 9 ? 'autumn' : 'winter';
             var months = isFa ? JALALI_MONTHS_FA : JALALI_MONTHS_EN;
             var days = jalaliMonthDays(view[0], view[1]);
             var yearFrom = Math.min(view[0], today[0]) - 15;

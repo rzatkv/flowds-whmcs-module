@@ -37,6 +37,10 @@ $_ADDONLANG = array(
     'card_pending_queue' => 'Pending in Queue',
 
     'chart_title' => 'Purchased vs Used Traffic Chart',
+    'chart_traffic_title' => 'Traffic Chart',
+    'chart_purchases_title' => 'Traffic Purchases Chart',
+    'chart_per_monitor' => 'Per monitor',
+    'chart_range_label' => 'Time range',
 
     'col_customer' => 'Customer',
     'col_name' => 'Name',

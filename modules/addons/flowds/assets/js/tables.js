@@ -1,5 +1,5 @@
     /* ---------------- shared table rendering ---------------- */
-    function statusBadge(status) {
+    function statusItem(status) {
         var s = String(status || '').toLowerCase();
         var map = {
             active: ['fd-badge-ok', t('active', 'Active')],
@@ -18,7 +18,10 @@
             cancelled: ['fd-badge', t('cancelled', 'Cancelled')],
             canceled: ['fd-badge', t('cancelled', 'Cancelled')],
         };
-        var item = map[s] || ['fd-badge', status || t('unknown', 'Unknown')];
+        return map[s] || ['fd-badge', status || t('unknown', 'Unknown')];
+    }
+    function statusBadge(status) {
+        var item = statusItem(status);
         return '<span class="fd-badge ' + item[0] + '">' + esc(item[1]) + '</span>';
     }
 
@@ -31,17 +34,40 @@
             el.textContent = t('total_rows', 'Total: {n}').replace('{n}', fmtNum(n));
         }
     }
-    function matches(row, query, fields) {
-        if (!query) {
+    /* Search normalisation: Persian/Arabic digits and letters,
+       ZWNJ, bidi marks and thousand separators never block a match,
+       so «1», «۱» and «١» all find the same rows. */
+    function normSearch(value) {
+        if (value === null || value === undefined) {
+            return '';
+        }
+        if (Array.isArray(value)) {
+            return value.map(normSearch).join(' ');
+        }
+        return String(value)
+            .replace(/[۰-۹]/g, function (c) {
+                return String(c.charCodeAt(0) - 0x06f0);
+            })
+            .replace(/[٠-٩]/g, function (c) {
+                return String(c.charCodeAt(0) - 0x0660);
+            })
+            .replace(/ي/g, 'ی')
+            .replace(/ك/g, 'ک')
+            .replace(/[\u200c\u200d\u200e\u200f\u2066-\u2069]/g, '')
+            .replace(/[,٬]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+    /* Every query word must appear in some displayed field. */
+    function matchesValues(values, query) {
+        var q = normSearch(query);
+        if (!q) {
             return true;
         }
-        var q = query.toLowerCase();
-        return fields.some(function (f) {
-            return (
-                String(row[f] === null || row[f] === undefined ? '' : row[f])
-                    .toLowerCase()
-                    .indexOf(q) !== -1
-            );
+        var haystack = values.map(normSearch).join(' ');
+        return q.split(' ').every(function (word) {
+            return haystack.indexOf(word) !== -1;
         });
     }
 
@@ -49,8 +75,12 @@
     function renderCustomers() {
         var q = ($('#fd-customers-search') || {}).value || '';
         var rows = cache.customers.filter(function (r) {
-            return matches(r, q, ['customer_code', 'name', 'email', 'company',
-                'phone', 'services_search', 'active_service_names']);
+            /* Every column of the customers table, as displayed. */
+            return matchesValues([
+                r.customer_code, r.customer_name, r.name, r.company,
+                r.email, r.active_services, r.active_service_names,
+                t('view_client', 'Client Profile'),
+            ], q);
         });
         var pageRows = paginate('customers', rows);
         $('#fd-customers-body').innerHTML = pageRows.length
@@ -92,8 +122,10 @@
         setCount('#fd-customers-count', rows.length);
     }
     function loadCustomers() {
-        var q = ($('#fd-customers-search') || {}).value || '';
-        return ajax('customers', { q: q }).then(function (data) {
+        /* Full list once; search filters it locally over every
+           table field, so typing never waits on (or is undone by)
+           a server round-trip. */
+        return ajax('customers', {}).then(function (data) {
             cache.customers = (data && data.customers) || [];
             renderCustomers();
             showAlert(data && data.errors && data.errors.length ? data.errors.join(' | ') : '');
@@ -104,8 +136,17 @@
     function renderServices() {
         var q = ($('#fd-services-search') || {}).value || '';
         var rows = cache.services.filter(function (r) {
-            return matches(r, q, ['service_code', 'customer_code', 'customer_name', 'name',
-                'device', 'monitor', 'status']);
+            /* Every column of the services table, as displayed:
+               status in both languages, traffic raw and formatted,
+               end date in both forms. */
+            return matchesValues([
+                r.service_code, r.name, r.customer_name, r.customer_code,
+                r.device, r.monitor, r.status, statusItem(r.status)[1],
+                r.used_gb, fmtGbText(r.used_gb),
+                r.total_gb, fmtGbText(r.total_gb),
+                r.ends_display, r.ends_at,
+                t('view_service', 'View Service'),
+            ], q);
         });
         var pageRows = paginate('services', rows);
         $('#fd-services-body').innerHTML = pageRows.length

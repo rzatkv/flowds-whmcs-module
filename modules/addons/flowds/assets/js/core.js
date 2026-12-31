@@ -62,9 +62,10 @@
     /* Traffic display — mirror of the shared PHP formatter
        (Support/TrafficFormat): decimal auto-scale by 1000 over
        B/KB/MB/GB/TB/PB (3000 GB = 3 TB), max 2 decimals trimmed,
-       number before unit in reading order. The RLM prefix keeps a
-       Latin-digit number + Persian unit number-first in RTL pages
-       («100 گیگابایت», never «گیگابایت 100»). Display only. */
+       number before unit in reading order. Persian units take an
+       RTL isolate so the number sits first in RTL reading order
+       («10 گیگابایت», never «گیگابایت 10»); Latin units take LTR.
+       Display only. */
     function fmtGbParts(value) {
         var v = Number(value);
         if (value === null || value === undefined || value === '' || !isFinite(v)) {
@@ -91,13 +92,17 @@
     function fmtGb(value) {
         var p = fmtGbParts(value);
         return p
-            ? '<span class="fd-traffic" dir="ltr">' + fmtNum(p.n)
+            ? '<span class="fd-traffic" dir="' + (isFa ? 'rtl' : 'ltr')
+                + '">' + fmtNum(p.n)
                 + ' <span class="fd-unit">' + p.unit + '</span></span>'
             : '—';
     }
     function fmtGbText(value) {
         var p = fmtGbParts(value);
-        return p ? '\u2066' + fmtNum(p.n) + ' ' + p.unit + '\u2069' : '—';
+        return p
+            ? (isFa ? '\u2067' : '\u2066') + fmtNum(p.n) + ' ' + p.unit
+                + '\u2069'
+            : '—';
     }
 
     var toastTimer = null;
@@ -399,7 +404,7 @@
             loadTab(tab);
         }
         if (tab === 'dashboard' && cache.chart.length) {
-            drawChart();
+            drawCharts();
         }
     }
 

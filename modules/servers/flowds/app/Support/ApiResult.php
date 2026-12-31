@@ -109,7 +109,10 @@ final class ApiResult
         if ($gb === null || !is_numeric($gb)) {
             return '—';
         }
-        return self::formatNumber($gb) . ' ' . (isset($units[3]) ? $units[3] : 'GB');
+        $unit = isset($units[3]) ? $units[3] : 'GB';
+        $open = preg_match('/\p{Arabic}|\p{Hebrew}/u', (string) $unit)
+            ? "\xE2\x81\xA7" : "\xE2\x81\xA6";
+        return $open . self::formatNumber($gb) . ' ' . $unit . "\xE2\x81\xA9";
     }
 
     /** Six unit labels [B, KB, MB, GB, TB, PB] for a module language. */

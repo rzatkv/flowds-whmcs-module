@@ -318,3 +318,112 @@
         text-align: center;
     }
 }
+
+/* Labels name the fields; only the fields themselves open the
+   calendar / dropdown, never the caption above them. */
+.flowds-admin .fd-purchases-toolbar .fd-field label {
+    pointer-events: none;
+}
+
+/* Seasonal Japanese scenery behind the Jalali calendar. The season
+   follows the displayed month (data-season set in purchases.js):
+   sakura spring, green summer, maple autumn, snowy winter — Mt Fuji
+   and falling petals/leaves/snow, all CSS, no image files. A soft
+   white veil keeps every day number fully readable. */
+.flowds-admin .fd-calendar {
+    --fd-cal-sky: #ffeef5;
+    --fd-cal-sky-2: #fff8fb;
+    --fd-cal-sun: rgba(255, 183, 197, 0.9);
+    --fd-cal-hill: rgba(134, 199, 160, 0.5);
+    --fd-cal-hill-2: rgba(74, 160, 110, 0.45);
+    --fd-cal-fuji: rgba(120, 140, 190, 0.4);
+    --fd-cal-particle: rgba(244, 143, 177, 0.75);
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.88)),
+        radial-gradient(circle at 86% 10%, var(--fd-cal-sun) 0 20px, transparent 21px),
+        linear-gradient(165deg, transparent 62%, var(--fd-cal-hill) 63%),
+        linear-gradient(18deg, transparent 68%, var(--fd-cal-hill-2) 69%),
+        linear-gradient(180deg, var(--fd-cal-sky), var(--fd-cal-sky-2) 78%);
+}
+.flowds-admin .fd-calendar[data-season='summer'] {
+    --fd-cal-sky: #c9f0fb;
+    --fd-cal-sky-2: #f2fcf7;
+    --fd-cal-sun: rgba(255, 205, 66, 0.95);
+    --fd-cal-hill: rgba(52, 178, 110, 0.5);
+    --fd-cal-hill-2: rgba(22, 140, 84, 0.48);
+    --fd-cal-fuji: rgba(90, 130, 185, 0.42);
+    --fd-cal-particle: rgba(74, 222, 128, 0.65);
+}
+.flowds-admin .fd-calendar[data-season='autumn'] {
+    --fd-cal-sky: #ffe3ba;
+    --fd-cal-sky-2: #fff6ea;
+    --fd-cal-sun: rgba(251, 146, 60, 0.9);
+    --fd-cal-hill: rgba(224, 122, 58, 0.48);
+    --fd-cal-hill-2: rgba(178, 74, 40, 0.45);
+    --fd-cal-fuji: rgba(130, 110, 170, 0.4);
+    --fd-cal-particle: rgba(220, 68, 38, 0.7);
+}
+.flowds-admin .fd-calendar[data-season='winter'] {
+    --fd-cal-sky: #d7e9fb;
+    --fd-cal-sky-2: #f7fbff;
+    --fd-cal-sun: rgba(226, 240, 255, 0.95);
+    --fd-cal-hill: rgba(168, 205, 240, 0.55);
+    --fd-cal-hill-2: rgba(120, 170, 220, 0.48);
+    --fd-cal-fuji: rgba(100, 135, 190, 0.45);
+    --fd-cal-particle: rgba(255, 255, 255, 0.95);
+}
+/* Falling sakura petals / leaves / snow. */
+.flowds-admin .fd-calendar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, var(--fd-cal-particle) 0 2.4px, transparent 3px),
+        radial-gradient(circle, var(--fd-cal-particle) 0 1.8px, transparent 2.4px),
+        radial-gradient(circle, var(--fd-cal-particle) 0 2px, transparent 2.6px);
+    background-size: 74px 58px, 52px 44px, 96px 70px;
+    background-position: 6px 10px, 30px 26px, 52px 4px;
+    opacity: 0.55;
+}
+/* Mt Fuji with its snow cap along the bottom edge. */
+.flowds-admin .fd-calendar::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    z-index: 0;
+    width: 230px;
+    height: 86px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0 16%, transparent 30%),
+        linear-gradient(180deg, var(--fd-cal-fuji), transparent 92%);
+}
+.flowds-admin .fd-calendar-head,
+.flowds-admin .fd-calendar-grid {
+    position: relative;
+    z-index: 1;
+}
+.flowds-admin .fd-calendar-head button,
+.flowds-admin .fd-calendar-month,
+.flowds-admin .fd-calendar-year {
+    background: rgba(255, 255, 255, 0.82);
+}
+.flowds-admin .fd-calendar-grid button {
+    background: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+}
+.flowds-admin .fd-calendar-grid button:hover {
+    background: rgba(255, 255, 255, 0.92);
+}
+.flowds-admin .fd-calendar-grid button.fd-calendar-selected {
+    background: linear-gradient(135deg, var(--fd-accent), var(--fd-accent-3));
+    color: #fff;
+    font-weight: 800;
+}

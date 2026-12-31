@@ -19,10 +19,11 @@ if (!defined('WHMCS')) {
  *
  * The number always comes before the unit in reading order:
  * «100 گیگابایت», «10 مگابایت», «1 بایت» / "10 GB", "100 MB", "1 B".
- * Persian units are prefixed with a right-to-left mark (U+200F):
- * without it the bidi algorithm renders a Latin-digit number plus a
- * Persian unit unit-first in RTL pages («گیگابایت 1000»); with it the
- * number is read first in HTML, canvas and plain text alike.
+ * Arabic-script units are wrapped in an RTL isolate (U+2067) and
+ * Latin units in an LTR isolate (U+2066): an LTR isolate around a
+ * Persian unit puts the unit first in RTL reading order
+ * («گیگابایت 10»), while the RTL isolate keeps the number first in
+ * HTML, canvas and plain text alike.
  */
 final class TrafficFormat
 {
@@ -79,8 +80,12 @@ final class TrafficFormat
             $number = '0';
         }
         $unit = $units[$index];
-        // LTR isolate: visually number first, then unit («20 ترابایت»).
-        return "\xE2\x81\xA6" . $number . ' ' . $unit . "\xE2\x81\xA9";
+        // Isolate in the unit's own direction: RTL for Arabic-script
+        // units («10 گیگابایت» read right-to-left, number first),
+        // LTR for Latin units ("10 GB").
+        $open = preg_match('/\p{Arabic}|\p{Hebrew}/u', $unit)
+            ? "\xE2\x81\xA7" : "\xE2\x81\xA6";
+        return $open . $number . ' ' . $unit . "\xE2\x81\xA9";
     }
 
     /** Complete a legacy [GB, MB, B] label list to the six-unit ladder. */

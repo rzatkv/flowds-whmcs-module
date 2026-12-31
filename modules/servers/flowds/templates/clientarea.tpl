@@ -410,7 +410,7 @@
 
     /* Mirror of the shared PHP formatter (Support/TrafficFormat):
        decimal auto-scale by 1000 over B/KB/MB/GB/TB/PB, number
-       before unit; RLM keeps Persian units number-first in RTL. */
+       before unit; RTL isolate keeps Persian units number-first. */
     function trafficUnits() {
         var u = flowdsChartData.units;
         return (u && u.length >= 6) ? u : ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
@@ -426,7 +426,7 @@
         }
         var n = Math.round(v * 100) / 100;
         var text = n.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        return '\u2066' + text + ' ' + units[idx] + '\u2069';
+        return (root.getAttribute('dir') === 'rtl' ? '\u2067' : '\u2066') + text + ' ' + units[idx] + '\u2069';
     }
     var canvas = root.querySelector('#flowds-chart-canvas');
     var tooltip = root.querySelector('#flowds-chart-tooltip');
@@ -466,7 +466,7 @@
         var max = axisMaxDisp / axisScale;
         function fmtTick(v) {
             var t = Math.round(v * 100) / 100;
-            return '\u2066' + (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit + '\u2069';
+            return (root.getAttribute('dir') === 'rtl' ? '\u2067' : '\u2066') + (t % 1 === 0 ? t.toFixed(0) : String(t)) + ' ' + axisUnit + '\u2069';
         }
         ctx.font = '11.5px ' + (root.getAttribute('dir') === 'rtl' ? 'Vazirmatn, Tahoma, sans-serif' : 'Inter, Arial, sans-serif');
         var padL = Math.ceil(ctx.measureText(fmtTick(axisMaxDisp)).width) + 16;

@@ -37,6 +37,10 @@ $_ADDONLANG = array(
     'card_pending_queue' => 'در انتظار پردازش',
 
     'chart_title' => 'نمودار ترافیک خریداری‌شده و مصرف‌شده',
+    'chart_traffic_title' => 'نمودار مصرف ترافیک',
+    'chart_purchases_title' => 'نمودار خریدهای ترافیک',
+    'chart_per_monitor' => 'به تفکیک پایشگر',
+    'chart_range_label' => 'بازه زمانی',
 
     'col_customer' => 'مشتری',
     'col_name' => 'نام',
