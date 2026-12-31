@@ -4,30 +4,15 @@
 if (!defined('WHMCS')) {
     die('This file cannot be accessed directly');
 }
-$fdBoxIcons = [
-    'api' => '<path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0z"/><path d="M12 16v5"/>',
-    'phone' => '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
-    'products' => '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/>',
-    'queue' => '<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.6"/><path d="M19 16.8V18l.9.9"/>',
-    'url' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
-    'key' => '<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3"/>',
-    'refresh' => '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20.5 3.5v4h-4"/>',
-    'language' => '<path d="M4 6h9M8.5 4v2c0 4-2.5 7.5-5.5 9.5M5.5 9.5c1.8 3 4.8 5.5 8 6.5"/><path d="M13 20l4-9 4 9M14.6 16.5h4.8"/>',
-    'pending' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
-    'processing' => '<path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/>',
-    'done' => '<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/>',
-    'failed' => '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
-    'total' => '<path d="M5 4h14M5 12h14M5 20h14"/>',
-];
-$fdBoxIcon = static function ($key) use ($fdBoxIcons) {
-    return '<span class="fd-box-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
-        . 'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-        . $fdBoxIcons[$key] . '</svg></span>';
+$fdBoxIcon = static function ($key) {
+    return '<span class="fd-box-icon" aria-hidden="true">'
+        . \WHMCS\Module\Addon\Flowds\Support\Icons::svg('box-' . $key)
+        . '</span>';
 };
-$fdKvIcon = static function ($key) use ($fdBoxIcons) {
-    return '<span class="fd-kv-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
-        . 'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        . $fdBoxIcons[$key] . '</svg></span>';
+$fdKvIcon = static function ($key) {
+    return '<span class="fd-kv-icon" aria-hidden="true">'
+        . \WHMCS\Module\Addon\Flowds\Support\Icons::svg('kv-' . $key, '', '2')
+        . '</span>';
 };
 ?>
 <section class="fd-panel<?= $initialTab === 'settings' ? ' fd-active' : '' ?>" data-panel="settings">

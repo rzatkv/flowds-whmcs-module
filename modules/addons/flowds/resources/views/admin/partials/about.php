@@ -7,9 +7,7 @@ if (!defined('WHMCS')) {
 
 $fdAboutCards = [
     [
-        'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-            . ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            . '<path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+        'icon' => \WHMCS\Module\Addon\Flowds\Support\Icons::svg('about-live', '', '2'),
         'title' => $L('about_card1_title', 'Live Traffic Monitoring', 'پایش زنده ترافیک'),
         'body' => $L(
             'about_card1_body',
@@ -20,9 +18,7 @@ $fdAboutCards = [
         ),
     ],
     [
-        'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-            . ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            . '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+        'icon' => \WHMCS\Module\Addon\Flowds\Support\Icons::svg('about-always', '', '2'),
         'title' => $L('about_card2_title', 'Always Counting', 'شمارش بدون وقفه'),
         'body' => $L(
             'about_card2_body',
@@ -33,9 +29,7 @@ $fdAboutCards = [
         ),
     ],
     [
-        'icon' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"'
-            . ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-            . '<path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+        'icon' => \WHMCS\Module\Addon\Flowds\Support\Icons::svg('about-integration', '', '2'),
         'title' => $L('about_card3_title', 'Full WHMCS Integration', 'یکپارچه با WHMCS'),
         'body' => $L(
             'about_card3_body',

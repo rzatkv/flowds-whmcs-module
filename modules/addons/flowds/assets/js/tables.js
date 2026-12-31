@@ -29,12 +29,17 @@
     /* Inline SVG icons for table/popup buttons (same stroke style
        as the tabs and cards; currentColor follows the button). */
     var FD_BTN_ICONS = {
-        user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
-        server: '<rect x="3" y="4" width="18" height="7" rx="2"/>' +
-            '<rect x="3" y="13" width="18" height="7" rx="2"/>' +
-            '<path d="M7 7.5h.01M7 16.5h.01"/>',
+        user: '<rect x="3" y="5" width="18" height="14" rx="2"/>' +
+            '<circle cx="8.5" cy="11" r="2.2"/>' +
+            '<path d="M5.8 16.5a3 3 0 0 1 5.4 0M14.5 9.5h4M14.5 13h4"/>',
+        list: '<path d="M8.5 6h12M8.5 12h12M8.5 18h12"/>' +
+            '<path d="M4 6h.01M4 12h.01M4 18h.01"/>',
         eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>' +
             '<circle cx="12" cy="12" r="3"/>',
+        eyeGo: '<path d="M2.5 12S6 5.5 12 5.5c2.4 0 4.4 1 6 2.3"/>' +
+            '<path d="M2.5 12S6 18.5 12 18.5c2.4 0 4.4-1 6-2.3"/>' +
+            '<circle cx="11" cy="12" r="2.6"/>' +
+            '<path d="M17.5 16.5h4M19.8 14.8l1.7 1.7-1.7 1.7"/>',
     };
     function btnIcon(name) {
         return '<svg class="fd-btn-icon" viewBox="0 0 24 24" fill="none" ' +
@@ -132,7 +137,7 @@
                           (serviceCount
                               ? '<button type="button" class="fd-btn fd-btn-sm" ' +
                                 'data-fd-services="' + esc(r.customer_code || '') +
-                                '">' + btnIcon('server') +
+                                '">' + btnIcon('list') +
                                 esc(t('view_services', 'View Services')) +
                                 ' (' + esc(fmtNum(serviceCount)) + ')</button>'
                               : '<span class="fd-muted">—</span>') +
@@ -391,7 +396,7 @@
                       var link = r.whmcs_url
                           ? '<a class="fd-btn fd-btn-sm" href="' +
                             esc(r.whmcs_url) +
-                            '">' + btnIcon('eye') +
+                            '">' + btnIcon('eyeGo') +
                             esc(t('view_service', 'View Service')) +
                             '</a>'
                           : '<span class="fd-muted">—</span>';

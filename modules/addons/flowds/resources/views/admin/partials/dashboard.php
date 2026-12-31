@@ -27,15 +27,10 @@ $fdRangeOptions = static function ($ranges) use ($e, $L) {
     }
     return $html;
 };
-$fdCardIcons = [
-    'services' => '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
-    'purchased' => '<path d="M6 8h15l-1.5 9h-12z"/><path d="M6 8L5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
-    'used' => '<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
-];
-$fdCardIcon = static function ($key) use ($fdCardIcons) {
-    return '<span class="fd-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" '
-        . 'stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
-        . $fdCardIcons[$key] . '</svg></span>';
+$fdCardIcon = static function ($key) {
+    return '<span class="fd-card-icon" aria-hidden="true">'
+        . \WHMCS\Module\Addon\Flowds\Support\Icons::svg('card-' . $key)
+        . '</span>';
 };
 ?>
 <section class="fd-panel<?= $initialTab === 'dashboard' ? ' fd-active' : '' ?>" data-panel="dashboard">
