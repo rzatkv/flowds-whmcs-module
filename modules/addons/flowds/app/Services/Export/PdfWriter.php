@@ -78,10 +78,14 @@ final class PdfWriter
         );
 
         $rtl = !empty($report['rtl']);
-        $headers = self::cells($report['headers'] ?? array());
+        $rawHeaders = is_array($report['headers'] ?? null)
+            ? array_values($report['headers']) : array();
+        $columns = max(1, count($rawHeaders));
+        $headers = self::cells($rawHeaders, $columns);
         $rows = array();
         foreach ((array) ($report['rows'] ?? array()) as $row) {
-            $rows[] = self::cells(is_array($row) ? $row : array());
+            $rows[] = self::cells(
+                is_array($row) ? $row : array(), $columns);
         }
         $totals = self::totals($report['totals'] ?? null, $rows, $rtl);
         $logo = null;
@@ -1253,11 +1257,11 @@ final class PdfWriter
 
     // ------------------------------------------------------------ helpers
 
-    private static function cells(array $cells): array
+    private static function cells(array $cells, int $columns = 6): array
     {
         $cells = array_values($cells);
         $out = array();
-        for ($i = 0; $i < 6; $i++) {
+        for ($i = 0; $i < $columns; $i++) {
             $cell = $cells[$i] ?? null;
             $out[] = is_string($cell) || is_int($cell)
                 || is_float($cell) || $cell === null

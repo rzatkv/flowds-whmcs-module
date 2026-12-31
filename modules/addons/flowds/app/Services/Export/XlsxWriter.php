@@ -58,10 +58,14 @@ final class XlsxWriter
     {
         $rtl = !empty($report['rtl']);
         $font = self::text($report['font'] ?? '') ?: 'Calibri';
-        $headers = self::cells($report['headers'] ?? array());
+        $rawHeaders = is_array($report['headers'] ?? null)
+            ? array_values($report['headers']) : array();
+        $columns = max(1, count($rawHeaders));
+        $headers = self::cells($rawHeaders, $columns);
         $rows = array();
         foreach ((array) ($report['rows'] ?? array()) as $row) {
-            $rows[] = self::cells(is_array($row) ? $row : array());
+            $rows[] = self::cells(
+                is_array($row) ? $row : array(), $columns);
         }
         $totals = self::totals($report['totals'] ?? null, $rows, $rtl);
         $logo = $report['logoPng'] ?? null;
@@ -229,6 +233,8 @@ final class XlsxWriter
             ? max($lastData, $headerRow) + 1
             : max($lastData, $headerRow);
         $widths = self::columnWidths($headers, $rows, $totals);
+        $columns = count($headers);
+        $lastCol = chr(64 + $columns);
 
         $xml = self::xmlHead()
             . '<worksheet xmlns="http://schemas.openxmlformats.org/'
@@ -236,7 +242,7 @@ final class XlsxWriter
             . ' xmlns:r="http://schemas.openxmlformats.org/officeDocument'
             . '/2006/relationships">'
             . '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>'
-            . '<dimension ref="A1:F' . $lastRow . '"/>'
+            . '<dimension ref="A1:' . $lastCol . $lastRow . '"/>'
             . '<sheetViews><sheetView workbookViewId="0"'
             . ' showGridLines="0"'
             . ($rtl ? ' rightToLeft="1"' : '') . '>'
@@ -284,7 +290,7 @@ final class XlsxWriter
             $rowNum = $lastRow;
             $xml .= '<row r="' . $rowNum . '" ht="25" customHeight="1">'
                 . self::stringCell(0, $rowNum, $totals['label'], 10);
-            for ($i = 1; $i < self::COLUMNS; $i++) {
+            for ($i = 1; $i < $columns; $i++) {
                 $cell = $totals['cells'][$i] ?? null;
                 if ($cell === null) {
                     $xml .= '<c r="' . self::ref($i, $rowNum)
@@ -309,11 +315,12 @@ final class XlsxWriter
         $xml .= '</sheetData>';
 
         $filterEnd = max($lastData, $headerRow);
-        $xml .= '<autoFilter ref="A' . $headerRow . ':F' . $filterEnd
+        $xml .= '<autoFilter ref="A' . $headerRow . ':' . $lastCol . $filterEnd
             . '"/>'
             . '<mergeCells count="' . ($labelMerge !== null ? 4 : 3) . '">'
-            . '<mergeCell ref="A1:F1"/><mergeCell ref="A2:F2"/>'
-            . '<mergeCell ref="A3:F3"/>'
+            . '<mergeCell ref="A1:' . $lastCol . '1"/>'
+            . '<mergeCell ref="A2:' . $lastCol . '2"/>'
+            . '<mergeCell ref="A3:' . $lastCol . '3"/>'
             . ($labelMerge !== null
                 ? '<mergeCell ref="' . $labelMerge . '"/>' : '')
             . '</mergeCells>'
@@ -406,7 +413,7 @@ final class XlsxWriter
         $totals
     ): array {
         $widths = array();
-        for ($i = 0; $i < self::COLUMNS; $i++) {
+        for ($i = 0; $i < count($headers); $i++) {
             $max = self::displayLength((string) $headers[$i]);
             foreach ($rows as $row) {
                 $cell = $row[$i];
@@ -813,12 +820,12 @@ final class XlsxWriter
 
     // ----------------------------------------------------------- helpers
 
-    /** Normalise a header/row to exactly six cells. */
-    private static function cells(array $cells): array
+    /** Normalise a header/row to the report's column count. */
+    private static function cells(array $cells, int $columns = 6): array
     {
         $cells = array_values($cells);
         $out = array();
-        for ($i = 0; $i < self::COLUMNS; $i++) {
+        for ($i = 0; $i < $columns; $i++) {
             $cell = $cells[$i] ?? null;
             $out[] = is_string($cell) || is_int($cell)
                 || is_float($cell) || $cell === null

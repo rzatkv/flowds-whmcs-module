@@ -17,7 +17,7 @@ trait HelpSections
                 $L('help_install_body', '1) Extract the release zip at your WHMCS root, keeping the folder ' .
                     'structure exactly as it is. 2) This installs the three modules under modules/ (the FlowDS ' .
                     'addon module and the FlowDS and FlowDS Traffic Addon server modules) plus the hooks file ' .
-                    'includes/hooks/flowds.php. The hooks live there because some WHMCS installs ignore hooks ' .
+                    'includes/hooks/flowds.php and the queue cron crons/flowds_queue.php. The hooks live there because some WHMCS installs ignore hooks ' .
                     'placed inside a module folder — do not move or rename that file. 3) Upgrading from an older ' .
                     'copy: if modules/addons/flowds/hooks.php still exists, delete it so the hooks are not ' .
                     'registered twice.', '۱) فایل زیپ را با همان ساختار پوشه‌ها در ریشه WHMCS استخراج کنید. ۲) با ' .
@@ -269,6 +269,54 @@ trait HelpSections
                     . 'جمع کل. زبان و جهت گزارش از زبان جاری ماژول می‌آید: '
                     . 'فارسی و عربی راست‌چین با فونت فارسی و بقیه زبان‌ها '
                     . 'چپ‌چین هستند.'),
+            ],
+            [
+                $L('help_latest_title', 'Dashboard, search and the customer services popup',
+                    'پیشخوان، جستجو و پاپ‌آپ سرویس‌های مشتری'),
+                $L('help_latest_body',
+                    'The Dashboard shows active services, purchased and used '
+                    . 'traffic cards and two charts side by side on large '
+                    . 'screens (stacked on mobile): the traffic usage chart '
+                    . 'and the traffic purchases chart. The purchases chart '
+                    . 'offers ranges from 30 minutes to 2 years; the usage '
+                    . 'chart offers the ranges the FlowDS API supports '
+                    . '(1 day, 1 week, current Jalali month, 1 month). '
+                    . 'Search on the Customers and Services tabs matches '
+                    . 'every table field, with Persian and English digits '
+                    . 'treated the same. On the Customers tab the View '
+                    . 'Services button opens a popup listing that customer'
+                    . "'s active services with search, status and device "
+                    . 'filters (device and monitor names, never ids), '
+                    . 'pagination with a rows-per-page selector, and Excel '
+                    . 'and PDF export of the filtered rows. Amounts show '
+                    . 'the WHMCS currency suffix of each service (for '
+                    . 'example 10,000 تومان) on the Purchases tab, in the '
+                    . 'popup and in both exports, in every language. The '
+                    . 'Purchases date picker has a seasonal Japanese '
+                    . 'scenery background that changes with the Jalali '
+                    . 'season, and its calendar and dropdowns open only '
+                    . 'when the field itself is clicked. Client Profile '
+                    . 'and View Service buttons open in a new browser tab.',
+                    'پیشخوان کارت‌های سرویس‌های فعال، ترافیک خریداری‌شده و '
+                    . 'مصرف‌شده و دو نمودار کنار هم در نمایشگر بزرگ (زیر هم '
+                    . 'در موبایل) دارد: نمودار مصرف ترافیک و نمودار '
+                    . 'خریدهای ترافیک. نمودار خریدها بازه‌های ۳۰ دقیقه تا '
+                    . '۲ سال دارد و نمودار مصرف بازه‌هایی را که API سامانه '
+                    . 'FlowDS پشتیبانی می‌کند (۱ روز، ۱ هفته، ماه شمسی '
+                    . 'جاری و ۱ ماه). جستجوی تب‌های مشتریان و سرویس‌ها با '
+                    . 'همه فیلدهای جدول کار می‌کند و عدد فارسی و انگلیسی '
+                    . 'یکسان حساب می‌شوند. در تب مشتریان دکمه «مشاهده '
+                    . 'سرویس‌ها» پاپ‌آپی باز می‌کند که سرویس‌های فعال همان '
+                    . 'مشتری را با جستجو، فیلتر وضعیت و دستگاه (نام دستگاه '
+                    . 'و پایشگر، نه آیدی)، صفحه‌بندی با انتخاب تعداد نمایش '
+                    . 'و خروجی اکسل و PDF ردیف‌های فیلترشده نشان می‌دهد. '
+                    . 'مبلغ‌ها پسوند ارز WHMCS هر سرویس را دارند (مثلاً '
+                    . '10,000 تومان)؛ در تب خریدها، پاپ‌آپ و هر دو خروجی، '
+                    . 'در همه زبان‌ها. تقویم تب خریدها پس‌زمینه منظره '
+                    . 'کارتونی ژاپنی دارد که با فصل شمسی عوض می‌شود و '
+                    . 'تقویم و دراپ‌داون‌ها فقط با کلیک روی خود فیلد باز '
+                    . 'می‌شوند. دکمه‌های پروفایل مشتری و مشاهده سرویس در '
+                    . 'تب جدید مرورگر باز می‌شوند.'),
             ],
             [
                 $L('help_language_title', 'Language Structure',
