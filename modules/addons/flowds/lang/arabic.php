@@ -302,4 +302,9 @@ $_ADDONLANG = array(
     'col_id' => 'المعرف',
     'language_name' => 'العربية',
     'settings_language' => 'لغة الوحدة',
+    'btn_view_services' => 'عرض الخدمات',
+    'report_customer_services' => 'خدمات العميل النشطة',
+    'filter_all_statuses' => 'كل الحالات',
+    'filter_all_devices' => 'كل الأجهزة',
+    'col_service_code' => 'رمز الخدمة',
 );

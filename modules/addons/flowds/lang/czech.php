@@ -284,4 +284,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Čeština',
     'settings_language' => 'Jazyk modulu',
+    'btn_view_services' => 'Zobrazit služby',
+    'report_customer_services' => 'Aktivní služby zákazníka',
+    'filter_all_statuses' => 'Všechny stavy',
+    'filter_all_devices' => 'Všechna zařízení',
+    'col_service_code' => 'Kód služby',
 );

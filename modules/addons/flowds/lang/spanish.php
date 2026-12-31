@@ -316,4 +316,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Español',
     'settings_language' => 'Idioma del módulo',
+    'btn_view_services' => 'Ver servicios',
+    'report_customer_services' => 'Servicios activos del cliente',
+    'filter_all_statuses' => 'Todos los estados',
+    'filter_all_devices' => 'Todos los dispositivos',
+    'col_service_code' => 'Código del servicio',
 );

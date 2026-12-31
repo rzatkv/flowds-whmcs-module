@@ -325,4 +325,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Türkçe',
     'settings_language' => 'Modül dili',
+    'btn_view_services' => 'Hizmetleri Görüntüle',
+    'report_customer_services' => 'Müşterinin Aktif Hizmetleri',
+    'filter_all_statuses' => 'Tüm Durumlar',
+    'filter_all_devices' => 'Tüm Cihazlar',
+    'col_service_code' => 'Hizmet Kodu',
 );

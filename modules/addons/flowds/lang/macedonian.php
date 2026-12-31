@@ -315,4 +315,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Македонски',
     'settings_language' => 'Јазик на модулот',
+    'btn_view_services' => 'Преглед на услуги',
+    'report_customer_services' => 'Активни услуги на клиентот',
+    'filter_all_statuses' => 'Сите статуси',
+    'filter_all_devices' => 'Сите уреди',
+    'col_service_code' => 'Код на услуга',
 );

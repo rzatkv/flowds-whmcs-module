@@ -283,4 +283,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Norsk',
     'settings_language' => 'Modulspråk',
+    'btn_view_services' => 'Vis tjenester',
+    'report_customer_services' => 'Kundens aktive tjenester',
+    'filter_all_statuses' => 'Alle statuser',
+    'filter_all_devices' => 'Alle enheter',
+    'col_service_code' => 'Tjenestekode',
 );

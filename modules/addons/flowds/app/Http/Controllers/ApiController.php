@@ -126,7 +126,8 @@ final class ApiController
 
         $action = isset($_POST['action']) ? (string) $_POST['action'] : '';
         $readActions = ['dashboard', 'dashboard_chart', 'customers', 'services', 'settings_status', 'products', 'purchases',
-            'queue_stats', 'phone_fields', 'export_purchases'];
+            'queue_stats', 'phone_fields', 'export_purchases',
+            'export_customer_services'];
         $mutatingActions = ['add_fields', 'refresh_options', 'process_queue', 'save_phone_field'];
         if (!in_array($action, array_merge($readActions, $mutatingActions), true)) {
             JsonResponse::send(false, null, 'Unknown action.', 400, $secret);
@@ -148,6 +149,9 @@ final class ApiController
                     break;
                 case 'purchases':
                     $data = $this->dataPurchases();
+                    break;
+                case 'export_customer_services':
+                    $this->exportCustomerServices(); // sends the file and dies
                     break;
                 case 'export_purchases':
                     $this->exportPurchases(); // sends the file and dies

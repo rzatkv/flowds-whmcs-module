@@ -320,4 +320,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Deutsch',
     'settings_language' => 'Modulsprache',
+    'btn_view_services' => 'Dienste ansehen',
+    'report_customer_services' => 'Aktive Dienste des Kunden',
+    'filter_all_statuses' => 'Alle Status',
+    'filter_all_devices' => 'Alle Geräte',
+    'col_service_code' => 'Dienstcode',
 );

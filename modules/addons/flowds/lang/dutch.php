@@ -296,4 +296,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Nederlands',
     'settings_language' => 'Moduletaal',
+    'btn_view_services' => 'Diensten bekijken',
+    'report_customer_services' => 'Actieve diensten van klant',
+    'filter_all_statuses' => 'Alle statussen',
+    'filter_all_devices' => 'Alle apparaten',
+    'col_service_code' => 'Dienstcode',
 );

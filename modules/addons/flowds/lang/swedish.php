@@ -284,4 +284,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Svenska',
     'settings_language' => 'Modulspråk',
+    'btn_view_services' => 'Visa tjänster',
+    'report_customer_services' => 'Kundens aktiva tjänster',
+    'filter_all_statuses' => 'Alla statusar',
+    'filter_all_devices' => 'Alla enheter',
+    'col_service_code' => 'Tjänstkod',
 );

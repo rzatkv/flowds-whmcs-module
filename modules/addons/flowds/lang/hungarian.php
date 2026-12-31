@@ -298,4 +298,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Magyar',
     'settings_language' => 'Modul nyelve',
+    'btn_view_services' => 'Szolgáltatások megtekintése',
+    'report_customer_services' => 'Az ügyfél aktív szolgáltatásai',
+    'filter_all_statuses' => 'Minden állapot',
+    'filter_all_devices' => 'Minden eszköz',
+    'col_service_code' => 'Szolgáltatáskód',
 );

@@ -298,4 +298,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Română',
     'settings_language' => 'Limba modulului',
+    'btn_view_services' => 'Vizualizare servicii',
+    'report_customer_services' => 'Serviciile active ale clientului',
+    'filter_all_statuses' => 'Toate stările',
+    'filter_all_devices' => 'Toate dispozitivele',
+    'col_service_code' => 'Cod serviciu',
 );

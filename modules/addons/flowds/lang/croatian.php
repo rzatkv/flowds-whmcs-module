@@ -284,4 +284,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Hrvatski',
     'settings_language' => 'Jezik modula',
+    'btn_view_services' => 'Prikaži usluge',
+    'report_customer_services' => 'Aktivne usluge klijenta',
+    'filter_all_statuses' => 'Svi statusi',
+    'filter_all_devices' => 'Svi uređaji',
+    'col_service_code' => 'Šifra usluge',
 );

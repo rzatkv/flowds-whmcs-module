@@ -304,4 +304,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Eesti',
     'settings_language' => 'Mooduli keel',
+    'btn_view_services' => 'Vaata teenuseid',
+    'report_customer_services' => 'Kliendi aktiivsed teenused',
+    'filter_all_statuses' => 'Kõik olekud',
+    'filter_all_devices' => 'Kõik seadmed',
+    'col_service_code' => 'Teenuse kood',
 );

@@ -294,4 +294,9 @@ $_ADDONLANG = array(
     'col_id' => 'شناسه',
     'language_name' => 'فارسی',
     'settings_language' => 'زبان ماژول',
+    'btn_view_services' => 'مشاهده سرویس‌ها',
+    'report_customer_services' => 'سرویس‌های فعال مشتری',
+    'filter_all_statuses' => 'همه وضعیت‌ها',
+    'filter_all_devices' => 'همه دستگاه‌ها',
+    'col_service_code' => 'کد سرویس',
 );

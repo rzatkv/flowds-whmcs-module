@@ -215,3 +215,63 @@
         margin-inline-start: 0;
     }
 }
+
+/* Customer active-services popup. */
+.flowds-admin .fd-modal[hidden] {
+    display: none;
+}
+.flowds-admin .fd-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+}
+.flowds-admin .fd-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 24, 40, 0.55);
+    backdrop-filter: blur(2px);
+}
+.flowds-admin .fd-modal-dialog {
+    position: relative;
+    width: min(1080px, 100%);
+    max-height: calc(100vh - 36px);
+    overflow: auto;
+    background: var(--fd-panel, #fff);
+    border: 1px solid var(--fd-border);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(8, 24, 40, 0.35);
+    padding: 18px;
+}
+.flowds-admin .fd-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.flowds-admin .fd-modal-head h3 {
+    margin: 0;
+    font-size: 16px;
+}
+.flowds-admin .fd-modal-toolbar {
+    flex-wrap: wrap;
+}
+.flowds-admin .fd-modal-table {
+    margin-top: 12px;
+}
+@media (max-width: 640px) {
+    .flowds-admin .fd-modal {
+        padding: 8px;
+    }
+    .flowds-admin .fd-modal-dialog {
+        max-height: calc(100vh - 16px);
+        padding: 14px;
+    }
+    .flowds-admin .fd-modal-toolbar .fd-search,
+    .flowds-admin .fd-modal-toolbar .fd-select {
+        flex: 1 1 100%;
+    }
+}

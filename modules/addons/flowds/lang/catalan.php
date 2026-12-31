@@ -294,4 +294,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Català',
     'settings_language' => 'Idioma del mòdul',
+    'btn_view_services' => 'Veure els serveis',
+    'report_customer_services' => 'Serveis actius del client',
+    'filter_all_statuses' => 'Tots els estats',
+    'filter_all_devices' => 'Tots els dispositius',
+    'col_service_code' => 'Codi del servei',
 );

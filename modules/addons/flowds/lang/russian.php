@@ -311,4 +311,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Русский',
     'settings_language' => 'Язык модуля',
+    'btn_view_services' => 'Просмотр услуг',
+    'report_customer_services' => 'Активные услуги клиента',
+    'filter_all_statuses' => 'Все статусы',
+    'filter_all_devices' => 'Все устройства',
+    'col_service_code' => 'Код услуги',
 );

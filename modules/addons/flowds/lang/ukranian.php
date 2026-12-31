@@ -312,4 +312,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Українська',
     'settings_language' => 'Мова модуля',
+    'btn_view_services' => 'Перегляд послуг',
+    'report_customer_services' => 'Активні послуги клієнта',
+    'filter_all_statuses' => 'Усі статуси',
+    'filter_all_devices' => 'Усі пристрої',
+    'col_service_code' => 'Код послуги',
 );

@@ -328,4 +328,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => 'Azərbaycanca',
     'settings_language' => 'Modul dili',
+    'btn_view_services' => 'Xidmətlərə Bax',
+    'report_customer_services' => 'Müştərinin Aktiv Xidmətləri',
+    'filter_all_statuses' => 'Bütün Statuslar',
+    'filter_all_devices' => 'Bütün Cihazlar',
+    'col_service_code' => 'Xidmət Kodu',
 );

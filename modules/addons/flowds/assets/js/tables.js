@@ -93,9 +93,12 @@
                             esc(t('view_client', 'Client Profile')) +
                             '</a>'
                           : '<span class="fd-muted">—</span>';
-                      var serviceNames = Array.isArray(r.active_service_names)
-                          ? r.active_service_names.filter(Boolean)
-                          : [];
+                      var serviceList = Array.isArray(r.active_service_list)
+                          ? r.active_service_list : [];
+                      var serviceCount = serviceList.length ||
+                          (Array.isArray(r.active_service_names)
+                              ? r.active_service_names.filter(Boolean).length
+                              : 0);
                       return (
                           '<tr>' +
                           '<td>' +
@@ -108,8 +111,11 @@
                           esc(r.email || '—') +
                           '</td>' +
                           '<td>' +
-                          (serviceNames.length
-                              ? serviceNames.map(esc).join('<br>')
+                          (serviceCount
+                              ? '<button type="button" class="fd-btn fd-btn-sm" ' +
+                                'data-fd-services="' + esc(r.customer_code || '') +
+                                '">' + esc(t('view_services', 'View Services')) +
+                                ' (' + esc(fmtNum(serviceCount)) + ')</button>'
                               : '<span class="fd-muted">—</span>') +
                           '</td>' +
                           '<td>' +
@@ -127,8 +133,218 @@
            a server round-trip. */
         return ajax('customers', {}).then(function (data) {
             cache.customers = (data && data.customers) || [];
+            bindServicesModal();
             renderCustomers();
             showAlert(data && data.errors && data.errors.length ? data.errors.join(' | ') : '');
+        });
+    }
+
+
+    /* ---------------- customer active-services popup ---------------- */
+    var servicesModalCustomer = null;
+    function servicesModalRows() {
+        var list = servicesModalCustomer &&
+            Array.isArray(servicesModalCustomer.active_service_list)
+            ? servicesModalCustomer.active_service_list : [];
+        var q = ($('#fd-services-modal-search') || {}).value || '';
+        var status = ($('#fd-services-modal-status') || {}).value || '';
+        var device = ($('#fd-services-modal-device') || {}).value || '';
+        return list.filter(function (r) {
+            if (status && String(r.status || '') !== status) {
+                return false;
+            }
+            if (device && String(r.device || '') !== device) {
+                return false;
+            }
+            return matchesValues([
+                r.service_code, r.name, r.device, r.monitor,
+                r.status, statusItem(r.status)[1],
+                r.used_gb, fmtGbText(r.used_gb),
+                r.total_gb, fmtGbText(r.total_gb),
+                r.ends_display, r.ends_at,
+                t('view_service', 'View Service'),
+            ], q);
+        });
+    }
+    function renderServicesModal() {
+        var rows = servicesModalRows();
+        $('#fd-services-modal-body').innerHTML = rows.length
+            ? rows.map(function (r) {
+                  var link = r.whmcs_url
+                      ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) +
+                        '">' + esc(t('view_service', 'View Service')) + '</a>'
+                      : '<span class="fd-muted">—</span>';
+                  return '<tr><td class="fd-num">' +
+                      esc(r.service_code || '—') + '</td><td>' +
+                      esc(r.name || '—') + '</td><td>' +
+                      esc(r.device || '—') + '</td><td>' +
+                      esc(r.monitor || '—') + '</td><td>' +
+                      statusBadge(r.status) + '</td><td class="fd-num">' +
+                      esc(fmtGbText(r.used_gb)) + '</td><td class="fd-num">' +
+                      esc(fmtGbText(r.total_gb)) + '</td><td class="fd-num">' +
+                      esc(r.ends_display || r.ends_at || '—') + '</td><td>' +
+                      link + '</td></tr>';
+              }).join('')
+            : emptyRow(9);
+        setCount('#fd-services-modal-count', rows.length);
+    }
+    function fillServicesModalFilter(id, values) {
+        var select = $(id);
+        if (!select) {
+            return;
+        }
+        var first = select.options.length ? select.options[0].text : '';
+        select.innerHTML = '';
+        var all = document.createElement('option');
+        all.value = '';
+        all.textContent = first;
+        select.appendChild(all);
+        values.forEach(function (item) {
+            var opt = document.createElement('option');
+            opt.value = item.value;
+            opt.textContent = item.label;
+            select.appendChild(opt);
+        });
+    }
+    function openServicesModal(customer) {
+        servicesModalCustomer = customer;
+        var list = Array.isArray(customer.active_service_list)
+            ? customer.active_service_list : [];
+        $('#fd-services-modal-title').textContent =
+            t('customer_services', 'Customer Active Services') + ' — ' +
+            (customer.name || customer.customer_code || '');
+        $('#fd-services-modal-search').value = '';
+        var statuses = [];
+        var devices = [];
+        list.forEach(function (r) {
+            if (r.status && statuses.indexOf(String(r.status)) === -1) {
+                statuses.push(String(r.status));
+            }
+            if (r.device && devices.indexOf(String(r.device)) === -1) {
+                devices.push(String(r.device));
+            }
+        });
+        fillServicesModalFilter('#fd-services-modal-status',
+            statuses.map(function (st) {
+                return { value: st, label: statusItem(st)[1] };
+            }));
+        fillServicesModalFilter('#fd-services-modal-device',
+            devices.map(function (d) { return { value: d, label: d }; }));
+        renderServicesModal();
+        $('#fd-services-modal').hidden = false;
+        var search = $('#fd-services-modal-search');
+        if (search) {
+            search.focus();
+        }
+    }
+    function closeServicesModal() {
+        var modal = $('#fd-services-modal');
+        if (modal) {
+            modal.hidden = true;
+        }
+        servicesModalCustomer = null;
+    }
+    function exportServicesModal(format) {
+        if (!servicesModalCustomer) {
+            return;
+        }
+        var body = new URLSearchParams();
+        body.set('flowds_ajax', '1');
+        body.set('action', 'export_customer_services');
+        body.set('format', format);
+        body.set('customer_code',
+            servicesModalCustomer.customer_code || '');
+        var q = ($('#fd-services-modal-search') || {}).value || '';
+        var status = ($('#fd-services-modal-status') || {}).value || '';
+        var device = ($('#fd-services-modal-device') || {}).value || '';
+        if (q) { body.set('q', q); }
+        if (status) { body.set('status', status); }
+        if (device) { body.set('device', device); }
+        if (token) {
+            body.set('token', token);
+        }
+        fetch(moduleLink, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: body.toString(),
+        }).then(function (res) {
+            if (!res.ok) {
+                throw new Error(t('load_error', 'Failed to load data'));
+            }
+            return res.blob();
+        }).then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'flowds-customer-services-' +
+                (servicesModalCustomer.customer_code || '') + '.' + format;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        }).catch(function (err) {
+            showAlert(String(err && err.message ? err.message : err));
+        });
+    }
+    var servicesModalBound = false;
+    function bindServicesModal() {
+        if (servicesModalBound) {
+            return;
+        }
+        servicesModalBound = true;
+        var body = $('#fd-customers-body');
+        if (body) {
+            body.addEventListener('click', function (event) {
+                var btn = event.target.closest('[data-fd-services]');
+                if (!btn) {
+                    return;
+                }
+                var code = btn.getAttribute('data-fd-services');
+                var customer = cache.customers.filter(function (r) {
+                    return String(r.customer_code || '') === String(code);
+                })[0];
+                if (customer) {
+                    openServicesModal(customer);
+                }
+            });
+        }
+        var modal = $('#fd-services-modal');
+        if (!modal) {
+            return;
+        }
+        modal.addEventListener('click', function (event) {
+            if (event.target.closest('[data-fd-modal-close]')) {
+                closeServicesModal();
+            }
+        });
+        ['#fd-services-modal-search', '#fd-services-modal-status',
+         '#fd-services-modal-device'].forEach(function (id) {
+            var el = $(id);
+            if (el) {
+                el.addEventListener('input', renderServicesModal);
+                el.addEventListener('change', renderServicesModal);
+            }
+        });
+        var xlsx = $('#fd-services-modal-xlsx');
+        if (xlsx) {
+            xlsx.addEventListener('click', function () {
+                exportServicesModal('xlsx');
+            });
+        }
+        var pdf = $('#fd-services-modal-pdf');
+        if (pdf) {
+            pdf.addEventListener('click', function () {
+                exportServicesModal('pdf');
+            });
+        }
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !modal.hidden) {
+                closeServicesModal();
+            }
         });
     }
 

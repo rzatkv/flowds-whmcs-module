@@ -13,4 +13,33 @@ placeholder="<?= $searchPlaceholder ?>"></div><div class="fd-table-wrap"><table 
 'سرویس‌های فعال')) ?></th><th><?= $e($L('col_actions', 'Actions', 'عملیات')) ?></th></tr></thead><tbody
 id="fd-customers-body"><tr class="fd-empty-row"><td colspan="5"><?= $loading ?></td></tr></tbody></table></div><div
 class="fd-count" id="fd-customers-count"></div><div class="fd-pager" id="fd-customers-pager"></div></div>
+
+<div class="fd-modal" id="fd-services-modal" hidden><div class="fd-modal-backdrop"
+data-fd-modal-close></div><div class="fd-modal-dialog" role="dialog" aria-modal="true"
+aria-labelledby="fd-services-modal-title"><div class="fd-modal-head"><h3
+id="fd-services-modal-title"></h3><button type="button" class="fd-btn fd-btn-sm"
+data-fd-modal-close><?= $e($L('btn_close', 'Close', 'بستن')) ?></button></div>
+<div class="fd-toolbar fd-modal-toolbar"><input type="search" class="fd-input fd-search"
+id="fd-services-modal-search" placeholder="<?= $searchPlaceholder ?>">
+<select class="fd-select" id="fd-services-modal-status"><option value="">
+<?= $e($L('filter_all_statuses', 'All Statuses', 'همه وضعیت‌ها')) ?></option></select>
+<select class="fd-select" id="fd-services-modal-device"><option value="">
+<?= $e($L('filter_all_devices', 'All Devices', 'همه دستگاه‌ها')) ?></option></select>
+<span class="fd-spacer"></span>
+<button type="button" class="fd-btn fd-export-btn" id="fd-services-modal-xlsx">
+<?= $e($L('export_excel', 'Export Excel', 'خروجی اکسل')) ?></button>
+<button type="button" class="fd-btn fd-export-btn" id="fd-services-modal-pdf">
+<?= $e($L('export_pdf', 'Export PDF', 'خروجی PDF')) ?></button></div>
+<div class="fd-table-wrap fd-modal-table"><table class="fd-table"><thead><tr><th>
+<?= $e($L('col_service_code', 'Service Code', 'کد سرویس')) ?></th><th>
+<?= $e($L('col_service', 'Service', 'سرویس')) ?></th><th>
+<?= $e($L('col_device', 'Device', 'دستگاه')) ?></th><th>
+<?= $e($L('col_monitor', 'Monitor', 'پایشگر')) ?></th><th>
+<?= $e($L('col_status', 'Status', 'وضعیت')) ?></th><th>
+<?= $e($L('col_used', 'Used', 'مصرف‌شده')) ?></th><th>
+<?= $e($L('col_total_traffic', 'Total Traffic', 'کل ترافیک')) ?></th><th>
+<?= $e($L('col_ends_at', 'Ends At', 'تاریخ پایان')) ?></th><th>
+<?= $e($L('col_actions', 'Actions', 'عملیات')) ?></th></tr></thead><tbody
+id="fd-services-modal-body"></tbody></table></div><div class="fd-count"
+id="fd-services-modal-count"></div></div></div>
 </section>

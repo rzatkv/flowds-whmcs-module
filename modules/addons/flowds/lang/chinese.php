@@ -215,4 +215,9 @@ $_ADDONLANG = array(
     'col_id' => 'ID',
     'language_name' => '中文',
     'settings_language' => '模块语言',
+    'btn_view_services' => '查看服务',
+    'report_customer_services' => '客户的活跃服务',
+    'filter_all_statuses' => '所有状态',
+    'filter_all_devices' => '所有设备',
+    'col_service_code' => '服务代码',
 );

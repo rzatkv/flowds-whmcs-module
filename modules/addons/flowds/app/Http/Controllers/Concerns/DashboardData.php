@@ -287,6 +287,8 @@ trait DashboardData
         $byId = [];
         $namesByCode = [];
         $namesById = [];
+        $listByCode = [];
+        $listById = [];
         foreach ($services as $service) {
             if (!is_array($service) || !self::isActiveService($service)) {
                 continue;
@@ -318,12 +320,36 @@ trait DashboardData
                 && !in_array($whmcsService['userid'], $ownerCodes, true)) {
                 $ownerCodes[] = $whmcsService['userid'];
             }
+            // Full row for the customer's active-services popup,
+            // built from this same fetch (no extra API request).
+            $endsAt = self::pick($service, ['ends_at', 'end_at',
+                'expires_at', 'expiry_date', 'next_due_date']);
+            $serviceRow = [
+                'service_code' => $serviceCode !== null
+                    ? (string) $serviceCode : null,
+                'name' => $serviceName,
+                'device' => self::label(self::pick($service,
+                    ['device_name', 'device', 'device_id'])),
+                'monitor' => self::label(self::pick($service,
+                    ['monitor_name', 'monitor', 'monitor_id'])),
+                'status' => self::serviceStatus($service),
+                'used_gb' => self::serviceUsedGb($service),
+                'total_gb' => self::serviceTotalGb($service),
+                'ends_at' => $endsAt !== null ? (string) $endsAt : null,
+                'ends_display' => self::dateDisplay(
+                    $endsAt, $this->settings['language']),
+                'whmcs_url' => ($serviceCode !== null
+                    && ctype_digit((string) $serviceCode))
+                    ? 'clientsservices.php?id=' . (int) $serviceCode
+                    : null,
+            ];
             foreach ($ownerCodes as $ownerCode) {
                 $byCode[$ownerCode] = isset($byCode[$ownerCode])
                     ? $byCode[$ownerCode] + 1 : 1;
                 if ($serviceName !== null && $serviceName !== '') {
                     $namesByCode[$ownerCode][$nameKey] = $serviceName;
                 }
+                $listByCode[$ownerCode][$nameKey] = $serviceRow;
             }
             $customerId = self::pick($service, ['customer_id']);
             if ($customerId === null && isset($service['customer']) && is_numeric($service['customer'])) {
@@ -335,6 +361,7 @@ trait DashboardData
                 if ($serviceName !== null && $serviceName !== '') {
                     $namesById[(string) $customerId][$nameKey] = $serviceName;
                 }
+                $listById[(string) $customerId][$nameKey] = $serviceRow;
             }
         }
 
@@ -463,18 +490,24 @@ trait DashboardData
             $code = (string) $client['id'];
             $count = null;
             $serviceNames = [];
+            $serviceList = [];
             if ($servicesError === null) {
                 $count = 0;
                 if ($apiCode !== null && isset($byCode[$apiCode])) {
                     $count = $byCode[$apiCode];
                     $serviceNames = array_values($namesByCode[$apiCode] ?? []);
+                    $serviceList = array_values($listByCode[$apiCode] ?? []);
                 } elseif (isset($byCode[$code])) {
                     $count = $byCode[$code];
                     $serviceNames = array_values($namesByCode[$code] ?? []);
+                    $serviceList = array_values($listByCode[$code] ?? []);
                 } elseif ($customer['_id'] !== null && isset($byId[(string) $customer['_id']])) {
                     $count = $byId[(string) $customer['_id']];
                     $serviceNames = array_values(
                         $namesById[(string) $customer['_id']] ?? []
+                    );
+                    $serviceList = array_values(
+                        $listById[(string) $customer['_id']] ?? []
                     );
                 }
             }
@@ -490,6 +523,7 @@ trait DashboardData
                 'phone' => $client['phone'] !== '' ? $client['phone'] : Phone::normalize((string) $customer['phone']),
                 'active_services' => $count,
                 'active_service_names' => $serviceNames,
+                'active_service_list' => $serviceList,
                 // customer_code is the WHMCS client id (numeric, no prefix).
                 'whmcs_url' => ($code !== null && ctype_digit($code))
                     ? 'clientssummary.php?userid=' . (int) $code

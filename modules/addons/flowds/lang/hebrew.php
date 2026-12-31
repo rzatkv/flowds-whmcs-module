@@ -294,4 +294,9 @@ $_ADDONLANG = array(
     'col_id' => 'מזהה',
     'language_name' => 'עברית',
     'settings_language' => 'שפת המודול',
+    'btn_view_services' => 'צפייה בשירותים',
+    'report_customer_services' => 'השירותים הפעילים של הלקוח',
+    'filter_all_statuses' => 'כל הסטטוסים',
+    'filter_all_devices' => 'כל המכשירים',
+    'col_service_code' => 'קוד שירות',
 );

@@ -564,4 +564,149 @@ trait PurchasesReport
             ],
         ];
     }
+
+    /** Excel/PDF export of one customer's active services (popup). */
+    private function exportCustomerServices(): void
+    {
+        $format = strtolower((string) ($_POST['format'] ?? 'xlsx'));
+        if (!in_array($format, ['xlsx', 'pdf'], true)) {
+            $format = 'xlsx';
+        }
+        $customerCode = trim((string) ($_POST['customer_code'] ?? ''));
+        $query = trim((string) ($_POST['q'] ?? ''));
+        $status = trim((string) ($_POST['status'] ?? ''));
+        $device = trim((string) ($_POST['device'] ?? ''));
+
+        $customer = null;
+        foreach ($this->dataCustomers()['customers'] ?? [] as $row) {
+            if ((string) ($row['customer_code'] ?? '') === $customerCode) {
+                $customer = $row;
+                break;
+            }
+        }
+        $rows = [];
+        foreach ((array) ($customer['active_service_list'] ?? []) as $row) {
+            if ($status !== '' && (string) ($row['status'] ?? '') !== $status) {
+                continue;
+            }
+            if ($device !== '' && (string) ($row['device'] ?? '') !== $device) {
+                continue;
+            }
+            if ($query !== '') {
+                $haystack = mb_strtolower(implode(' ', [
+                    (string) ($row['service_code'] ?? ''),
+                    (string) ($row['name'] ?? ''),
+                    (string) ($row['device'] ?? ''),
+                    (string) ($row['monitor'] ?? ''),
+                    (string) ($row['status'] ?? ''),
+                    (string) ($row['ends_display'] ?? ''),
+                ]));
+                foreach (preg_split('/\s+/', mb_strtolower($query)) as $word) {
+                    if ($word !== '' && mb_strpos($haystack, $word) === false) {
+                        continue 2;
+                    }
+                }
+            }
+            $rows[] = $row;
+        }
+
+        $language = $this->settings['language'];
+        $tr = $this->translator;
+        $L = static function ($key, $en, $fa) use ($tr) {
+            return $tr->get($key, $en, $fa);
+        };
+        $units = [
+            $L('unit_b', 'B', 'بایت'), $L('unit_kb', 'KB', 'کیلوبایت'),
+            $L('unit_mb', 'MB', 'مگابایت'), $L('unit_gb', 'GB', 'گیگابایت'),
+            $L('unit_tb', 'TB', 'ترابایت'), $L('unit_pb', 'PB', 'پتابایت'),
+        ];
+        $statusLabels = [
+            'active' => $L('status_active', 'Active', 'فعال'),
+            'limited' => $L('status_limited', 'Limited', 'محدود'),
+            'blocked' => $L('status_blocked', 'Blocked', 'مسدود'),
+            'suspended' => $L('status_suspended', 'Suspended', 'معلق'),
+        ];
+        $outRows = [];
+        $totalUsed = 0.0;
+        foreach ($rows as $row) {
+            $used = isset($row['used_gb']) && is_numeric($row['used_gb'])
+                ? (float) $row['used_gb'] : null;
+            if ($used !== null) {
+                $totalUsed += $used;
+            }
+            $outRows[] = [
+                (string) ($row['service_code'] ?? ''),
+                (string) ($row['name'] ?? ''),
+                (string) ($row['device'] ?? ''),
+                (string) ($row['monitor'] ?? ''),
+                $statusLabels[$row['status']] ?? (string) ($row['status'] ?? ''),
+                TrafficFormat::formatGbWithUnits($used, $units),
+                TrafficFormat::formatGbWithUnits(
+                    isset($row['total_gb']) && is_numeric($row['total_gb'])
+                        ? (float) $row['total_gb'] : null, $units),
+                (string) ($row['ends_display'] ?? $row['ends_at'] ?? ''),
+            ];
+        }
+        $base = Config::basePath();
+        $report = [
+            'title' => $L('report_customer_services',
+                'Customer Active Services', 'سرویس‌های فعال مشتری')
+                . ($customer ? ' — ' . (string) ($customer['name'] ?? '') : ''),
+            'generated' => $L('report_generated', 'Report Date',
+                'تاریخ تهیه گزارش') . ': ' . (string) self::dateDisplay(
+                date('Y-m-d H:i:s'), $language),
+            'period' => $L('col_customer_code', 'Customer Code', 'کد مشتری')
+                . ': ' . $customerCode,
+            'rtl' => Config::isRtl($language),
+            'language' => $language,
+            'font' => in_array($language, ['farsi', 'arabic'], true)
+                ? 'Vazirmatn' : 'Inter',
+            'logoPng' => is_file($base . '/assets/logo.png')
+                ? (string) file_get_contents($base . '/assets/logo.png') : null,
+            'headers' => [
+                $L('col_service_code', 'Service Code', 'کد سرویس'),
+                $L('col_service', 'Service', 'سرویس'),
+                $L('col_device', 'Device', 'دستگاه'),
+                $L('col_monitor', 'Monitor', 'پایشگر'),
+                $L('col_status', 'Status', 'وضعیت'),
+                $L('col_used', 'Used', 'مصرف‌شده'),
+                $L('col_total_traffic', 'Total Traffic', 'کل ترافیک'),
+                $L('col_ends_at', 'Ends At', 'تاریخ پایان'),
+            ],
+            'rows' => $outRows,
+            'totals' => [
+                'label' => $L('total', 'Total', 'مجموع')
+                    . ' (' . count($outRows) . ')',
+                'traffic' => TrafficFormat::formatGbWithUnits($totalUsed, $units),
+                'amount' => null,
+            ],
+            'sheetName' => $L('card_active_services', 'Active Services',
+                'سرویس‌های فعال'),
+            'fontFiles' => [
+                'arabic' => $base . '/assets/fonts/Vazirmatn-Arabic.ttf',
+                'latin' => $base . '/assets/fonts/Vazirmatn-Latin.ttf',
+                'inter' => $base . '/assets/fonts/Inter.ttf',
+            ],
+        ];
+        $binary = $format === 'pdf'
+            ? PdfWriter::build($report) : XlsxWriter::build($report);
+        $name = 'flowds-customer-services-' . preg_replace(
+            '/[^A-Za-z0-9_-]/', '', $customerCode) . '.' . $format;
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        if (!headers_sent()) {
+            http_response_code(200);
+            header('Content-Type: ' . ($format === 'pdf'
+                ? 'application/pdf'
+                : 'application/vnd.openxmlformats-officedocument'
+                    . '.spreadsheetml.sheet'));
+            header('Content-Disposition: attachment; filename="'
+                . $name . '"');
+            header('Content-Length: ' . strlen($binary));
+            header('Cache-Control: no-store, no-cache, must-revalidate');
+        }
+        echo $binary;
+        die;
+    }
 }
