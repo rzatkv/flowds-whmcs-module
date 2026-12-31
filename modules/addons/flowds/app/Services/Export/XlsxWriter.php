@@ -860,15 +860,14 @@ final class XlsxWriter
     /** Escape text/attribute content and drop invalid XML chars. */
     private static function esc(string $text): string
     {
-        // Drop bidi marks/controls (e.g. TrafficFormat's LRI/PDI
-        // pair): spreadsheet readers apply their own bidi ordering,
-        // and some reject or blank cells containing the isolates.
+        // Drop bidi marks/embedding controls, but KEEP the isolate
+        // pair (LRI/RLI + PDI) that TrafficFormat and the money
+        // formatter wrap amounts in: without it Excel reorders
+        // «100 گیگابایت» into «گیگابایت 100» on an RTL sheet.
         $text = str_replace(array(
             "\xD8\x9C", "\xE2\x80\x8E", "\xE2\x80\x8F",
             "\xE2\x80\xAA", "\xE2\x80\xAB", "\xE2\x80\xAC",
-            "\xE2\x80\xAD", "\xE2\x80\xAE",
-            "\xE2\x81\xA6", "\xE2\x81\xA7", "\xE2\x81\xA8",
-            "\xE2\x81\xA9",
+            "\xE2\x80\xAD", "\xE2\x80\xAE", "\xE2\x81\xA8",
         ), '', $text);
         $clean = preg_replace(
             '/[^\x09\x0A\x0D\x20-\x{D7FF}\x{E000}-\x{FFFD}]/u',

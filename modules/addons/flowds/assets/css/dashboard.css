@@ -283,7 +283,8 @@
 }
 .flowds-admin .fd-card-icon {
     position: absolute;
-    top: 16px;
+    top: 50%;
+    transform: translateY(-50%);
     inset-inline-end: 16px;
     width: 46px;
     height: 46px;
@@ -337,7 +338,6 @@
     .flowds-admin .fd-card-icon {
         width: 40px;
         height: 40px;
-        top: 14px;
         inset-inline-end: 14px;
     }
     .flowds-admin .fd-card-icon svg {
