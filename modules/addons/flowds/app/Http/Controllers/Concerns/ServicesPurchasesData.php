@@ -63,39 +63,9 @@ trait ServicesPurchasesData
                 $customerNames = [];
             }
         }
-        $nameMaps = ['devices' => [], 'monitors' => []];
-        foreach (array_keys($nameMaps) as $kind) {
-            list($items) = $this->all($api, $kind);
-            foreach ((array) $items as $item) {
-                if (!is_array($item)) {
-                    continue;
-                }
-                $itemName = self::label(self::pick(
-                    $item,
-                    ['name', 'device_name', 'title', 'label', 'hostname',
-                        'nfsen_domain', 'nfsen_ip']
-                ));
-                foreach (['id', 'code', 'device_code', 'monitor_code'] as $key) {
-                    $itemId = self::pick($item, [$key]);
-                    if ($itemId !== null && $itemName !== null) {
-                        $nameMaps[$kind][(string) $itemId] = $itemName;
-                    }
-                }
-            }
-        }
+        $nameMaps = $this->nameMaps($api);
         $resolveName = static function ($value, array $map) {
-            if ($value === null) {
-                return null;
-            }
-            if (is_array($value)) {
-                $nested = self::label($value);
-                if ($nested !== null && !ctype_digit($nested)) {
-                    return $nested;
-                }
-                $value = $nested;
-            }
-            $text = trim((string) $value);
-            return $map[$text] ?? ($text !== '' ? $text : null);
+            return self::resolveName($value, $map);
         };
         $out = [];
         $seenServices = [];

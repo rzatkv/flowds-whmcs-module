@@ -280,6 +280,10 @@ trait DashboardData
             }
         }
 
+        // Device/monitor names for the popup rows (never bare ids).
+        $nameMaps = $services ? $this->nameMaps($api)
+            : ['devices' => [], 'monitors' => []];
+
         // Active service counts and names, keyed by customer_code
         // and by internal id. The name is the dedicated server name
         // from FlowDS, falling back to the WHMCS service domain.
@@ -328,10 +332,14 @@ trait DashboardData
                 'service_code' => $serviceCode !== null
                     ? (string) $serviceCode : null,
                 'name' => $serviceName,
-                'device' => self::label(self::pick($service,
-                    ['device_name', 'device', 'device_id'])),
-                'monitor' => self::label(self::pick($service,
-                    ['monitor_name', 'monitor', 'monitor_id'])),
+                'device' => self::resolveName(
+                    self::pick($service,
+                        ['device_name', 'device', 'device_id']),
+                    $nameMaps['devices']),
+                'monitor' => self::resolveName(
+                    self::pick($service,
+                        ['monitor_name', 'monitor', 'monitor_id']),
+                    $nameMaps['monitors']),
                 'status' => self::serviceStatus($service),
                 'used_gb' => self::serviceUsedGb($service),
                 'total_gb' => self::serviceTotalGb($service),

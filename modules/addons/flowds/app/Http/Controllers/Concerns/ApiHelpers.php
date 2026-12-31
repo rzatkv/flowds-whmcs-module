@@ -155,6 +155,54 @@ trait ApiHelpers
         return [self::rows($result), null];
     }
 
+
+    /**
+     * Device/monitor id => name maps from the FlowDS API lists,
+     * so the UI always shows the name the admin knows, never a
+     * bare id. Shared by the services tab and the customers popup.
+     */
+    private function nameMaps($api): array
+    {
+        $nameMaps = ['devices' => [], 'monitors' => []];
+        foreach (array_keys($nameMaps) as $kind) {
+            list($items) = $this->all($api, $kind);
+            foreach ((array) $items as $item) {
+                if (!is_array($item)) {
+                    continue;
+                }
+                $itemName = self::label(self::pick(
+                    $item,
+                    ['name', 'device_name', 'title', 'label', 'hostname',
+                        'nfsen_domain', 'nfsen_ip']
+                ));
+                foreach (['id', 'code', 'device_code', 'monitor_code'] as $key) {
+                    $itemId = self::pick($item, [$key]);
+                    if ($itemId !== null && $itemName !== null) {
+                        $nameMaps[$kind][(string) $itemId] = $itemName;
+                    }
+                }
+            }
+        }
+        return $nameMaps;
+    }
+
+    /** Resolve a device/monitor reference to its display name. */
+    private static function resolveName($value, array $map)
+    {
+        if ($value === null) {
+            return null;
+        }
+        if (is_array($value)) {
+            $nested = self::label($value);
+            if ($nested !== null && !ctype_digit($nested)) {
+                return $nested;
+            }
+            $value = $nested;
+        }
+        $text = trim((string) $value);
+        return $map[$text] ?? ($text !== '' ? $text : null);
+    }
+
     private static function serviceStatus($row): string
     {
         $status = self::pick($row, ['status', 'state', 'service_status']);
