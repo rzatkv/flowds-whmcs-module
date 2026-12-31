@@ -39,6 +39,7 @@ id="fd-services-modal-search" placeholder="<?= $searchPlaceholder ?>">
 <?= $e($L('col_used', 'Used', 'مصرف‌شده')) ?></th><th>
 <?= $e($L('col_total_traffic', 'Total Traffic', 'کل ترافیک')) ?></th><th>
 <?= $e($L('col_ends_at', 'Ends At', 'تاریخ پایان')) ?></th><th>
+<?= $e($L('col_price', 'Amount', 'مبلغ')) ?></th><th>
 <?= $e($L('col_actions', 'Actions', 'عملیات')) ?></th></tr></thead><tbody
 id="fd-services-modal-body"></tbody></table></div><div class="fd-count"
 id="fd-services-modal-count"></div></div></div>

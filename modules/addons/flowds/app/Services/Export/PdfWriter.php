@@ -1166,6 +1166,24 @@ final class PdfWriter
             }
         }
         $cells = array();
+        if (isset($payload['cells']) && is_array($payload['cells'])) {
+            foreach ($payload['cells'] as $col => $value) {
+                if ($value === null || $value === '') {
+                    continue;
+                }
+                $cells[(int) $col] = is_numeric($value)
+                    ? array('num' => (float) $value)
+                    : array('text' => (string) $value);
+            }
+            if ($label === '') {
+                $label = $rtl ? 'جمع کل' : 'Grand total';
+            }
+            return array(
+                'label' => $label,
+                'firstSum' => $cells === array() ? 3 : min(array_keys($cells)),
+                'cells' => $cells,
+            );
+        }
         for ($col = 1; $col < 3; $col++) {
             if (isset($given[$col]) && is_numeric($given[$col])) {
                 $cells[$col] = array('num' => (float) $given[$col]);

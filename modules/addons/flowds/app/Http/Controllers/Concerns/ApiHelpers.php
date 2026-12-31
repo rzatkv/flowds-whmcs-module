@@ -4,6 +4,7 @@
 namespace WHMCS\Module\Addon\Flowds\Http\Controllers\Concerns;
 
 use WHMCS\Module\Addon\Flowds\Models\Client;
+use WHMCS\Module\Addon\Flowds\Models\Currency;
 use WHMCS\Module\Addon\Flowds\Models\CustomField;
 use WHMCS\Module\Addon\Flowds\Models\HostingService;
 use WHMCS\Module\Addon\Flowds\Models\Product;
@@ -201,6 +202,85 @@ trait ApiHelpers
         }
         $text = trim((string) $value);
         return $map[$text] ?? ($text !== '' ? $text : null);
+    }
+
+
+    /**
+     * WHMCS currency suffix per service and per client, read from
+     * tblcurrencies through each client's currency (tblclients.currency),
+     * falling back to the WHMCS default currency. The suffix is shown
+     * exactly as configured in WHMCS (e.g. «تومان») in every language.
+     *
+     * @return array{services:array,clients:array,default:string}
+     */
+    private function currencySuffixes(): array
+    {
+        $out = ['services' => [], 'clients' => [], 'default' => ''];
+        if (!self::capsuleAvailable()) {
+            return $out;
+        }
+        $suffixByCurrency = [];
+        try {
+            foreach (Currency::query()
+                ->select('id', 'code', 'suffix', 'default')
+                ->get() as $row) {
+                $suffix = trim((string) ($row->suffix ?? ''));
+                if ($suffix === '') {
+                    $suffix = trim((string) ($row->code ?? ''));
+                }
+                $suffixByCurrency[(string) (int) $row->id] = $suffix;
+                if (!empty($row->default)) {
+                    $out['default'] = $suffix;
+                }
+            }
+        } catch (\Throwable $e) {
+            return $out;
+        }
+        if ($out['default'] === '' && $suffixByCurrency) {
+            $out['default'] = (string) reset($suffixByCurrency);
+        }
+        try {
+            foreach (Client::query()->select('id', 'currency')->get() as $row) {
+                $out['clients'][(string) (int) $row->id] =
+                    $suffixByCurrency[(string) (int) ($row->currency ?? 0)]
+                    ?? $out['default'];
+            }
+        } catch (\Throwable $e) {
+            // Keep the default suffix only.
+        }
+        try {
+            foreach (HostingService::query()
+                ->select('id', 'userid')->get() as $row) {
+                $out['services'][(string) (int) $row->id] =
+                    $out['clients'][(string) (int) $row->userid]
+                    ?? $out['default'];
+            }
+        } catch (\Throwable $e) {
+            // Keep client/default suffixes only.
+        }
+        return $out;
+    }
+
+    /** "10,000 تومان" — amount first, WHMCS currency suffix after it. */
+    private static function formatMoney($value, string $suffix): ?string
+    {
+        if ($value === null || !is_numeric($value)) {
+            return null;
+        }
+        $amount = (float) $value;
+        $text = number_format(
+            $amount,
+            floor($amount) === $amount ? 0 : 2,
+            '.',
+            ','
+        );
+        if ($suffix !== '') {
+            $text .= ' ' . $suffix;
+        }
+        // Script-appropriate isolate so number/suffix order survives
+        // RTL and LTR rendering alike (same rule as traffic amounts).
+        $rtl = (bool) preg_match('/[\x{0590}-\x{08FF}]/u', $suffix);
+        return ($rtl ? "\u{2067}" : "\u{2066}") . $text . "\u{2069}";
     }
 
     private static function serviceStatus($row): string

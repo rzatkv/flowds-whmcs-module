@@ -115,6 +115,24 @@ final class XlsxWriter
             }
         }
         $cells = array();
+        if (isset($payload['cells']) && is_array($payload['cells'])) {
+            foreach ($payload['cells'] as $col => $value) {
+                if ($value === null || $value === '') {
+                    continue;
+                }
+                $cells[(int) $col] = is_numeric($value)
+                    ? array('num' => (float) $value)
+                    : array('text' => (string) $value);
+            }
+            if ($label === '') {
+                $label = $rtl ? 'جمع کل' : 'Grand total';
+            }
+            return array(
+                'label' => $label,
+                'firstSum' => $cells === array() ? 3 : min(array_keys($cells)),
+                'cells' => $cells,
+            );
+        }
         // Extra numeric columns (label keeps column A): caller-given
         // sums win; otherwise an all-float column is summed here.
         for ($col = 1; $col < 3; $col++) {

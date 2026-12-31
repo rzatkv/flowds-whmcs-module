@@ -138,6 +138,7 @@ trait PurchasesReport
         $errors = [];
         $rows = [];
         list($clients, $services, $prices) = $this->purchaseMaps();
+        $currencySuffixes = $this->currencySuffixes();
 
         // Queue rows (all states) link purchases to WHMCS addon prices.
         $queueAll = [];
@@ -254,7 +255,7 @@ trait PurchasesReport
                     'error' => null,
                     'created_at' => $created !== null ? (string) $created : null,
                     '_ts' => self::ts($created),
-                ], $clients, $services);
+                ], $clients, $services, $currencySuffixes);
             }
         }
 
@@ -294,7 +295,7 @@ trait PurchasesReport
                         !== null ? (string) $v : null,
                     'created_at' => $created !== null ? (string) $created : null,
                     '_ts' => self::ts($created),
-                ], $clients, $services);
+                ], $clients, $services, $currencySuffixes);
             }
         }
 
@@ -353,7 +354,7 @@ trait PurchasesReport
         return [$rows, array_values(array_unique($errors)), $options];
     }
 
-    private function enrichPurchase(array $row, array $clients, array $services): array
+    private function enrichPurchase(array $row, array $clients, array $services, array $currencySuffixes = []): array
     {
         $serviceCode = (string) ($row['service_code'] ?? '');
         // Customer is always the WHMCS owner of the service; name and
@@ -370,6 +371,9 @@ trait PurchasesReport
         $row['service_label'] = $serviceName !== ''
             ? $serviceName . ' (#' . $serviceCode . ')'
             : ($serviceCode !== '' ? '#' . $serviceCode : null);
+        $row['currency_suffix'] = $currencySuffixes['services'][$serviceCode]
+            ?? $currencySuffixes['clients'][$customerCode]
+            ?? ($currencySuffixes['default'] ?? '');
         unset($row['server_name']);
         return $row;
     }
@@ -475,6 +479,8 @@ trait PurchasesReport
         $totalGb = 0.0;
         $totalPrice = 0.0;
         $hasPrice = false;
+        $totalSuffix = null;
+        $mixedSuffixes = false;
         foreach ($rows as $row) {
             $gb = isset($row['gb']) && is_numeric($row['gb'])
                 ? (float) $row['gb'] : null;
@@ -486,13 +492,20 @@ trait PurchasesReport
             if ($price !== null) {
                 $totalPrice += $price;
                 $hasPrice = true;
+                $suffix = (string) ($row['currency_suffix'] ?? '');
+                if ($totalSuffix === null) {
+                    $totalSuffix = $suffix;
+                } elseif ($totalSuffix !== $suffix) {
+                    $mixedSuffixes = true;
+                }
             }
             $outRows[] = [
                 (string) ($row['customer_name'] ?? ''),
                 (string) ($row['customer_email'] ?? ''),
                 (string) ($row['created_display'] ?? $row['created_at'] ?? ''),
                 TrafficFormat::formatGbWithUnits($gb, $units),
-                $price,
+                self::formatMoney(
+                    $price, (string) ($row['currency_suffix'] ?? '')),
                 $statusLabels[$row['status']] ?? (string) $row['status'],
             ];
         }
@@ -554,7 +567,11 @@ trait PurchasesReport
                 'label' => $L('total', 'Total', 'مجموع')
                     . ' (' . count($outRows) . ')',
                 'traffic' => TrafficFormat::formatGbWithUnits($totalGb, $units),
-                'amount' => $hasPrice ? $totalPrice : null,
+                'amount' => $hasPrice
+                    ? self::formatMoney(
+                        $totalPrice,
+                        $mixedSuffixes ? '' : (string) $totalSuffix)
+                    : null,
             ],
             'sheetName' => $L('tab_purchases', 'Purchases', 'خریدها'),
             'fontFiles' => [
@@ -628,11 +645,19 @@ trait PurchasesReport
         ];
         $outRows = [];
         $totalUsed = 0.0;
+        $totalAmount = 0.0;
+        $hasAmount = false;
         foreach ($rows as $row) {
             $used = isset($row['used_gb']) && is_numeric($row['used_gb'])
                 ? (float) $row['used_gb'] : null;
             if ($used !== null) {
                 $totalUsed += $used;
+            }
+            $amount = isset($row['amount']) && is_numeric($row['amount'])
+                ? (float) $row['amount'] : null;
+            if ($amount !== null) {
+                $totalAmount += $amount;
+                $hasAmount = true;
             }
             $outRows[] = [
                 (string) ($row['service_code'] ?? ''),
@@ -645,6 +670,8 @@ trait PurchasesReport
                     isset($row['total_gb']) && is_numeric($row['total_gb'])
                         ? (float) $row['total_gb'] : null, $units),
                 (string) ($row['ends_display'] ?? $row['ends_at'] ?? ''),
+                self::formatMoney(
+                    $amount, (string) ($row['currency_suffix'] ?? '')),
             ];
         }
         $base = Config::basePath();
@@ -672,13 +699,18 @@ trait PurchasesReport
                 $L('col_used', 'Used', 'مصرف‌شده'),
                 $L('col_total_traffic', 'Total Traffic', 'کل ترافیک'),
                 $L('col_ends_at', 'Ends At', 'تاریخ پایان'),
+                $L('col_price', 'Amount', 'مبلغ'),
             ],
             'rows' => $outRows,
             'totals' => [
                 'label' => $L('total', 'Total', 'مجموع')
                     . ' (' . count($outRows) . ')',
-                'traffic' => TrafficFormat::formatGbWithUnits($totalUsed, $units),
-                'amount' => null,
+                'cells' => [
+                    5 => TrafficFormat::formatGbWithUnits($totalUsed, $units),
+                    8 => $hasAmount ? self::formatMoney(
+                        $totalAmount,
+                        (string) ($rows[0]['currency_suffix'] ?? '')) : null,
+                ],
             ],
             'sheetName' => $L('card_active_services', 'Active Services',
                 'سرویس‌های فعال'),

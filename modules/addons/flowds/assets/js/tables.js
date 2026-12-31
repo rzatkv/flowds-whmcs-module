@@ -186,6 +186,7 @@
                 r.used_gb, fmtGbText(r.used_gb),
                 r.total_gb, fmtGbText(r.total_gb),
                 r.ends_display, r.ends_at,
+                r.amount, r.currency_suffix,
                 t('view_service', 'View Service'),
             ], q);
         });
@@ -207,10 +208,12 @@
                       statusBadge(r.status) + '</td><td class="fd-num">' +
                       esc(fmtGbText(r.used_gb)) + '</td><td class="fd-num">' +
                       esc(fmtGbText(r.total_gb)) + '</td><td class="fd-num">' +
-                      esc(r.ends_display || r.ends_at || '—') + '</td><td>' +
-                      link + '</td></tr>';
+                      esc(r.ends_display || r.ends_at || '—') +
+                      '</td><td class="fd-num">' +
+                      fmtPrice(r.amount, r.currency_suffix) +
+                      '</td><td>' + link + '</td></tr>';
               }).join('')
-            : emptyRow(9);
+            : emptyRow(10);
         setCount('#fd-services-modal-count', rows.length);
     }
     function fillServicesModalFilter(id, values) {
@@ -447,12 +450,23 @@
     }
 
     /* ---------------- purchases ---------------- */
-    function fmtPrice(value) {
+    function fmtPrice(value, suffix) {
         if (value === null || value === undefined || value === '') {
             return '—';
         }
         var n = Number(value);
-        return isFinite(n) ? fmtNum(Math.round(n * 100) / 100) : esc(value);
+        if (!isFinite(n)) {
+            return esc(value);
+        }
+        /* Amount first, WHMCS currency suffix after it, in every
+           language (the suffix itself comes from WHMCS). */
+        var text = fmtNum(Math.round(n * 100) / 100);
+        if (suffix) {
+            text += ' ' + suffix;
+        }
+        var rtl = /[\u0590-\u08FF]/.test(suffix || '');
+        return '<span dir="' + (rtl ? 'rtl' : 'ltr') + '">' +
+            esc(text) + '</span>';
     }
     function renderPurchases() {
         var rows = cache.purchases;
@@ -482,7 +496,7 @@
                           fmtGb(r.gb) +
                           '</td>' +
                           '<td class="fd-num">' +
-                          fmtPrice(r.price) +
+                          fmtPrice(r.price, r.currency_suffix) +
                           '</td>' +
                           '<td>' +
                           statusBadge(state) +

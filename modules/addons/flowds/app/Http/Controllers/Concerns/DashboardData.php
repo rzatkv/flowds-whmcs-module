@@ -268,11 +268,14 @@ trait DashboardData
         if (self::capsuleAvailable()) {
             try {
                 foreach (HostingService::query()
-                    ->select('id', 'userid', 'domain')
+                    ->select('id', 'userid', 'domain', 'amount')
                     ->get() as $row) {
                     $whmcsServices[(string) (int) $row->id] = [
                         'userid' => (string) (int) $row->userid,
                         'domain' => trim((string) ($row->domain ?? '')),
+                        'amount' => isset($row->amount)
+                            && is_numeric($row->amount)
+                            ? (float) $row->amount : null,
                     ];
                 }
             } catch (\Throwable $e) {
@@ -283,6 +286,7 @@ trait DashboardData
         // Device/monitor names for the popup rows (never bare ids).
         $nameMaps = $services ? $this->nameMaps($api)
             : ['devices' => [], 'monitors' => []];
+        $currencySuffixes = $this->currencySuffixes();
 
         // Active service counts and names, keyed by customer_code
         // and by internal id. The name is the dedicated server name
@@ -346,6 +350,10 @@ trait DashboardData
                 'ends_at' => $endsAt !== null ? (string) $endsAt : null,
                 'ends_display' => self::dateDisplay(
                     $endsAt, $this->settings['language']),
+                'amount' => $whmcsService['amount'] ?? null,
+                'currency_suffix' => $currencySuffixes['services']
+                    [(string) $serviceCode]
+                    ?? $currencySuffixes['default'],
                 'whmcs_url' => ($serviceCode !== null
                     && ctype_digit((string) $serviceCode))
                     ? 'clientsservices.php?id=' . (int) $serviceCode
