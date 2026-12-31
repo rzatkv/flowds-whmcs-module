@@ -42,5 +42,5 @@ id="fd-services-modal-search" placeholder="<?= $searchPlaceholder ?>">
 <?= $e($L('col_price', 'Amount', 'مبلغ')) ?></th><th>
 <?= $e($L('col_actions', 'Actions', 'عملیات')) ?></th></tr></thead><tbody
 id="fd-services-modal-body"></tbody></table></div><div class="fd-count"
-id="fd-services-modal-count"></div></div></div>
+id="fd-services-modal-count"></div><div class="fd-pager" id="fd-services-modal-pager"></div></div></div>
 </section>

@@ -192,7 +192,8 @@
         });
     }
     function renderServicesModal() {
-        var rows = servicesModalRows();
+        var allRows = servicesModalRows();
+        var rows = paginate('services-modal', allRows);
         $('#fd-services-modal-body').innerHTML = rows.length
             ? rows.map(function (r) {
                   var link = r.whmcs_url
@@ -214,7 +215,7 @@
                       '</td><td>' + link + '</td></tr>';
               }).join('')
             : emptyRow(10);
-        setCount('#fd-services-modal-count', rows.length);
+        setCount('#fd-services-modal-count', allRows.length);
     }
     function fillServicesModalFilter(id, values) {
         var select = $(id);
@@ -258,6 +259,7 @@
             }));
         fillServicesModalFilter('#fd-services-modal-device',
             devices.map(function (d) { return { value: d, label: d }; }));
+        resetPage('services-modal');
         renderServicesModal();
         $('#fd-services-modal').hidden = false;
         var search = $('#fd-services-modal-search');
@@ -353,8 +355,12 @@
          '#fd-services-modal-device'].forEach(function (id) {
             var el = $(id);
             if (el) {
-                el.addEventListener('input', renderServicesModal);
-                el.addEventListener('change', renderServicesModal);
+                var onFilter = function () {
+                    resetPage('services-modal');
+                    renderServicesModal();
+                };
+                el.addEventListener('input', onFilter);
+                el.addEventListener('change', onFilter);
             }
         });
         var xlsx = $('#fd-services-modal-xlsx');
@@ -522,5 +528,6 @@
     }
 
     pageRenderers.customers = renderCustomers;
+    pageRenderers['services-modal'] = renderServicesModal;
     pageRenderers.services = renderServices;
     pageRenderers.purchases = renderPurchases;
