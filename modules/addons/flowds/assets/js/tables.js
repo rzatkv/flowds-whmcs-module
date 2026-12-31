@@ -25,6 +25,24 @@
         return '<span class="fd-badge ' + item[0] + '">' + esc(item[1]) + '</span>';
     }
 
+
+    /* Inline SVG icons for table/popup buttons (same stroke style
+       as the tabs and cards; currentColor follows the button). */
+    var FD_BTN_ICONS = {
+        user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+        server: '<rect x="3" y="4" width="18" height="7" rx="2"/>' +
+            '<rect x="3" y="13" width="18" height="7" rx="2"/>' +
+            '<path d="M7 7.5h.01M7 16.5h.01"/>',
+        eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/>' +
+            '<circle cx="12" cy="12" r="3"/>',
+    };
+    function btnIcon(name) {
+        return '<svg class="fd-btn-icon" viewBox="0 0 24 24" fill="none" ' +
+            'stroke="currentColor" stroke-width="2" stroke-linecap="round" ' +
+            'stroke-linejoin="round" aria-hidden="true">' +
+            (FD_BTN_ICONS[name] || '') + '</svg>';
+    }
+
     function emptyRow(cols) {
         return '<tr class="fd-empty-row"><td colspan="' + cols + '">' + esc(t('no_data', 'No data')) + '</td></tr>';
     }
@@ -89,7 +107,7 @@
                       var link = r.whmcs_url
                           ? '<a class="fd-btn fd-btn-sm" href="' +
                             esc(r.whmcs_url) +
-                            '">' +
+                            '">' + btnIcon('user') +
                             esc(t('view_client', 'Client Profile')) +
                             '</a>'
                           : '<span class="fd-muted">—</span>';
@@ -114,7 +132,8 @@
                           (serviceCount
                               ? '<button type="button" class="fd-btn fd-btn-sm" ' +
                                 'data-fd-services="' + esc(r.customer_code || '') +
-                                '">' + esc(t('view_services', 'View Services')) +
+                                '">' + btnIcon('server') +
+                                esc(t('view_services', 'View Services')) +
                                 ' (' + esc(fmtNum(serviceCount)) + ')</button>'
                               : '<span class="fd-muted">—</span>') +
                           '</td>' +
@@ -172,7 +191,8 @@
             ? rows.map(function (r) {
                   var link = r.whmcs_url
                       ? '<a class="fd-btn fd-btn-sm" href="' + esc(r.whmcs_url) +
-                        '">' + esc(t('view_service', 'View Service')) + '</a>'
+                        '">' + btnIcon('eye') +
+                        esc(t('view_service', 'View Service')) + '</a>'
                       : '<span class="fd-muted">—</span>';
                   return '<tr><td class="fd-num">' +
                       esc(r.service_code || '—') + '</td><td>' +
@@ -371,7 +391,7 @@
                       var link = r.whmcs_url
                           ? '<a class="fd-btn fd-btn-sm" href="' +
                             esc(r.whmcs_url) +
-                            '">' +
+                            '">' + btnIcon('eye') +
                             esc(t('view_service', 'View Service')) +
                             '</a>'
                           : '<span class="fd-muted">—</span>';

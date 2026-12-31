@@ -275,3 +275,65 @@
         flex: 1 1 100%;
     }
 }
+
+/* Button icons (tables + popup) and full-range responsiveness:
+   small phones, tablets, laptops, large monitors and TVs. */
+.flowds-admin .fd-table .fd-btn,
+.flowds-admin .fd-modal .fd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+.flowds-admin .fd-btn-icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    display: block;
+}
+.flowds-admin .fd-modal-head .fd-box-icon {
+    margin-inline-end: 2px;
+}
+.flowds-admin .fd-modal-head h3 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.flowds-admin .fd-modal-dialog {
+    width: min(1120px, 100%);
+}
+/* Large monitors / TV: use the space, keep text readable. */
+@media (min-width: 1920px) {
+    .flowds-admin .fd-modal-dialog {
+        width: min(1440px, 92vw);
+        padding: 26px;
+        font-size: 15px;
+    }
+    .flowds-admin .fd-modal-head h3 {
+        font-size: 19px;
+    }
+    .flowds-admin .fd-btn-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+/* Tablet and below: toolbar wraps, export buttons share the row. */
+@media (max-width: 900px) {
+    .flowds-admin .fd-modal-toolbar .fd-spacer {
+        display: none;
+    }
+    .flowds-admin .fd-modal-toolbar .fd-export-btn {
+        flex: 1 1 140px;
+    }
+}
+/* Phones: full-width controls, buttons never overflow. */
+@media (max-width: 640px) {
+    .flowds-admin .fd-modal-toolbar .fd-export-btn {
+        flex: 1 1 100%;
+    }
+    .flowds-admin .fd-table .fd-btn,
+    .flowds-admin .fd-modal .fd-btn {
+        max-width: 100%;
+    }
+}
